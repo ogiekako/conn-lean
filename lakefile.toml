@@ -1,0 +1,21 @@
+name = "conn-lean"
+version = "0.1.0"
+defaultTargets = ["ConnLean"]
+
+[leanOptions]
+pp.unicode.fun = true
+autoImplicit = false
+relaxedAutoImplicit = false
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.32.2"
+
+[[require]]
+name = "schoenflies"
+git = "https://github.com/alonamaloh/schoenflies-lean"
+rev = "main"
+
+[[lean_lib]]
+name = "ConnLean"

@@ -1,0 +1,89 @@
+# `conn-lean`: End-to-End Lean 4 Formalization of *The Complexity of Connecting Polygons*
+
+Lean 4 (`v4.32.2`) + Mathlib (`v4.32.2`) + [`schoenflies-lean`](https://github.com/alonamaloh/schoenflies-lean) formalization of *The Complexity of Connecting Polygons*.
+
+- **Verification status**: `lake build` succeeds with zero `sorry`, `admit`, `axiom`, or `native_decide`; all main theorems depend only on the standard Lean axioms `[propext, Classical.choice, Quot.sound]`.
+
+## Minimal Trusted Code Base (Audit Scope)
+
+To audit the statements of the main theorems, a third party only needs to read four files (no custom computation model is in the TCB; polynomial-time computability directly uses Mathlib's `Turing.TM2ComputableInPolyTime`):
+
+1. [`ConnLean/Spec.lean`](ConnLean/Spec.lean): direct specification of `CONN`
+   - `RatSimplePolygon`: simple closed polygon with rational vertex coordinates (`Schoenflies.ClosedPolygon m`)
+   - `ConnInstance`: family of `n ≥ 1` instances of `RatSimplePolygon`
+   - `CONN.Accepted`: existence of rigid motions `M : Fin inst.n → PlaneRigidMotion` whose placed open interiors are pairwise disjoint and whose union has connected interior `interior (⋃ i, (M i).apply '' (inst.pieces i).region)`
+2. [`ConnLean/Defs.lean`](ConnLean/Defs.lean) & [`ConnLean/Encoding.lean`](ConnLean/Encoding.lean): `PLLETRInstance`, `PLLETR.Accepted`, standard prefix-free binary encodings `encodeConn` / `encodePLLETRStd` (with unary variable count `encUnary X.n`), and `PolyTimeTMReduction` / `PolyTimeTMEquiv` directly wrapping Mathlib's `Turing.TM2ComputableInPolyTime`
+3. [`ConnLean/TM2Main.lean`](ConnLean/TM2Main.lean): **Polynomial-time Turing machine (`Turing.TM2ComputableInPolyTime`) main theorems**
+   - `ConnLean.conn_le_plletr_tm : PolyTimeTMReduction encodeConn encodePLLETRStd CONN.Accepted PLLETR.Accepted` (upper bound)
+   - `ConnLean.plletr_le_conn_tm : PolyTimeTMReduction encodePLLETRStd encodeConn PLLETR.Accepted CONN.Accepted` (lower bound)
+   - `ConnLean.theorem_1_5_tm : PolyTimeTMEquiv encodeConn encodePLLETRStd CONN.Accepted PLLETR.Accepted` (main equivalence $\mathrm{CONN} \equiv_m \mathrm{PLL\text{-}ETR}$, unconditional over all instances)
+4. [`ConnLean/Main.lean`](ConnLean/Main.lean): computable polynomial-size versions of the main theorem and consequences (zero `noncomputable`)
+   - `ConnLean.conn_le_plletr : PolyManyOne CONN.Accepted PLLETR.Accepted`
+   - `ConnLean.plletr_le_conn : PolyManyOne PLLETR.Accepted CONN.Accepted`
+   - `ConnLean.theorem_1_5 : PolyManyOneEquiv CONN.Accepted PLLETR.Accepted`
+   - `ConnLean.planarSqrtSum_le_conn : PolyManyOne PlanarSqrtSum.Accepted CONN.Accepted`
+   - `ConnLean.sat_le_conn : PolyManyOne CNF.Satisfiable CONN.Accepted`
+
+## Build and Axiom Audit
+
+```sh
+lake build
+```
+
+Axiom audit:
+
+```sh
+lake env lean --stdin <<'EOF'
+import ConnLean
+#print axioms ConnLean.theorem_1_5_tm
+#print axioms ConnLean.conn_le_plletr_tm
+#print axioms ConnLean.plletr_le_conn_tm
+#print axioms ConnLean.theorem_1_5
+#print axioms ConnLean.conn_le_plletr
+#print axioms ConnLean.plletr_le_conn
+#print axioms ConnLean.planarSqrtSum_le_conn
+#print axioms ConnLean.sat_le_conn
+EOF
+```
+
+## Module Overview (37 files, 111,555 lines)
+
+| Module | Lines | Role | Key definitions / theorems |
+|---|---:|---|---|
+| [`ConnLean/Spec.lean`](ConnLean/Spec.lean) | 339 | Minimal TCB (`CONN`) | `RatSimplePolygon`, `ConnInstance`, `CONN.Accepted`, `CONN.Accepted_iff_contactConnected`, `CONN.Accepted_scale` |
+| [`ConnLean/Defs.lean`](ConnLean/Defs.lean) | 395 | Shared definitions | `GaussianRat`, `PlanarSqrtSum`, `PLLETR`, `BoolCircuit`, `WeakRowSystem`, `RatMotion`, `PairedReturnWord`, `PairedDataSetting` |
+| [`ConnLean/PolyTime.lean`](ConnLean/PolyTime.lean) | 163 | Polynomial-size reduction framework | `Sized`, `PolyBound`, `PolyManyOne`, `PolyManyOneEquiv` |
+| [`ConnLean/PolygonTopology.lean`](ConnLean/PolygonTopology.lean) | 2,104 | Contact graph, tree unions, gear frame geometry | `segment_contact_graph_iff`, tree unions, star-shaped exterior gear |
+| [`ConnLean/Triangulate.lean`](ConnLean/Triangulate.lean) | 4,707 | Instance normalization and ear-clipping triangulation | `normalizeConn`, `normalizeConn_accepted_iff`, `normalizeConn_size_bound` |
+| [`ConnLean/UpperBound.lean`](ConnLean/UpperBound.lean) | 4,731 | Upper-bound structural lemmas | `lemma_2_4_rotations`, `theorem_2_5_canonical_assembly`, `lemma_2_7_vertex_iff`, `corollary_2_8_sign_tests`, `ContactTree.lemma_2_9_lengths`, `lemma_2_11_rows_to_plletr` |
+| [`ConnLean/UpperPoly.lean`](ConnLean/UpperPoly.lean) | 7,605 | Computable polynomial-size upper bound | Adjugate certificate $(X, \Delta)$ circuit, `connToPLLETRPoly`, `connToPLLETRPoly_iff`, `connToPLLETRPoly_size_bound` |
+| [`ConnLean/ExactZero.lean`](ConnLean/ExactZero.lean) | 723 | Exact zero test without factorization | `sqrt_powerset_linearIndependent` (Besicovitch), `exactZeroTest_iff` |
+| [`ConnLean/CircuitBuilder.lean`](ConnLean/CircuitBuilder.lean) | 1,283 | Verified `BoolCircuit` compiler | `mkAddVec`, `mkMulVec`, `mkSqrtVec`, `mkEqVec`, `mkLeVec` |
+| [`ConnLean/NormalForm.lean`](ConnLean/NormalForm.lean) | 2,745 | Boolean-choice normal form | `toWeakRowSystem`, `normalForm_accepted_iff` |
+| [`ConnLean/PairedWord.lean`](ConnLean/PairedWord.lean) | 5,997 | Compilation to Restricted Turning Walk | `pairedWord_drift_bounds`, `rational_angle_adjust_rat`, `rotation_code_circuit`, `compileWeakRowSystem`, `pairedWord_setting`, `pairedWord_accepted_iff` |
+| [`ConnLean/LowerSizeBounds.lean`](ConnLean/LowerSizeBounds.lean) | 2,774 | Polynomial size bounds for lower-bound & consequences | `plletr_to_weakRow_poly`, `weakRow_to_pairedWord_poly`, `plletr_to_pairedWord_poly`, `planarSqrtSum_le_plletr_poly`, `sat_le_plletr_poly`, `signedSqrtSum_le_posSLP_poly`, `planarSqrtSum_le_posSLP_poly` |
+| [`ConnLean/VPort.lean`](ConnLean/VPort.lean) | 2,581 | Local V-port prototype and sliding cone | 7-gon V-port prototype, rational support tuning, `inward_disk_property` |
+| [`ConnLean/Toolkit.lean`](ConnLean/Toolkit.lean) | 913 | Tagged octagons, collars, confinement, clearances | Tagged octagons, slab certificates, component contract, radial confinement, canonical clearances |
+| [`ConnLean/Forcing.lean`](ConnLean/Forcing.lean) | 2,021 | Chain, cut, terminal forcing, soundness/completeness | `Forcing.lemma_6_1_one_chain`, `lemma_6_2_cut_count`, `lemma_6_3_terminal_upright`, `lemma_6_4_soundness`, `lemma_6_4_completeness` |
+| [`ConnLean/LowerPolygons.lean`](ConnLean/LowerPolygons.lean) | 12,262 | Concrete rational simple polygon construction | `framePoly`, `cardPoly`, `pairedWordToConn`, `pairedWordToConn_size_bound` |
+| [`ConnLean/LowerAssembly.lean`](ConnLean/LowerAssembly.lean) | 15,311 | Lower-bound completeness and soundness glue | `pairedWordToConn_complete`, `pairedWordToConn_sound`, `pairedWordToConn_iff` |
+| [`ConnLean/Consequences.lean`](ConnLean/Consequences.lean) | 4,600 | Complexity consequences and restricted settings | `cor_planarSqrtSum_le_PLLETR`, `lem_signed_posslp`, `thm_translations_three_partition`, `thm_convex_pieces` |
+| [`ConnLean/Main.lean`](ConnLean/Main.lean) | 134 | Main theorem integration (polynomial-size) | `conn_le_plletr`, `plletr_le_conn`, `theorem_1_5`, `planarSqrtSum_le_conn`, `sat_le_conn` |
+| [`ConnLean/Encoding.lean`](ConnLean/Encoding.lean) | 226 | `TM2` encodings and TCB reduction types | `encodeConn`, `encodePLLETR`, `PolyTimeTMReduction`, `PolyTimeTMEquiv` |
+| [`ConnLean/TM2Core.lean`](ConnLean/TM2Core.lean) | 3,520 | FP closure infrastructure on Mathlib `FinTM2` | `PolyTM`, `HasPolySplitter`, `PolyTM.comp`, `PolyTM.ite`, `PolyTM.iter` |
+| [`ConnLean/TM2Std.lean`](ConnLean/TM2Std.lean) | 2,761 | `PolyTM` standard library | `Nat`/`Int`/`Rat`/`GaussianRat`/`List` operations, `natLoop_on`, `listFoldl_on` |
+| [`ConnLean/TM2Triangulate.lean`](ConnLean/TM2Triangulate.lean) | 1,558 | Upper-bound `PolyTM`: normalization & triangulation | `normalizeConn_polyTM` |
+| [`ConnLean/TM2RowToPLLETR.lean`](ConnLean/TM2RowToPLLETR.lean) | 1,674 | Upper-bound `PolyTM`: row system to `PLL-ETR` | `rowSystemToPLLETR_polyTM_of_bound` |
+| [`ConnLean/TM2CircuitBuilder.lean`](ConnLean/TM2CircuitBuilder.lean) | 3,220 | Upper-bound `PolyTM`: verified circuit builder | `rcbAdd`, `rcbMul`, `rcbEq`, `rcbLe` in `PolyTM` |
+| [`ConnLean/TM2UpperParams.lean`](ConnLean/TM2UpperParams.lean) | 1,231 | Upper-bound `PolyTM`: parameters and bounds | `buildRawParams_polyTM` |
+| [`ConnLean/TM2UpperComb.lean`](ConnLean/TM2UpperComb.lean) | 849 | Upper-bound `PolyTM`: combinatorial helper circuits | `rawTriPairs_polyTM`, sign-test helpers |
+| [`ConnLean/TM2UpperStages03.lean`](ConnLean/TM2UpperStages03.lean) | 2,513 | Upper-bound `PolyTM`: Stages 0–3 | `rawBuildBaseTables_polyTM`, `rawBuildTreeCheck_polyTM` |
+| [`ConnLean/TM2UpperStage4A.lean`](ConnLean/TM2UpperStage4A.lean) | 1,522 | Upper-bound `PolyTM`: Stage 4A | Triangle-intersection and edge-length circuits in `PolyTM` |
+| [`ConnLean/TM2UpperStage4B.lean`](ConnLean/TM2UpperStage4B.lean) | 1,746 | Upper-bound `PolyTM`: Stage 4B | `rawBuildAB_polyTM` (adjugate matrix & placement verification) |
+| [`ConnLean/TM2UpperStage56.lean`](ConnLean/TM2UpperStage56.lean) | 1,713 | Upper-bound `PolyTM`: Stages 5–6 | `rawBuildInvCheck_polyTM`, `rawBuildOutputs_polyTM` |
+| [`ConnLean/TM2Upper.lean`](ConnLean/TM2Upper.lean) | 531 | Upper-bound `PolyTM` integration | `connToRowSystemPoly_polyTM`, `connToPLLETRPoly_normalize_polyTM` |
+| [`ConnLean/TM2NormalForm.lean`](ConnLean/TM2NormalForm.lean) | 11,162 | Lower-bound algebraic `PolyTM` | `compileWeakRowSystem_polyTM_of_bound`, RPN/polynomial/exact-zero circuits |
+| [`ConnLean/TM2LowerAlg.lean`](ConnLean/TM2LowerAlg.lean) | 3,676 | Lower-bound algebraic `PolyTM` integration | `encodePLLETRStd`, `toWeakRowSystem_polyTM_std`, `plletrToPairedWord_polyTM_std` |
+| [`ConnLean/TM2LowerGeom.lean`](ConnLean/TM2LowerGeom.lean) | 1,972 | Lower-bound geometric `PolyTM` | `pairedWordToConn_polyTM` |
+| [`ConnLean/TM2Main.lean`](ConnLean/TM2Main.lean) | 247 | Main theorem integration (`TM2ComputableInPolyTime`) | `conn_le_plletr_tm`, `plletr_le_conn_tm`, `theorem_1_5_tm` |
+| [`ConnLean.lean`](ConnLean.lean) | 2 | Root module | `import ConnLean.Main`, `import ConnLean.TM2Main` |
