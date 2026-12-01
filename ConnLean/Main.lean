@@ -123,6 +123,54 @@ computably polynomial-size many-one equivalent. -/
 def theorem_1_5 : PolyManyOneEquiv CONN.Accepted PLLETR.Accepted :=
   ⟨conn_le_plletr, plletr_le_conn⟩
 
+/-- **Theorem 3 ("Moreover" — Frame vertex count)**:
+The frame piece (index `0`) output by `plletrToConn X` has `O(P²)` vertices,
+where `P = (plletrToConn X).n - 1` is the number of non-frame polygons. -/
+theorem plletrToConn_frame_vertex_count (X : PLLETRInstance) :
+    ((plletrToConn X).pieces ⟨0, (plletrToConn X).hn⟩).m + 3 ≤
+      65 * 10 ^ 23 * ((plletrToConn X).n - 1) ^ 2 := by
+  have hn : (plletrToConn X).n - 1 = 2 * (plletrToPairedWord X).n + 2 := by
+    simp [plletrToConn, pairedWordToConn]
+  rw [hn]
+  simpa [plletrToConn, pairedWordToConn] using
+    framePoly_vertex_count_le (plletrToPairedWord X) (pairedWord_setting (toWeakRowSystem X))
+
+/-- **Theorem 3 ("Moreover" — Non-frame vertex count)**:
+Every non-frame polygon (`i ≠ 0`) output by `plletrToConn X` has at most `560` vertices
+(in fact at most `104`). -/
+theorem plletrToConn_nonframe_vertex_count (X : PLLETRInstance)
+    (i : Fin (plletrToConn X).n) (hi : i.1 ≠ 0) :
+    ((plletrToConn X).pieces i).m + 3 ≤ 560 := by
+  simpa [plletrToConn, pairedWordToConn, hi] using
+    cardPoly_vertex_count_le_560 (plletrToPairedWord X) (pairedWord_setting (toWeakRowSystem X))
+      (pieceOfFin (plletrToPairedWord X) i) (pieceOfFin_ne_frame hi)
+
+/-- **Theorem 3 ("Moreover" — Polynomial piece count)**:
+The number `P = (plletrToConn X).n - 1` of non-frame polygons is polynomial in `Sized.bitSize X`. -/
+theorem plletrToConn_piece_count_poly :
+    ∃ C d : ℕ, ∀ X : PLLETRInstance,
+      (plletrToConn X).n - 1 ≤ C * (Sized.bitSize X + 1) ^ d := by
+  rcases plletr_le_conn.sizeBound with ⟨C, d, h⟩
+  refine ⟨C, d, fun X => ?_⟩
+  have h1 : (plletrToConn X).n - 1 ≤ Sized.bitSize (plletrToConn X) := by
+    change (plletrToConn X).n - 1 ≤ (plletrToConn X).n + ∑ i : Fin (plletrToConn X).n, _
+    omega
+  exact le_trans h1 (h X)
+
+/-- **Theorem 3 ("Moreover" — Combined vertex-count & piece-count statement)**:
+`plletr_le_conn` outputs one frame with `O(P²)` vertices and `P` further polygons
+of at most `560` vertices each, with `P` polynomial in the input size. -/
+theorem theorem_3_moreover :
+    ∃ C_frame C_P d_P : ℕ, ∀ X : PLLETRInstance,
+      let inst := plletr_le_conn.map X
+      let P := inst.n - 1
+      P ≤ C_P * (Sized.bitSize X + 1) ^ d_P ∧
+      (inst.pieces ⟨0, inst.hn⟩).m + 3 ≤ C_frame * P ^ 2 ∧
+      ∀ i : Fin inst.n, i.1 ≠ 0 → (inst.pieces i).m + 3 ≤ 560 := by
+  rcases plletrToConn_piece_count_poly with ⟨C_P, d_P, hP⟩
+  exact ⟨65 * 10 ^ 23, C_P, d_P, fun X =>
+    ⟨hP X, plletrToConn_frame_vertex_count X, plletrToConn_nonframe_vertex_count X⟩⟩
+
 /-- **Corollary 7.1 + Theorem 1.5**: `PlanarSqrtSum ⪯ₘ CONN` (computable). -/
 def planarSqrtSum_le_conn : PolyManyOne PlanarSqrtSum.Accepted CONN.Accepted :=
   planarSqrtSum_le_plletr_poly.trans plletr_le_conn

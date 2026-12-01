@@ -244,4 +244,94 @@ noncomputable def theorem_1_5_tm :
     PolyTimeTMEquiv encodeConn encodePLLETRStd CONN.Accepted PLLETR.Accepted :=
   ⟨conn_le_plletr_tm, plletr_le_conn_tm⟩
 
+private lemma plletr_bitSize_le_encodePLLETRStd (X : PLLETRInstance) :
+    Sized.bitSize X ≤ 3 * (encodePLLETRStd X).length + 2 := by
+  have hm : X.m ≤ (encodePLLETRStd X).length := by
+    have h1 := encList_length_ge encIntVec2 (List.ofFn X.pairs)
+    simp only [List.length_ofFn] at h1
+    unfold encodePLLETRStd encFinFun; simp only [List.length_append]; omega
+  have hn : X.n ≤ (encodePLLETRStd X).length := by
+    unfold encodePLLETRStd; simp only [List.length_append, encUnary, List.length_replicate]; omega
+  have hvecs : (∑ e : Fin X.m, intVec2BitLen (X.pairs e)) ≤ (encFinFun encIntVec2 X.pairs).length := by
+    unfold encFinFun
+    have hlist : ∀ (l : List IntVec2), (l.map intVec2BitLen).sum ≤ (encList encIntVec2 l).length := by
+      intro l; induction l with
+      | nil => simp [encList]
+      | cons v t ih =>
+        simp only [List.map_cons, List.sum_cons, encList, List.length_cons, List.length_append]
+        have hv : intVec2BitLen v ≤ (encIntVec2 v).length := by
+          unfold intVec2BitLen encIntVec2; rw [List.length_append]
+          have ha := intBitLen_le_encInt_length v.a
+          have hb := intBitLen_le_encInt_length v.b
+          omega
+        omega
+    have hsum : (∑ e : Fin X.m, intVec2BitLen (X.pairs e)) =
+        ((List.ofFn X.pairs).map intVec2BitLen).sum := by
+      rw [List.map_ofFn, List.sum_ofFn]; rfl
+    rw [hsum]; exact hlist (List.ofFn X.pairs)
+  have hform : qfFormulaSize X.formula ≤ (encQFFormula X.formula).length := by
+    have hmon : ∀ {n : ℕ} (mon : SparseMonomial n), sparseMonomialSize mon ≤ (encSparseMonomial mon).length := by
+      intro n mon
+      unfold sparseMonomialSize encSparseMonomial encFinFun
+      rw [List.length_append]
+      have hc := intBitLen_le_encInt_length mon.coeff
+      have hexp : ∀ (l : List ℕ), l.sum + l.length + 1 ≤ (encList encUnary l).length := by
+        intro l; induction l with
+        | nil => simp [encList]
+        | cons a t ih =>
+          simp only [encList, encUnary, List.length_cons, List.length_append, List.length_replicate,
+            List.sum_cons]; omega
+      have hsum : (∑ i : Fin n, mon.exps i) = (List.ofFn mon.exps).sum := by rw [List.sum_ofFn]
+      have hlen : (List.ofFn mon.exps).length = n := List.length_ofFn
+      have h1 := hexp (List.ofFn mon.exps)
+      omega
+    have hpoly : ∀ {n : ℕ} (f : SparsePoly n), sparsePolySize f ≤ (encSparsePoly f).length := by
+      intro n f; induction f with
+      | nil => simp [sparsePolySize, encSparsePoly, encList]
+      | cons m t ih =>
+        simp only [sparsePolySize, encSparsePoly, encList, List.length_cons, List.length_append,
+          List.map_cons, List.sum_cons] at ih ⊢
+        have := hmon m; omega
+    have hqf : ∀ {n : ℕ} (φ : QFFormula n), qfFormulaSize φ ≤ (encQFFormula φ).length := by
+      intro n φ; induction φ with
+      | atom a =>
+        cases a with
+        | eqZero f => simp only [qfFormulaSize, encQFFormula, encQFAtom, List.length_cons]; have := hpoly f; omega
+        | geZero f => simp only [qfFormulaSize, encQFFormula, encQFAtom, List.length_cons]; have := hpoly f; omega
+      | const b => simp [qfFormulaSize, encQFFormula]
+      | not ψ ih => simp only [qfFormulaSize, encQFFormula, List.length_cons]; omega
+      | and ψ₁ ψ₂ ih₁ ih₂ => simp only [qfFormulaSize, encQFFormula, List.length_cons, List.length_append]; omega
+      | or ψ₁ ψ₂ ih₁ ih₂ => simp only [qfFormulaSize, encQFFormula, List.length_cons, List.length_append]; omega
+    exact hqf X.formula
+  have hlen : (encodePLLETRStd X).length =
+      (encNat X.m).length + (encFinFun encIntVec2 X.pairs).length +
+      (encUnary X.n).length + (encQFFormula X.formula).length := by
+    unfold encodePLLETRStd; simp only [List.length_append]
+  dsimp only [Sized.bitSize]
+  omega
+
+/-- **Theorem 3 ("Moreover" — `TM2ComputableInPolyTime` version)**:
+The deterministic polynomial-time Turing-machine reduction `plletr_le_conn_tm` outputs
+one frame (piece `0`) with `O(P²)` vertices and `P` further polygons of at most `560`
+vertices each, with `P` polynomial in the binary input length `(encodePLLETRStd X).length`. -/
+theorem theorem_1_5_tm_moreover :
+    ∃ C_frame C_P d_P : ℕ, ∀ X : PLLETRInstance,
+      let inst := plletr_le_conn_tm.map X
+      let P := inst.n - 1
+      P ≤ C_P * ((encodePLLETRStd X).length + 1) ^ d_P ∧
+      (inst.pieces ⟨0, inst.hn⟩).m + 3 ≤ C_frame * P ^ 2 ∧
+      ∀ i : Fin inst.n, i.1 ≠ 0 → (inst.pieces i).m + 3 ≤ 560 := by
+  rcases plletrToConn_piece_count_poly with ⟨C, d, hP⟩
+  refine ⟨65 * 10 ^ 23, C * 3 ^ d, d, fun X => ?_⟩
+  refine ⟨?_, plletrToConn_frame_vertex_count X, plletrToConn_nonframe_vertex_count X⟩
+  have h1 : (plletrToConn X).n - 1 ≤ C * (Sized.bitSize X + 1) ^ d := hP X
+  have h2 : Sized.bitSize X + 1 ≤ 3 * ((encodePLLETRStd X).length + 1) := by
+    have := plletr_bitSize_le_encodePLLETRStd X; omega
+  calc (plletrToConn X).n - 1
+      ≤ C * (Sized.bitSize X + 1) ^ d := h1
+    _ ≤ C * (3 * ((encodePLLETRStd X).length + 1)) ^ d :=
+        Nat.mul_le_mul_left C (Nat.pow_le_pow_left h2 d)
+    _ = C * 3 ^ d * ((encodePLLETRStd X).length + 1) ^ d := by
+        rw [mul_pow]; ring
+
 end ConnLean

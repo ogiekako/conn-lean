@@ -4274,8 +4274,8 @@ lemma cardPoly_outStem_subset_interior {S : CardSpec} (hS : ValidCardSpec S)
               linarith only [hsep, h1, hdu_lo, hdu_hi, hxU'.1, hxU'.2.1]
         · have hu_out : gCoordULin S.g x ≤ uL ∨ uR ≤ gCoordULin S.g x := by
             have hpt_u_bounds : ∀ (j' : ℕ) (hj' : j' < S.outPorts.length),
-                (uL_od S.g (2 * S.M - 1) + 2 / 1000 : ℝ) < (gCoordU S.g (S.outPorts[j']'hj').apex : ℝ) - 2998 / 100 ∧
-                (gCoordU S.g (S.outPorts[j']'hj').apex : ℝ) - 1202 / 100 < (uR_od S.g (2 * S.M - 1) - 2 / 1000 : ℝ) := by
+                (uL_ev S.g (2 * S.M - 1) + 2 / 1000 : ℝ) < (gCoordU S.g (S.outPorts[j']'hj').apex : ℝ) - 2998 / 100 ∧
+                (gCoordU S.g (S.outPorts[j']'hj').apex : ℝ) - 1202 / 100 < (uR_ev S.g (2 * S.M - 1) - 2 / 1000 : ℝ) := by
               intro j' hj'
               have hm := List.getElem_mem hj'
               have hp' := hS.outPorts_props _ hm
@@ -4287,16 +4287,16 @@ lemma cardPoly_outStem_subset_interior {S : CardSpec} (hS : ValidCardSpec S)
                 unfold gCoordU VPort.qdot; push_cast; ring
               have h2m_sub : ((2 * S.M - 1 : ℕ) : ℝ) = 2 * (S.M : ℝ) - 1 := by
                 rw [Nat.cast_sub (by have := hS.M_ge; omega)]; push_cast; ring
-              have huL_eq : (uL_od S.g (2 * S.M - 1) : ℝ) = (S.g.im : ℝ) * (8000 * (S.M : ℝ) - 2000) - 150049 / 50 := by
-                unfold uL_od slabU slabCenterQ gCoordU VPort.qdot; push_cast; rw [h2m_sub]; ring
-              have huR_eq : (uR_od S.g (2 * S.M - 1) : ℝ) = (S.g.im : ℝ) * (8000 * (S.M : ℝ) - 2000) + 150049 / 50 := by
-                unfold uR_od slabU slabCenterQ gCoordU VPort.qdot; push_cast; rw [h2m_sub]; ring
-              have hdiff_L : (gCoordU S.g (S.outPorts[j']'hj').apex : ℝ) - (uL_od S.g (2 * S.M - 1) : ℝ) =
-                  (S.g.re : ℝ) * ((S.outPorts[j']'hj').apex.re : ℝ) + 150049 / 50 +
+              have huL_eq : (uL_ev S.g (2 * S.M - 1) : ℝ) = (S.g.im : ℝ) * (8000 * (S.M : ℝ) - 2000) - 150099 / 50 := by
+                unfold uL_ev slabU slabCenterQ gCoordU VPort.qdot; push_cast; rw [h2m_sub]; ring
+              have huR_eq : (uR_ev S.g (2 * S.M - 1) : ℝ) = (S.g.im : ℝ) * (8000 * (S.M : ℝ) - 2000) + 150099 / 50 := by
+                unfold uR_ev slabU slabCenterQ gCoordU VPort.qdot; push_cast; rw [h2m_sub]; ring
+              have hdiff_L : (gCoordU S.g (S.outPorts[j']'hj').apex : ℝ) - (uL_ev S.g (2 * S.M - 1) : ℝ) =
+                  (S.g.re : ℝ) * ((S.outPorts[j']'hj').apex.re : ℝ) + 150099 / 50 +
                   (S.g.im : ℝ) * (((S.outPorts[j']'hj').apex.im : ℝ) - 8000 * (S.M : ℝ) + 2000) := by
                 rw [hup', huL_eq]; ring
-              have hdiff_R : (uR_od S.g (2 * S.M - 1) : ℝ) - (gCoordU S.g (S.outPorts[j']'hj').apex : ℝ) =
-                  150049 / 50 - (S.g.re : ℝ) * ((S.outPorts[j']'hj').apex.re : ℝ) -
+              have hdiff_R : (uR_ev S.g (2 * S.M - 1) : ℝ) - (gCoordU S.g (S.outPorts[j']'hj').apex : ℝ) =
+                  150099 / 50 - (S.g.re : ℝ) * ((S.outPorts[j']'hj').apex.re : ℝ) -
                   (S.g.im : ℝ) * (((S.outPorts[j']'hj').apex.im : ℝ) - 8000 * (S.M : ℝ) + 2000) := by
                 rw [hup', huR_eq]; ring
               constructor <;> nlinarith only [hdiff_L, hdiff_R, hre_lo, hre_hi, hre1, hre2, him'.1, him'.2, him_b'.1, him_b'.2]
@@ -7814,7 +7814,7 @@ private lemma cardVertQ_b0 {S : CardSpec} {k : ℕ} (hk : k < cardB0 S) :
           ⟨(k - 2) % 5, Nat.mod_lt _ (by omega)⟩
       else if k = 2 + 5 * S.rightProbes.length then gPt S.g (uR_ev S.g 0) (vTopEv S.g 0 - 2 / 1000)
       else if k = 3 + 5 * S.rightProbes.length then gPt S.g (uR_ev S.g 0 - 2 / 1000) (vTopEv S.g 0)
-      else gPt S.g (uR_od S.g 1) (vTopEv S.g 0) := by
+      else spineBR S.g := by
   unfold cardVertQ
   have hkN : k < cardVertCount S := by unfold cardVertCount; omega
   have hval := cardVertQ_val_eq hkN
@@ -7822,15 +7822,10 @@ private lemma cardVertQ_b0 {S : CardSpec} {k : ℕ} (hk : k < cardB0 S) :
 
 private lemma cardVertQ_b1 {S : CardSpec} {k : ℕ} (hk0 : cardB0 S ≤ k) (hk1 : k < cardB0 S + cardB1 S) :
     cardVertQ S (k : ZMod (cardPolyM S + 3)) =
-      let j := k - cardB0 S
-      let m := 1 + j / 6
-      match j % 6 with
-      | 0 => gPt S.g (uR_od S.g (2 * m - 1)) (vBotEv S.g (2 * m))
-      | 1 => gPt S.g (uR_ev S.g (2 * m) - 2 / 1000) (vBotEv S.g (2 * m))
-      | 2 => gPt S.g (uR_ev S.g (2 * m)) (vBotEv S.g (2 * m) + 2 / 1000)
-      | 3 => gPt S.g (uR_ev S.g (2 * m)) (vTopEv S.g (2 * m) - 2 / 1000)
-      | 4 => gPt S.g (uR_ev S.g (2 * m) - 2 / 1000) (vTopEv S.g (2 * m))
-      | _ => gPt S.g (uR_od S.g (2 * m + 1)) (vTopEv S.g (2 * m)) := by
+      match k - cardB0 S with
+      | 0 => spineTR S
+      | 1 => gPt S.g (uR_ev S.g (2 * S.M - 1) - 2 / 1000) (vBotTop S)
+      | _ => gPt S.g (uR_ev S.g (2 * S.M - 1)) (vBotTop S + 2 / 1000) := by
   unfold cardVertQ
   have hkN : k < cardVertCount S := by unfold cardVertCount; omega
   have hval := cardVertQ_val_eq hkN
@@ -7840,15 +7835,10 @@ private lemma cardVertQ_b1 {S : CardSpec} {k : ℕ} (hk0 : cardB0 S ≤ k) (hk1 
 private lemma cardVertQ_b3 {S : CardSpec} {k : ℕ}
     (hk0 : cardB0 S + cardB1 S + cardB2 S ≤ k) (hk1 : k < cardB0 S + cardB1 S + cardB2 S + cardB3 S) :
     cardVertQ S (k : ZMod (cardPolyM S + 3)) =
-      let j := k - (cardB0 S + cardB1 S + cardB2 S)
-      let m := S.M - 1 - j / 6
-      match j % 6 with
-      | 0 => gPt S.g (uL_od S.g (2 * m + 1)) (vTopEv S.g (2 * m))
-      | 1 => gPt S.g (uL_ev S.g (2 * m) + 2 / 1000) (vTopEv S.g (2 * m))
-      | 2 => gPt S.g (uL_ev S.g (2 * m)) (vTopEv S.g (2 * m) - 2 / 1000)
-      | 3 => gPt S.g (uL_ev S.g (2 * m)) (vBotEv S.g (2 * m) + 2 / 1000)
-      | 4 => gPt S.g (uL_ev S.g (2 * m) + 2 / 1000) (vBotEv S.g (2 * m))
-      | _ => gPt S.g (uL_od S.g (2 * m - 1)) (vBotEv S.g (2 * m)) := by
+      match k - (cardB0 S + cardB1 S + cardB2 S) with
+      | 0 => gPt S.g (uL_ev S.g (2 * S.M - 1)) (vBotTop S + 2 / 1000)
+      | 1 => gPt S.g (uL_ev S.g (2 * S.M - 1) + 2 / 1000) (vBotTop S)
+      | _ => spineTL S := by
   unfold cardVertQ
   have hkN : k < cardVertCount S := by unfold cardVertCount; omega
   have hval := cardVertQ_val_eq hkN
@@ -7862,7 +7852,7 @@ private lemma cardVertQ_b4 {S : CardSpec} {k : ℕ}
     (hk1 : k < cardB0 S + cardB1 S + cardB2 S + cardB3 S + cardB4 S) :
     cardVertQ S (k : ZMod (cardPolyM S + 3)) =
       let j := k - (cardB0 S + cardB1 S + cardB2 S + cardB3 S)
-      if h4a : j = 0 then gPt S.g (uL_od S.g 1) (vTopEv S.g 0)
+      if h4a : j = 0 then spineBL S.g
       else if h4b : j = 1 then gPt S.g (uL_ev S.g 0 + 2 / 1000) (vTopEv S.g 0)
       else if h4c : j = 2 then gPt S.g (uL_ev S.g 0) (vTopEv S.g 0 - 2 / 1000)
       else if hpl : j < 3 + 5 * S.leftProbes.length then
@@ -7892,48 +7882,130 @@ private lemma gCoordVLin_toComplex (g q : GaussianRat) :
     Matrix.cons_val_zero, Matrix.cons_val_one]
   push_cast; ring
 
+private lemma validCardSpec_g_re_ne_zero {S : CardSpec} (hS : ValidCardSpec S) : S.g.re ≠ 0 := by
+  have h1 := (validCardSpec_g_bounds hS).1
+  intro h0; rw [h0, Rat.cast_zero] at h1; norm_num at h1
+
+private lemma vTopEv0_lt_vBotTop {S : CardSpec} (hS : ValidCardSpec S) :
+    (vTopEv S.g 0 : ℝ) + 7800 ≤ (vBotTop S : ℝ) := by
+  have hM2 := hS.M_ge2
+  have hstep := slabV_mono_real hS (show 0 ≤ 2 * S.M - 1 by omega)
+  rw [Nat.sub_zero] at hstep
+  have h3 : (3 : ℝ) ≤ ((2 * S.M - 1 : ℕ) : ℝ) := by exact_mod_cast (show 3 ≤ 2 * S.M - 1 by omega)
+  have h1 : (vTopEv S.g 0 : ℝ) = (slabV S.g 0 : ℝ) + 2050 := by unfold vTopEv; push_cast; rfl
+  have h2 : (vBotTop S : ℝ) = (slabV S.g (2 * S.M - 1) : ℝ) - 2050 := by unfold vBotTop; push_cast; rfl
+  linarith only [hstep, h3, h1, h2]
+
+private lemma vTopLast_sub_vBotTop_ge' {S : CardSpec} (_hS : ValidCardSpec S) :
+    (vBotTop S : ℝ) + 4000 ≤ (vTopLast S : ℝ) := by
+  unfold vBotTop vTopLast
+  split_ifs <;> (push_cast; linarith)
+
+private lemma spineBR_gCoordU_ge_od1 {S : CardSpec} (hS : ValidCardSpec S) :
+    (uR_od S.g 1 : ℝ) ≤ gCoordULin S.g (c2p (spineBR S.g).toComplex) := by
+  have ⟨hre_lo, hre_hi, him_le⟩ := validCardSpec_g_bounds hS
+  have him' := abs_le.mp him_le
+  have hre_pos : (0 : ℝ) < (S.g.re : ℝ) := by linarith only [hre_lo]
+  have hre_ne : (S.g.re : ℝ) ≠ 0 := ne_of_gt hre_pos
+  have hgu : (S.g.re : ℝ) ^ 2 + (S.g.im : ℝ) ^ 2 = 1 := by
+    have := hS.g_unit; unfold GaussianRat.normSq at this; exact_mod_cast this
+  have h1 : gCoordULin S.g (c2p (spineBR S.g).toComplex) =
+      (3001 + 2050 * (S.g.im : ℝ)) / (S.g.re : ℝ) + 2000 * (S.g.im : ℝ) := by
+    rw [gCoordULin_toComplex]; unfold gCoordU spineBR VPort.qdot; push_cast
+    field_simp [hre_ne]; nlinarith only [hgu]
+  have h2 : (uR_od S.g 1 : ℝ) = 6000 * (S.g.im : ℝ) + 300098 / 100 := by
+    unfold uR_od; push_cast; rw [slabU_cast_eq]; norm_num; ring
+  rw [h1, h2]
+  have h3 : (6000 * (S.g.im : ℝ) + 300098 / 100 - 2000 * (S.g.im : ℝ)) * (S.g.re : ℝ) ≤
+      3001 + 2050 * (S.g.im : ℝ) := by
+    nlinarith only [hre_lo, hre_hi, him'.1, him'.2]
+  have h4 := (le_div_iff₀ hre_pos).mpr h3
+  linarith only [h4]
+
+private lemma spineBL_gCoordU_le_od1 {S : CardSpec} (hS : ValidCardSpec S) :
+    gCoordULin S.g (c2p (spineBL S.g).toComplex) ≤ (uL_od S.g 1 : ℝ) := by
+  have ⟨hre_lo, hre_hi, him_le⟩ := validCardSpec_g_bounds hS
+  have him' := abs_le.mp him_le
+  have hre_pos : (0 : ℝ) < (S.g.re : ℝ) := by linarith only [hre_lo]
+  have hre_ne : (S.g.re : ℝ) ≠ 0 := ne_of_gt hre_pos
+  have hgu : (S.g.re : ℝ) ^ 2 + (S.g.im : ℝ) ^ 2 = 1 := by
+    have := hS.g_unit; unfold GaussianRat.normSq at this; exact_mod_cast this
+  have h1 : gCoordULin S.g (c2p (spineBL S.g).toComplex) =
+      (-3001 + 2050 * (S.g.im : ℝ)) / (S.g.re : ℝ) + 2000 * (S.g.im : ℝ) := by
+    rw [gCoordULin_toComplex]; unfold gCoordU spineBL VPort.qdot; push_cast
+    field_simp [hre_ne]; nlinarith only [hgu]
+  have h2 : (uL_od S.g 1 : ℝ) = 6000 * (S.g.im : ℝ) - 300098 / 100 := by
+    unfold uL_od; push_cast; rw [slabU_cast_eq]; norm_num; ring
+  rw [h1, h2]
+  have h3 : -3001 + 2050 * (S.g.im : ℝ) ≤
+      (6000 * (S.g.im : ℝ) - 300098 / 100 - 2000 * (S.g.im : ℝ)) * (S.g.re : ℝ) := by
+    nlinarith only [hre_lo, hre_hi, him'.1, him'.2]
+  have h4 := (div_le_iff₀ hre_pos).mpr h3
+  linarith only [h4]
+
+private lemma cardVert_b1_v_ge {S : CardSpec} (hS : ValidCardSpec S) {r : ℕ}
+    (hr0 : cardB0 S ≤ r) (hr1 : r < cardB0 S + cardB1 S) :
+    (vBotTop S : ℝ) ≤ gCoordVLin S.g (cardVertP S r) := by
+  have hg := hS.g_unit
+  have hre_ne : S.g.re ≠ 0 := validCardSpec_g_re_ne_zero hS
+  unfold cardVertP; rw [cardVertQ_b1 hr0 hr1]
+  have hlt : r - cardB0 S < 3 := by unfold cardB1 at hr1; omega
+  generalize r - cardB0 S = j at hlt ⊢
+  interval_cases j
+  · simp only [gCoordVLin_toComplex, gCoordV_spineTR hre_ne hS.M_ge, le_refl]
+  · simp only [gCoordVLin_gPt hg, le_refl]
+  · simp only [gCoordVLin_gPt hg]; push_cast; linarith
+
+private lemma cardVert_b3_v_ge {S : CardSpec} (hS : ValidCardSpec S) {r : ℕ}
+    (hr0 : cardB0 S + cardB1 S + cardB2 S ≤ r) (hr1 : r < cardB0 S + cardB1 S + cardB2 S + cardB3 S) :
+    (vBotTop S : ℝ) ≤ gCoordVLin S.g (cardVertP S r) := by
+  have hg := hS.g_unit
+  have hre_ne : S.g.re ≠ 0 := validCardSpec_g_re_ne_zero hS
+  unfold cardVertP; rw [cardVertQ_b3 hr0 hr1]
+  have hlt : r - (cardB0 S + cardB1 S + cardB2 S) < 3 := by unfold cardB3 at hr1; omega
+  generalize r - (cardB0 S + cardB1 S + cardB2 S) = j at hlt ⊢
+  interval_cases j
+  · simp only [gCoordVLin_gPt hg]; push_cast; linarith
+  · simp only [gCoordVLin_gPt hg, le_refl]
+  · simp only [gCoordVLin_toComplex, gCoordV_spineTL hre_ne hS.M_ge, le_refl]
+
 set_option maxHeartbeats 400000 in
-/-- Even-slab open chamfered rectangle `m < S.M` lies in `(cardPolySimple S hS).polyInt`. -/
-lemma cardPoly_evenSlab_subset_interior {S : CardSpec} (hS : ValidCardSpec S)
-    {m : ℕ} (hm : m < S.M) :
-    gChamferRectOpen S.g (uL_ev S.g (2 * m) : ℝ) (uR_ev S.g (2 * m) : ℝ)
-      (if m = 0 then (vBot0 S.g : ℝ) else (vBotEv S.g (2 * m) : ℝ))
-      (vTopEv S.g (2 * m) : ℝ) (2 / 1000) ⊆ (cardPolySimple S hS).polyInt := by
-  set uL : ℝ := (uL_ev S.g (2 * m) : ℝ)
-  set uR : ℝ := (uR_ev S.g (2 * m) : ℝ)
-  set vB : ℝ := if m = 0 then (vBot0 S.g : ℝ) else (vBotEv S.g (2 * m) : ℝ)
-  set vT : ℝ := (vTopEv S.g (2 * m) : ℝ)
+/-- Bottom-collar open chamfered rectangle lies in `(cardPolySimple S hS).polyInt`. -/
+lemma cardPoly_botCollar_subset_interior {S : CardSpec} (hS : ValidCardSpec S) :
+    gChamferRectOpen S.g (uL_ev S.g 0 : ℝ) (uR_ev S.g 0 : ℝ)
+      (vBot0 S.g : ℝ) (vTopEv S.g 0 : ℝ) (2 / 1000) ⊆ (cardPolySimple S hS).polyInt := by
+  set uL : ℝ := (uL_ev S.g 0 : ℝ)
+  set uR : ℝ := (uR_ev S.g 0 : ℝ)
+  set vB : ℝ := (vBot0 S.g : ℝ)
+  set vT : ℝ := (vTopEv S.g 0 : ℝ)
   set U := gChamferRectOpen S.g uL uR vB vT (2 / 1000)
   have hg := hS.g_unit
+  have hre_ne : S.g.re ≠ 0 := validCardSpec_g_re_ne_zero hS
   have ⟨hre_lo, hre_hi, him_le⟩ := validCardSpec_g_bounds hS
   have hvBot0 := vBot0_bounds hS
   have hvTop0 := vTopEv0_bounds hS
-  have hvt_last := vTopLast_sub_vTopEv_ge hS hm
-  -- Witness point: `slabCenterQ (2 * m) = (0, 8000 * m + 2000)`
-  let p0 : Plane := c2p (slabCenterQ (2 * m)).toComplex
-  have hp0_u : gCoordULin S.g p0 = (slabU S.g (2 * m) : ℝ) := gCoordULin_toComplex S.g _
-  have hp0_v : gCoordVLin S.g p0 = (slabV S.g (2 * m) : ℝ) := gCoordVLin_toComplex S.g _
+  have hvt_last := vTopLast_sub_vTopEv_ge hS hS.M_ge
+  have hvBotTop_ge := vTopEv0_lt_vBotTop hS
+  -- Witness point: `slabCenterQ 0 = (0, 2000)`
+  let p0 : Plane := c2p (slabCenterQ 0).toComplex
+  have hp0_u : gCoordULin S.g p0 = (slabU S.g 0 : ℝ) := gCoordULin_toComplex S.g _
+  have hp0_v : gCoordVLin S.g p0 = (slabV S.g 0 : ℝ) := gCoordVLin_toComplex S.g _
   have hp0_U : p0 ∈ U := by
-    have huL_eq : uL = (slabU S.g (2 * m) : ℝ) - 300198 / 100 := by dsimp [uL]; unfold uL_ev; push_cast; rfl
-    have huR_eq : uR = (slabU S.g (2 * m) : ℝ) + 300198 / 100 := by dsimp [uR]; unfold uR_ev; push_cast; rfl
-    have hvT_eq : vT = (slabV S.g (2 * m) : ℝ) + 2050 := by dsimp [vT]; unfold vTopEv; push_cast; rfl
-    have hvB_le : vB ≤ (slabV S.g (2 * m) : ℝ) - 193198 / 100 := by
-      dsimp [vB]; split_ifs with hm0
-      · subst hm0; unfold vBot0; push_cast; linarith only []
-      · unfold vBotEv; push_cast; linarith only []
+    have huL_eq : uL = (slabU S.g 0 : ℝ) - 300198 / 100 := by dsimp [uL]; unfold uL_ev; push_cast; rfl
+    have huR_eq : uR = (slabU S.g 0 : ℝ) + 300198 / 100 := by dsimp [uR]; unfold uR_ev; push_cast; rfl
+    have hvT_eq : vT = (slabV S.g 0 : ℝ) + 2050 := by dsimp [vT]; unfold vTopEv; push_cast; rfl
+    have hvB_eq : vB = (slabV S.g 0 : ℝ) - 193198 / 100 := by dsimp [vB]; unfold vBot0; push_cast; rfl
     rw [show U = gChamferRectOpen S.g uL uR vB vT (2 / 1000) from rfl]
     refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;>
-      (simp only [hp0_u, hp0_v]; linarith only [huL_eq, huR_eq, hvT_eq, hvB_le])
+      (simp only [hp0_u, hp0_v]; linarith only [huL_eq, huR_eq, hvT_eq, hvB_eq])
   have hp0_int : p0 ∈ (cardPolySimple S hS).polyInt := by
     apply cardPoly_core_subset_interior hS
-    have hp0_0 : p0 0 = 0 := by dsimp [p0, slabCenterQ]; simp [GaussianRat.toComplex]
-    have hp0_1 : p0 1 = 4000 * (2 * (m : ℝ)) + 2000 := by
-      dsimp [p0, slabCenterQ]; simp only [GaussianRat.toComplex]; change ((4000 * (2 * m) + 2000 : ℕ) : ℝ) = _; push_cast; ring
-    have hm_lt : (m : ℝ) + 1 ≤ (S.M : ℝ) := by exact_mod_cast hm
-    have hm_nn : (0 : ℝ) ≤ (m : ℝ) := Nat.cast_nonneg m
+    have hp0_0 : p0 0 = 0 := by simp [p0, slabCenterQ, c2p, GaussianRat.toComplex]
+    have hp0_1 : p0 1 = 2000 := by simp [p0, slabCenterQ, c2p, GaussianRat.toComplex]
+    have hM1 : (1 : ℝ) ≤ (S.M : ℝ) := by exact_mod_cast hS.M_ge
     change -2999 < p0 0 ∧ p0 0 < 2999 ∧ 70 < p0 1 ∧ p0 1 < 8000 * (S.M : ℝ) - 25
     rw [hp0_0, hp0_1]
-    refine ⟨by norm_num, by norm_num, by linarith only [hm_nn], by linarith only [hm_lt]⟩
+    exact ⟨by norm_num, by norm_num, by norm_num, by linarith only [hM1]⟩
   apply cardPoly_convexOpen_subset_interior hS (convex_gChamferRectOpen S.g uL uR vB vT (2 / 1000)) hp0_U hp0_int
   intro k hk
   let N := cardVertCount S
@@ -7944,565 +8016,179 @@ lemma cardPoly_evenSlab_subset_interior {S : CardSpec} (hS : ValidCardSpec S)
   let b04 := b03 + cardB4 S
   have hN_eq : N = b04 + cardB5 S := by dsimp [N, b04, b03, b02, b01, b0]; unfold cardVertCount; omega
   have hb0_ge : 5 ≤ b0 := by dsimp [b0]; unfold cardB0; omega
+  have hb1_eq : cardB1 S = 3 := rfl
   have hb2_ge : 4 ≤ cardB2 S := by unfold cardB2; omega
+  have hb3_eq : cardB3 S = 3 := rfl
   have hb4_ge : 5 ≤ cardB4 S := by unfold cardB4; omega
-  have hvB_ge_vBot0 : (vBot0 S.g : ℝ) ≤ vB := by
-    dsimp [vB]; split_ifs with hm0
-    · exact le_rfl
-    · have h1 := slabV_mono_real hS (show 0 ≤ 2 * m by omega)
-      rw [Nat.sub_zero] at h1
-      unfold vBot0 vBotEv; push_cast at h1 ⊢
-      have hm1 : (2 : ℝ) ≤ 2 * (m : ℝ) := by exact_mod_cast (show 2 ≤ 2 * m by omega)
-      linarith only [h1, hm1]
-  -- Top chain: `b01 ≤ k < b02 - 1` (both endpoints in `b01 .. b02 - 1`, `v ≥ vTopLast - 2/1000 > vT`)
-  by_cases htop : b01 ≤ k ∧ k + 1 < b02
-  · apply disjoint_seg_of_ge (L := gCoordVLin S.g) (t := vT) (fun p hp => hp.2.2.2.1)
-    · have h1 := (cardVert_topChain_bounds hS htop.1 (by omega)).1
-      linarith only [h1, hvt_last]
-    · rw [Nat.mod_eq_of_lt (by omega)]
-      have h2 := (cardVert_topChain_bounds hS (by omega) htop.2).1
-      linarith only [h2, hvt_last]
-  -- Bottom chain: `b04 - 1 ≤ k` (both endpoints in `{0} ∪ [b04 - 1, N)`, `v ≤ vBot0 ≤ vB`)
+  -- Helper: any vertex `r` in `[b0, b03]` has `v ≥ vT`
+  have hv_upper : ∀ r : ℕ, b0 ≤ r → r ≤ b03 → vT ≤ gCoordVLin S.g (cardVertP S r) := by
+    intro r hr0 hr1
+    by_cases h1 : r < b01
+    · linarith only [cardVert_b1_v_ge hS hr0 h1, hvBotTop_ge]
+    by_cases h2 : r < b02
+    · linarith only [(cardVert_topChain_bounds hS (by omega) h2).1, hvt_last]
+    by_cases h3 : r < b03
+    · linarith only [cardVert_b3_v_ge hS (by omega) h3, hvBotTop_ge]
+    · have hreq : r = b03 := by omega
+      unfold cardVertP; rw [cardVertQ_b4 (by omega) (by dsimp [b04, b03, b02, b01, b0] at *; omega)]
+      dsimp only; rw [dif_pos (by dsimp [b03, b02, b01, b0] at hreq ⊢; omega), gCoordVLin_toComplex, gCoordV_spineBL hre_ne]
+  -- Bottom chain: `b04 - 1 ≤ k` (`v ≤ vBot0 = vB`)
   by_cases hbot : b04 - 1 ≤ k
   · apply disjoint_seg_of_le (L := gCoordVLin S.g) (t := vB) (fun p hp => hp.2.2.1)
-    · have h1 := (cardVert_botChain_bounds hS (Or.inr ⟨hbot, hk⟩)).1
-      linarith only [h1, hvB_ge_vBot0]
+    · exact (cardVert_botChain_bounds hS (Or.inr ⟨hbot, hk⟩)).1
     · by_cases hlast : k + 1 = N
-      · rw [hlast, Nat.mod_self]
-        have h2 := (cardVert_botChain_bounds hS (Or.inl rfl)).1
-        linarith only [h2, hvB_ge_vBot0]
+      · rw [hlast, Nat.mod_self]; exact (cardVert_botChain_bounds hS (Or.inl rfl)).1
       · rw [Nat.mod_eq_of_lt (by omega)]
-        have h2 := (cardVert_botChain_bounds (k := k + 1) hS (Or.inr ⟨by omega, by omega⟩)).1
-        linarith only [h2, hvB_ge_vBot0]
-  -- Right side: `k < b01`
-  by_cases hright : k < b01
-  · -- Check if `k < b0` (Block 0) vs `b0 ≤ k < b01` (Block 1)
-    have hkn : (k + 1) % N = k + 1 := Nat.mod_eq_of_lt (by omega)
-    rw [hkn]
-    by_cases hk0 : k < b0
-    · -- Block 0: all vertices have `v ≤ vTopEv 0`. If `m ≥ 1`, `vTopEv 0 < vBotEv (2 * m) = vB`.
-      by_cases hm0 : m = 0
-      · subst hm0
-        -- Here `vB = vBot0 S.g`, `vT = vTopEv S.g 0`, `uR = uR_ev S.g 0`.
-        have hvB_eq : vB = (vBot0 S.g : ℝ) := if_pos rfl
-        have hurod_le : (uR_od S.g 1 : ℝ) ≤ uR - 99 / 100 := by
-          have := uR_ev_sub_uR_od_ge hS (j := 0) (k := 1) (Or.inl rfl); linarith only [this]
-        -- Subcases of `k < b0 = 5 + 5 * rightProbes.length`
-        have hb0_def : b0 = 5 + 5 * S.rightProbes.length := rfl
-        by_cases h0 : k = 0
-        · subst h0
-          -- Edge `0 → 1`: BR chamfer `u - v = uR - vB - 2/1000`
-          apply disjoint_seg_of_ge (L := gCoordULin S.g - gCoordVLin S.g) (t := uR - vB - 2 / 1000) (fun p hp => hp.2.2.2.2.2.2.2)
-          · unfold cardVertP; rw [cardVertQ_b0 (by omega), dif_pos rfl]
-            simp only [LinearMap.sub_apply, gCoordULin_gPt hg, gCoordVLin_gPt hg, hvB_eq]; push_cast; linarith only []
-          · unfold cardVertP; rw [cardVertQ_b0 (by omega), dif_neg (by omega), dif_pos rfl]
-            simp only [LinearMap.sub_apply, gCoordULin_gPt hg, gCoordVLin_gPt hg, hvB_eq]; push_cast; linarith only []
-        by_cases h_last2 : k = 2 + 5 * S.rightProbes.length
-        · -- Edge `(2+5r) → (3+5r)`: TR chamfer `u + v = uR + vT - 2/1000`
-          apply disjoint_seg_of_ge (L := gCoordULin S.g + gCoordVLin S.g) (t := uR + vT - 2 / 1000) (fun p hp => hp.2.2.2.2.2.1)
-          · unfold cardVertP; rw [cardVertQ_b0 (by omega),
-              dif_neg (by omega), dif_neg (by omega), dif_neg (by omega), if_pos h_last2]
-            simp only [LinearMap.add_apply, gCoordULin_gPt hg, gCoordVLin_gPt hg]; push_cast; linarith only []
-          · unfold cardVertP; rw [cardVertQ_b0 (by omega),
-              dif_neg (by omega), dif_neg (by omega), dif_neg (by omega), if_neg (by omega), if_pos (by omega)]
-            simp only [LinearMap.add_apply, gCoordULin_gPt hg, gCoordVLin_gPt hg]; push_cast; linarith only []
-        by_cases h_last3 : k = 3 + 5 * S.rightProbes.length
-        · -- Edge `(3+5r) → (4+5r)`: top shoulder `v = vT`
-          apply disjoint_seg_of_ge (L := gCoordVLin S.g) (t := vT) (fun p hp => hp.2.2.2.1)
-          · unfold cardVertP; rw [cardVertQ_b0 (by omega),
-              dif_neg (by omega), dif_neg (by omega), dif_neg (by omega), if_neg (by omega), if_pos h_last3]
-            rw [gCoordVLin_gPt hg]
-          · unfold cardVertP; rw [cardVertQ_b0 (by omega),
-              dif_neg (by omega), dif_neg (by omega), dif_neg (by omega), if_neg (by omega), if_neg (by omega)]
-            rw [gCoordVLin_gPt hg]
-        by_cases h_last4 : k = 4 + 5 * S.rightProbes.length
-        · -- Edge `(4+5r) → b0`: vertical up from `v = vT` to `vBotEv 2` or `vTopLast - 2/1000`, so `v ≥ vT`
-          apply disjoint_seg_of_ge (L := gCoordVLin S.g) (t := vT) (fun p hp => hp.2.2.2.1)
-          · unfold cardVertP; rw [cardVertQ_b0 (by omega),
-              dif_neg (by omega), dif_neg (by omega), dif_neg (by omega), if_neg (by omega), if_neg (by omega)]
-            rw [gCoordVLin_gPt hg]
-          · by_cases hM1 : S.M = 1
-            · have hb1_0 : cardB1 S = 0 := by unfold cardB1; omega
-              have h1 := (cardVert_topChain_bounds (k := k + 1) hS (by dsimp [b0] at *; omega) (by dsimp [b0] at *; omega)).1
-              linarith only [h1, hvt_last]
-            · have hb1_pos : 0 < cardB1 S := by have := hS.M_ge; unfold cardB1; omega
-              unfold cardVertP; rw [cardVertQ_b1 (by omega) (by omega)]
-              have hk10 : (k + 1 - cardB0 S) % 6 = 0 := by dsimp [b0] at *; omega
-              have hm1 : 1 + (k + 1 - cardB0 S) / 6 = 1 := by dsimp [b0] at *; omega
-              dsimp only; rw [hk10, hm1]; simp only [gCoordVLin_gPt hg]
-              have hstep := slabV_mono_real hS (show 0 ≤ 2 by omega)
-              dsimp [vT]; simp only [vBotEv, vTopEv] at *; push_cast at hstep ⊢; linarith only [hstep]
-        · -- Remaining edges in Block 0: `1 ≤ k < 2 + 5 * rightProbes.length`, so `k` and `k+1` are in `[1, 2 + 5 * r]`, ALL have `u ≥ uR`!
-          have hu_ge : ∀ r : ℕ, 1 ≤ r → r ≤ 2 + 5 * S.rightProbes.length → uR ≤ gCoordULin S.g (cardVertP S r) := by
-            intro r hr1 hr2
-            unfold cardVertP; rw [cardVertQ_b0 (by omega), dif_neg (by omega)]
-            by_cases hr_1 : r = 1
-            · rw [dif_pos hr_1, gCoordULin_gPt hg]
-            rw [dif_neg hr_1]
-            by_cases hr_pr : r < 2 + 5 * S.rightProbes.length
-            · rw [dif_pos hr_pr]
-              set h := S.rightProbes[(r - 2) / 5]'(by omega)
-              have hh_mem : h ∈ S.rightProbes := List.getElem_mem _
-              have hh_val := hS.rightProbes_mem h hh_mem
-              have hrx := hS.rightProbeX_bounds
-              have hsub_u : uR + 200 ≤ (gCoordU S.g ⟨S.rightProbeX, h⟩ : ℝ) := by
-                have hu_p : (gCoordU S.g ⟨S.rightProbeX, h⟩ : ℝ) =
-                    (S.g.re : ℝ) * (S.rightProbeX : ℝ) + (S.g.im : ℝ) * (h : ℝ) := by
-                  unfold gCoordU VPort.qdot; push_cast; ring
-                have huR_eq : uR = (S.g.im : ℝ) * 2000 + 300198 / 100 := by
-                  dsimp [uR]; unfold uR_ev; push_cast; rw [slabU_cast_eq]; ring
-                have hrx' : (3209 : ℝ) ≤ (S.rightProbeX : ℝ) := by exact_mod_cast hrx.1
-                have hh' : (3000 : ℝ) ≤ (h : ℝ) ∧ (h : ℝ) ≤ 4000 := by
-                  rcases hh_val with heq | heq | heq <;> rw [heq] <;> norm_num
-                have him' := abs_le.mp him_le
-                nlinarith only [hu_p, huR_eq, hre_lo, hrx', hh'.1, hh'.2, him'.1, him'.2]
-              unfold rightProbeVertQ; dsimp only
-              have hmod : (r - 2) % 5 < 5 := Nat.mod_lt _ (by omega)
-              generalize (r - 2) % 5 = rem at hmod ⊢
-              interval_cases rem <;> simp only []
-              · rw [gCoordULin_gPt hg]
-              · rw [gCoordULin_gPt hg]; push_cast; linarith only [hsub_u]
-              · rw [gCoordULin_toComplex]; linarith only [hsub_u]
-              · rw [gCoordULin_gPt hg]; push_cast; linarith only [hsub_u]
-              · rw [gCoordULin_gPt hg]
-            · rw [dif_neg hr_pr, if_pos (by omega), gCoordULin_gPt hg]
-          exact disjoint_seg_of_ge (L := gCoordULin S.g) (t := uR) (fun p hp => hp.2.1)
-            (hu_ge k (by omega) (by omega)) (hu_ge (k + 1) (by omega) (by omega))
-      · -- `m ≥ 1`, `k < b0`: every vertex in Block 0 has `v ≤ vTopEv 0`, and `k + 1` either `< b0` (same) or `= b0` (`v = vBotEv 2 ≤ vB`)!
-        have hv_b0 : ∀ r : ℕ, r < b0 → gCoordVLin S.g (cardVertP S r) ≤ (vTopEv S.g 0 : ℝ) := by
-          intro r hr
-          unfold cardVertP; rw [cardVertQ_b0 hr]
-          by_cases hr0 : r = 0
-          · rw [dif_pos hr0, gCoordVLin_gPt hg]; linarith only [hvBot0.2, hvTop0.1]
-          rw [dif_neg hr0]
-          by_cases hr1 : r = 1
-          · rw [dif_pos hr1, gCoordVLin_gPt hg]; push_cast; linarith only [hvBot0.2, hvTop0.1]
-          rw [dif_neg hr1]
-          by_cases hrpr : r < 2 + 5 * S.rightProbes.length
-          · rw [dif_pos hrpr]
-            set h := S.rightProbes[(r - 2) / 5]'(by omega)
-            have hh_val := hS.rightProbes_mem h (List.getElem_mem _)
-            have hrx := hS.rightProbeX_bounds
-            have hvTip_le : (gCoordV S.g ⟨S.rightProbeX, h⟩ : ℝ) + 2 ≤ (vTopEv S.g 0 : ℝ) := by
-              have hv_p : (gCoordV S.g ⟨S.rightProbeX, h⟩ : ℝ) =
-                  -(S.g.im : ℝ) * (S.rightProbeX : ℝ) + (S.g.re : ℝ) * (h : ℝ) := by
-                unfold gCoordV VPort.qdot; push_cast; ring
-              have hrx' : (3209 : ℝ) ≤ (S.rightProbeX : ℝ) ∧ (S.rightProbeX : ℝ) ≤ 3210 :=
-                ⟨by exact_mod_cast hrx.1, by exact_mod_cast hrx.2⟩
-              have hh' : (3000 : ℝ) ≤ (h : ℝ) ∧ (h : ℝ) ≤ 4000 := by
-                rcases hh_val with heq | heq | heq <;> rw [heq] <;> norm_num
-              have him' := abs_le.mp him_le
-              nlinarith only [hv_p, hvTop0.1, hre_hi, hrx'.1, hrx'.2, hh'.1, hh'.2, him'.1, him'.2]
-            unfold rightProbeVertQ; dsimp only
-            have hmod : (r - 2) % 5 < 5 := Nat.mod_lt _ (by omega)
-            generalize (r - 2) % 5 = rem at hmod ⊢
-            interval_cases rem <;> simp only []
-            · rw [gCoordVLin_gPt hg]; push_cast; linarith only [hvTip_le]
-            · rw [gCoordVLin_gPt hg]; push_cast; linarith only [hvTip_le]
-            · rw [gCoordVLin_toComplex]; linarith only [hvTip_le]
-            · rw [gCoordVLin_gPt hg]; push_cast; linarith only [hvTip_le]
-            · rw [gCoordVLin_gPt hg]; push_cast; linarith only [hvTip_le]
-          rw [dif_neg hrpr]
-          by_cases hr2 : r = 2 + 5 * S.rightProbes.length
-          · rw [if_pos hr2, gCoordVLin_gPt hg]; push_cast; linarith only []
-          rw [if_neg hr2]
-          by_cases hr3 : r = 3 + 5 * S.rightProbes.length
-          · rw [if_pos hr3, gCoordVLin_gPt hg]
-          · rw [if_neg hr3, gCoordVLin_gPt hg]
-        have hvTop0_le_vB : (vTopEv S.g 0 : ℝ) ≤ vB := by
-          dsimp [vB]; rw [if_neg hm0]
-          have h1 := slabV_mono_real hS (show 0 ≤ 2 * m by omega)
-          rw [Nat.sub_zero] at h1
-          have hm2 : (2 : ℝ) ≤ 2 * (m : ℝ) := by exact_mod_cast (show 2 ≤ 2 * m by omega)
-          unfold vBotEv vTopEv; push_cast at h1 ⊢; linarith only [h1, hm2]
-        apply disjoint_seg_of_le (L := gCoordVLin S.g) (t := vB) (fun p hp => hp.2.2.1)
-        · exact le_trans (hv_b0 k hk0) hvTop0_le_vB
-        · by_cases hk1_b0 : k + 1 < b0
-          · exact le_trans (hv_b0 (k + 1) hk1_b0) hvTop0_le_vB
-          · have hk1_eq : k + 1 = b0 := by omega
-            have hM2 : 2 ≤ S.M := by omega
-            have hb1_pos : 0 < cardB1 S := by unfold cardB1; omega
-            unfold cardVertP; rw [cardVertQ_b1 (by omega) (by omega)]
-            dsimp only; rw [show (k + 1 - cardB0 S) % 6 = 0 by dsimp [b0] at *; omega,
-              show 1 + (k + 1 - cardB0 S) / 6 = 1 by dsimp [b0] at *; omega]; simp only [gCoordVLin_gPt hg]
-            dsimp [vB]; rw [if_neg hm0]
-            have h1 := slabV_mono_real hS (show 2 ≤ 2 * m by omega)
-            have hnn : (0 : ℝ) ≤ ((2 * m - 2 : ℕ) : ℝ) := Nat.cast_nonneg _
-            unfold vBotEv; push_cast at h1 ⊢; linarith only [h1, hnn]
-    · -- Block 1: `b0 ≤ k < b01`, let `m' = 1 + (k - b0) / 6`
-      set j1 := k - cardB0 S
-      set m' := 1 + j1 / 6
-      have hb1_len : cardB1 S = 6 * (S.M - 1) := rfl
-      have hm'_lt : m' < S.M := by dsimp only [b01, b0] at hright; omega
-      have hrem := Nat.mod_lt j1 (by omega : 0 < 6)
-      by_cases hlt : m' < m
-      · -- `m' < m`: both endpoints have `v ≤ vBotEv (2 * m) = vB`!
-        have hm0 : m ≠ 0 := by omega
-        have hvB_eq : vB = (vBotEv S.g (2 * m) : ℝ) := if_neg hm0
-        have hv_le : ∀ r : ℕ, b0 ≤ r → r < b01 → 1 + (r - cardB0 S) / 6 < m →
-            gCoordVLin S.g (cardVertP S r) ≤ vB := by
-          intro r hr0 hr1 hrm
-          unfold cardVertP; rw [cardVertQ_b1 hr0 hr1]
-          set m2 := 1 + (r - cardB0 S) / 6
-          have hstep := slabV_mono_real hS (show 2 * m2 ≤ 2 * m by omega)
-          have hgap : (2 : ℝ) ≤ ((2 * m - 2 * m2 : ℕ) : ℝ) := by exact_mod_cast (show 2 ≤ 2 * m - 2 * m2 by omega)
-          dsimp only; have hrm6 : (r - cardB0 S) % 6 < 6 := Nat.mod_lt _ (by omega)
-          generalize (r - cardB0 S) % 6 = rem at hrm6 ⊢
-          interval_cases rem <;> (simp only [gCoordVLin_gPt hg, hvB_eq, vBotEv, vTopEv]; push_cast at hstep ⊢; linarith only [hstep, hgap])
-        apply disjoint_seg_of_le (L := gCoordVLin S.g) (t := vB) (fun p hp => hp.2.2.1)
-        · exact hv_le k (by omega) hright hlt
-        · by_cases hnext : k + 1 < b01 ∧ 1 + (k + 1 - cardB0 S) / 6 < m
-          · exact hv_le (k + 1) (by omega) hnext.1 hnext.2
-          · have hk1_lt : k + 1 < b01 := by dsimp only [b01, b0] at hright ⊢; omega
-            have hm_eq : 1 + (k + 1 - cardB0 S) / 6 = m := by dsimp only [b0] at *; omega
-            have hr_0 : (k + 1 - cardB0 S) % 6 = 0 := by dsimp only [b0] at *; omega
-            unfold cardVertP; rw [cardVertQ_b1 (by omega) hk1_lt]
-            dsimp only; rw [hr_0, hm_eq]; simp only [gCoordVLin_gPt hg, hvB_eq]; exact le_rfl
-      · by_cases hgt : m < m'
-        · -- `m < m'`: both endpoints have `v ≥ vBotEv (2 * m') > vTopEv (2 * m) = vT`!
-          have hv_ge : ∀ r : ℕ, b0 ≤ r → r < b01 → m < 1 + (r - cardB0 S) / 6 →
-              vT ≤ gCoordVLin S.g (cardVertP S r) := by
-            intro r hr0 hr1 hrm
-            unfold cardVertP; rw [cardVertQ_b1 hr0 hr1]
-            set m2 := 1 + (r - cardB0 S) / 6
-            have hstep := slabV_mono_real hS (show 2 * m ≤ 2 * m2 by omega)
-            have hgap : (2 : ℝ) ≤ ((2 * m2 - 2 * m : ℕ) : ℝ) := by exact_mod_cast (show 2 ≤ 2 * m2 - 2 * m by omega)
-            dsimp only; have hrm6 : (r - cardB0 S) % 6 < 6 := Nat.mod_lt _ (by omega)
-            generalize (r - cardB0 S) % 6 = rem at hrm6 ⊢
-            interval_cases rem <;> (simp only [gCoordVLin_gPt hg]; dsimp [vT]; simp only [vBotEv, vTopEv]; push_cast at hstep ⊢; linarith only [hstep, hgap])
-          apply disjoint_seg_of_ge (L := gCoordVLin S.g) (t := vT) (fun p hp => hp.2.2.2.1)
-          · exact hv_ge k (by omega) hright hgt
-          · by_cases hk1_lt : k + 1 < b01
-            · exact hv_ge (k + 1) (by omega) hk1_lt (by omega)
-            · have hk1_eq : k + 1 = b01 := by omega
-              have h1 := (cardVert_topChain_bounds (k := k + 1) hS (by dsimp [b01, b0] at *; omega) (by dsimp [b02, b01, b0] at *; omega)).1
-              linarith only [h1, hvt_last]
-        · -- `m' = m` (so `m ≥ 1` and `vB = vBotEv (2 * m)`): 6 explicit edges of even slab `m`'s right side!
-          have hm_eq : m' = m := by omega
-          have hm0 : m ≠ 0 := by omega
-          have hvB_eq : vB = (vBotEv S.g (2 * m) : ℝ) := if_neg hm0
-          interval_cases hmod : j1 % 6
-          · -- 0 → 1: bottom shoulder `v = vB`
-            apply disjoint_seg_of_le (L := gCoordVLin S.g) (t := vB) (fun p hp => hp.2.2.1)
-            · unfold cardVertP; rw [cardVertQ_b1 (by omega) hright]
-              dsimp only; rw [show k - cardB0 S = j1 from rfl, hmod, show 1 + j1 / 6 = m from hm_eq]; simp only [gCoordVLin_gPt hg, hvB_eq]; exact le_rfl
-            · unfold cardVertP; rw [cardVertQ_b1 (by omega) (by dsimp only [b01, b0] at hright ⊢; omega)]
-              dsimp only; rw [show (k + 1 - cardB0 S) % 6 = 1 by dsimp [b0] at *; omega,
-                show 1 + (k + 1 - cardB0 S) / 6 = m by dsimp [b0] at *; omega]; simp only [gCoordVLin_gPt hg, hvB_eq]; exact le_rfl
-          · -- 1 → 2: BR chamfer `u - v = uR - vB - 2/1000`
-            apply disjoint_seg_of_ge (L := gCoordULin S.g - gCoordVLin S.g) (t := uR - vB - 2 / 1000) (fun p hp => hp.2.2.2.2.2.2.2)
-            · unfold cardVertP; rw [cardVertQ_b1 (by omega) hright]
-              dsimp only; rw [show k - cardB0 S = j1 from rfl, hmod, show 1 + j1 / 6 = m from hm_eq]
-              simp only [LinearMap.sub_apply, gCoordULin_gPt hg, gCoordVLin_gPt hg, hvB_eq]; push_cast; linarith only []
-            · unfold cardVertP; rw [cardVertQ_b1 (by omega) (by dsimp only [b01, b0] at hright ⊢; omega)]
-              dsimp only; rw [show (k + 1 - cardB0 S) % 6 = 2 by dsimp [b0] at *; omega,
-                show 1 + (k + 1 - cardB0 S) / 6 = m by dsimp [b0] at *; omega]
-              simp only [LinearMap.sub_apply, gCoordULin_gPt hg, gCoordVLin_gPt hg, hvB_eq]; push_cast; linarith only []
-          · -- 2 → 3: right vertical `u = uR`
-            apply disjoint_seg_of_ge (L := gCoordULin S.g) (t := uR) (fun p hp => hp.2.1)
-            · unfold cardVertP; rw [cardVertQ_b1 (by omega) hright]
-              dsimp only; rw [show k - cardB0 S = j1 from rfl, hmod, show 1 + j1 / 6 = m from hm_eq]; simp only [gCoordULin_gPt hg]; exact le_rfl
-            · unfold cardVertP; rw [cardVertQ_b1 (by omega) (by dsimp only [b01, b0] at hright ⊢; omega)]
-              dsimp only; rw [show (k + 1 - cardB0 S) % 6 = 3 by dsimp [b0] at *; omega,
-                show 1 + (k + 1 - cardB0 S) / 6 = m by dsimp [b0] at *; omega]; simp only [gCoordULin_gPt hg]; exact le_rfl
-          · -- 3 → 4: TR chamfer `u + v = uR + vT - 2/1000`
-            apply disjoint_seg_of_ge (L := gCoordULin S.g + gCoordVLin S.g) (t := uR + vT - 2 / 1000) (fun p hp => hp.2.2.2.2.2.1)
-            · unfold cardVertP; rw [cardVertQ_b1 (by omega) hright]
-              dsimp only; rw [show k - cardB0 S = j1 from rfl, hmod, show 1 + j1 / 6 = m from hm_eq]
-              simp only [LinearMap.add_apply, gCoordULin_gPt hg, gCoordVLin_gPt hg]; push_cast; linarith only []
-            · unfold cardVertP; rw [cardVertQ_b1 (by omega) (by dsimp only [b01, b0] at hright ⊢; omega)]
-              dsimp only; rw [show (k + 1 - cardB0 S) % 6 = 4 by dsimp [b0] at *; omega,
-                show 1 + (k + 1 - cardB0 S) / 6 = m by dsimp [b0] at *; omega]
-              simp only [LinearMap.add_apply, gCoordULin_gPt hg, gCoordVLin_gPt hg]; push_cast; linarith only []
-          · -- 4 → 5: top shoulder `v = vT`
-            apply disjoint_seg_of_ge (L := gCoordVLin S.g) (t := vT) (fun p hp => hp.2.2.2.1)
-            · unfold cardVertP; rw [cardVertQ_b1 (by omega) hright]
-              dsimp only; rw [show k - cardB0 S = j1 from rfl, hmod, show 1 + j1 / 6 = m from hm_eq]; simp only [gCoordVLin_gPt hg]; exact le_rfl
-            · unfold cardVertP; rw [cardVertQ_b1 (by omega) (by dsimp only [b01, b0] at hright ⊢; omega)]
-              dsimp only; rw [show (k + 1 - cardB0 S) % 6 = 5 by dsimp [b0] at *; omega,
-                show 1 + (k + 1 - cardB0 S) / 6 = m by dsimp [b0] at *; omega]; simp only [gCoordVLin_gPt hg]; exact le_rfl
-          · -- 5 → next: `v ≥ vT`
-            apply disjoint_seg_of_ge (L := gCoordVLin S.g) (t := vT) (fun p hp => hp.2.2.2.1)
-            · unfold cardVertP; rw [cardVertQ_b1 (by omega) hright]
-              dsimp only; rw [show k - cardB0 S = j1 from rfl, hmod, show 1 + j1 / 6 = m from hm_eq]; simp only [gCoordVLin_gPt hg]; exact le_rfl
-            · by_cases hk1_lt : k + 1 < b01
-              · unfold cardVertP; rw [cardVertQ_b1 (by omega) hk1_lt]
-                dsimp only; rw [show (k + 1 - cardB0 S) % 6 = 0 by dsimp [b0] at *; omega,
-                  show 1 + (k + 1 - cardB0 S) / 6 = m + 1 by dsimp [b0] at *; omega]; simp only [gCoordVLin_gPt hg]
-                have hstep := slabV_mono_real hS (show 2 * m ≤ 2 * (m + 1) by omega)
-                have hgap : (2 : ℝ) ≤ ((2 * (m + 1) - 2 * m : ℕ) : ℝ) := by exact_mod_cast (show 2 ≤ 2 * (m + 1) - 2 * m by omega)
-                dsimp [vT]; unfold vBotEv vTopEv; push_cast at hstep ⊢; linarith only [hstep, hgap]
-              · have h1 := (cardVert_topChain_bounds (k := k + 1) hS (by dsimp [b01, b0] at *; omega) (by dsimp [b02, b01, b0] at *; omega)).1
-                linarith only [h1, hvt_last]
-  · -- Left side: `b02 - 1 ≤ k < b04 - 1`
-    have hk_ge : b02 - 1 ≤ k := by omega
-    have hk_lt : k < b04 - 1 := by omega
-    have hkn : (k + 1) % N = k + 1 := Nat.mod_eq_of_lt (by omega)
-    rw [hkn]
-    -- Case `k = b02 - 1`: edge from top-left chamfer end (`v = vTopLast - 2/1000 > vT`) down to Block 3 or Block 4 (`v = vTopEv (2*M - 2) ≥ vT`)!
-    by_cases hk_tl : k = b02 - 1
+        exact (cardVert_botChain_bounds (k := k + 1) hS (Or.inr ⟨by omega, by omega⟩)).1
+  have hkn : (k + 1) % N = k + 1 := Nat.mod_eq_of_lt (by omega)
+  rw [hkn]
+  -- Upper region: `b0 ≤ k < b03` (Block 1, Block 2, Block 3: all have `v ≥ vT`)
+  by_cases hup : b0 ≤ k ∧ k < b03
+  · exact disjoint_seg_of_ge (L := gCoordVLin S.g) (t := vT) (fun p hp => hp.2.2.2.1)
+      (hv_upper k hup.1 (by omega)) (hv_upper (k + 1) (by omega) (by omega))
+  -- Block 0 (`k < b0`)
+  by_cases hk0 : k < b0
+  · have hb0_def : b0 = 5 + 5 * S.rightProbes.length := rfl
+    by_cases h0 : k = 0
+    · subst h0
+      apply disjoint_seg_of_ge (L := gCoordULin S.g - gCoordVLin S.g) (t := uR - vB - 2 / 1000) (fun p hp => hp.2.2.2.2.2.2.2)
+      · unfold cardVertP; rw [cardVertQ_b0 (by omega), dif_pos rfl]
+        simp only [LinearMap.sub_apply, gCoordULin_gPt hg, gCoordVLin_gPt hg]; push_cast; linarith only []
+      · unfold cardVertP; rw [cardVertQ_b0 (by omega), dif_neg (by omega), dif_pos rfl]
+        simp only [LinearMap.sub_apply, gCoordULin_gPt hg, gCoordVLin_gPt hg]; push_cast; linarith only []
+    by_cases h_last2 : k = 2 + 5 * S.rightProbes.length
+    · apply disjoint_seg_of_ge (L := gCoordULin S.g + gCoordVLin S.g) (t := uR + vT - 2 / 1000) (fun p hp => hp.2.2.2.2.2.1)
+      · unfold cardVertP; rw [cardVertQ_b0 (by omega),
+          dif_neg (by omega), dif_neg (by omega), dif_neg (by omega), if_pos h_last2]
+        simp only [LinearMap.add_apply, gCoordULin_gPt hg, gCoordVLin_gPt hg]; push_cast; linarith only []
+      · unfold cardVertP; rw [cardVertQ_b0 (by omega),
+          dif_neg (by omega), dif_neg (by omega), dif_neg (by omega), if_neg (by omega), if_pos (by omega)]
+        simp only [LinearMap.add_apply, gCoordULin_gPt hg, gCoordVLin_gPt hg]; push_cast; linarith only []
+    by_cases h_last3 : k = 3 + 5 * S.rightProbes.length
     · apply disjoint_seg_of_ge (L := gCoordVLin S.g) (t := vT) (fun p hp => hp.2.2.2.1)
-      · have h1 := (cardVert_topChain_bounds (k := k) hS (by dsimp [b02, b01, b0] at *; omega) (by dsimp [b02, b01, b0] at *; omega)).1
-        linarith only [h1, hvt_last]
-      · by_cases hM1 : S.M = 1
-        · have hb3_0 : cardB3 S = 0 := by unfold cardB3; omega
-          unfold cardVertP; rw [cardVertQ_b4 (by omega) (by omega)]
-          dsimp only; rw [dif_pos (by dsimp [b03, b02, b01, b0] at *; omega), gCoordVLin_gPt hg]
-          have hm0 : m = 0 := by omega
-          subst hm0; rfl
-        · have hb3_pos : 0 < cardB3 S := by unfold cardB3; omega
-          unfold cardVertP; rw [cardVertQ_b3 (by omega) (by omega)]
-          dsimp only; rw [show (k + 1 - (cardB0 S + cardB1 S + cardB2 S)) % 6 = 0 by dsimp [b02, b01, b0] at *; omega,
-            show S.M - 1 - (k + 1 - (cardB0 S + cardB1 S + cardB2 S)) / 6 = S.M - 1 by dsimp [b02, b01, b0] at *; omega]; simp only [gCoordVLin_gPt hg]
-          have hstep := slabV_mono_real hS (show 2 * m ≤ 2 * (S.M - 1) by omega)
-          have hnn : (0 : ℝ) ≤ ((2 * (S.M - 1) - 2 * m : ℕ) : ℝ) := Nat.cast_nonneg _
-          dsimp [vT]; unfold vTopEv; push_cast at hstep ⊢; linarith only [hstep, hnn]
-    -- Case Block 3: `b02 ≤ k < b03`
-    by_cases hk3 : k < b03
-    · set j3 := k - (cardB0 S + cardB1 S + cardB2 S)
-      set m' := S.M - 1 - j3 / 6
-      have hb3_len : cardB3 S = 6 * (S.M - 1) := rfl
-      have hm'_ge : 1 ≤ m' := by dsimp only [b03, b02, b01, b0] at hk3; omega
-      by_cases hgt : m < m'
-      · -- `m < m'`: both endpoints have `v ≥ vT`
-        have hv_ge : ∀ r : ℕ, b02 ≤ r → r < b03 → m < S.M - 1 - (r - (cardB0 S + cardB1 S + cardB2 S)) / 6 →
-            vT ≤ gCoordVLin S.g (cardVertP S r) := by
-          intro r hr0 hr1 hrm
-          unfold cardVertP; rw [cardVertQ_b3 hr0 hr1]
-          set m2 := S.M - 1 - (r - (cardB0 S + cardB1 S + cardB2 S)) / 6
-          have hstep := slabV_mono_real hS (show 2 * m ≤ 2 * m2 by omega)
-          have hgap : (2 : ℝ) ≤ ((2 * m2 - 2 * m : ℕ) : ℝ) := by exact_mod_cast (show 2 ≤ 2 * m2 - 2 * m by omega)
-          dsimp only; have hrm6 : (r - (cardB0 S + cardB1 S + cardB2 S)) % 6 < 6 := Nat.mod_lt _ (by omega)
-          generalize (r - (cardB0 S + cardB1 S + cardB2 S)) % 6 = rem at hrm6 ⊢
-          interval_cases rem <;> (simp only [gCoordVLin_gPt hg]; dsimp [vT]; simp only [vBotEv, vTopEv]; push_cast at hstep ⊢; linarith only [hstep, hgap])
-        apply disjoint_seg_of_ge (L := gCoordVLin S.g) (t := vT) (fun p hp => hp.2.2.2.1)
-        · exact hv_ge k (by omega) hk3 hgt
-        · by_cases hnext : k + 1 < b03 ∧ m < S.M - 1 - (k + 1 - (cardB0 S + cardB1 S + cardB2 S)) / 6
-          · exact hv_ge (k + 1) (by omega) hnext.1 hnext.2
-          · by_cases hk1_b3 : k + 1 < b03
-            · unfold cardVertP; rw [cardVertQ_b3 (by omega) hk1_b3]
-              dsimp only; rw [show (k + 1 - (cardB0 S + cardB1 S + cardB2 S)) % 6 = 0 by dsimp [b02, b01, b0] at *; omega,
-                show S.M - 1 - (k + 1 - (cardB0 S + cardB1 S + cardB2 S)) / 6 = m by dsimp [b02, b01, b0] at *; omega]; simp only [gCoordVLin_gPt hg]; exact le_rfl
-            · have hm0 : m = 0 := by dsimp [b03, b02, b01, b0] at hk3 hk1_b3; omega
-              subst hm0
-              unfold cardVertP; rw [cardVertQ_b4 (by omega) (by omega)]
-              dsimp only; rw [dif_pos (by dsimp [b03, b02, b01, b0] at *; omega), gCoordVLin_gPt hg]
-      · by_cases hlt : m' < m
-        · -- `m' < m`: both endpoints have `v ≤ vB`
-          have hm0 : m ≠ 0 := by omega
-          have hvB_eq : vB = (vBotEv S.g (2 * m) : ℝ) := if_neg hm0
-          have hv_le : ∀ r : ℕ, b02 ≤ r → r < b03 → S.M - 1 - (r - (cardB0 S + cardB1 S + cardB2 S)) / 6 < m →
-              gCoordVLin S.g (cardVertP S r) ≤ vB := by
-            intro r hr0 hr1 hrm
-            unfold cardVertP; rw [cardVertQ_b3 hr0 hr1]
-            set m2 := S.M - 1 - (r - (cardB0 S + cardB1 S + cardB2 S)) / 6
-            have hstep := slabV_mono_real hS (show 2 * m2 ≤ 2 * m by omega)
-            have hgap : (2 : ℝ) ≤ ((2 * m - 2 * m2 : ℕ) : ℝ) := by exact_mod_cast (show 2 ≤ 2 * m - 2 * m2 by omega)
-            dsimp only; have hrm6 : (r - (cardB0 S + cardB1 S + cardB2 S)) % 6 < 6 := Nat.mod_lt _ (by omega)
-            generalize (r - (cardB0 S + cardB1 S + cardB2 S)) % 6 = rem at hrm6 ⊢
-            interval_cases rem <;> (simp only [gCoordVLin_gPt hg, hvB_eq, vBotEv, vTopEv]; push_cast at hstep ⊢; linarith only [hstep, hgap])
-          apply disjoint_seg_of_le (L := gCoordVLin S.g) (t := vB) (fun p hp => hp.2.2.1)
-          · exact hv_le k (by omega) hk3 hlt
-          · by_cases hk1_b3 : k + 1 < b03
-            · exact hv_le (k + 1) (by omega) hk1_b3 (by omega)
-            · unfold cardVertP; rw [cardVertQ_b4 (by omega) (by omega)]
-              dsimp only; rw [dif_pos (by dsimp [b03, b02, b01, b0] at *; omega), gCoordVLin_gPt hg, hvB_eq]
-              have hstep := slabV_mono_real hS (show 0 ≤ 2 * m by omega)
-              rw [Nat.sub_zero] at hstep
-              have hgap : (2 : ℝ) ≤ 2 * (m : ℝ) := by exact_mod_cast (show 2 ≤ 2 * m by omega)
-              unfold vBotEv vTopEv; push_cast at hstep ⊢; linarith only [hstep, hgap]
-        · -- `m' = m`: 6 explicit edges of even slab `m`'s left side!
-          have hm_eq : m' = m := by omega
-          have hm0 : m ≠ 0 := by omega
-          have hvB_eq : vB = (vBotEv S.g (2 * m) : ℝ) := if_neg hm0
-          have hrem := Nat.mod_lt j3 (by omega : 0 < 6)
-          interval_cases hmod : j3 % 6
-          · -- 0 → 1: top shoulder `v = vT`
-            apply disjoint_seg_of_ge (L := gCoordVLin S.g) (t := vT) (fun p hp => hp.2.2.2.1)
-            · unfold cardVertP; rw [cardVertQ_b3 (by omega) hk3]
-              dsimp only; rw [show k - (cardB0 S + cardB1 S + cardB2 S) = j3 from rfl, hmod, show S.M - 1 - j3 / 6 = m from hm_eq]; simp only [gCoordVLin_gPt hg]; exact le_rfl
-            · unfold cardVertP; rw [cardVertQ_b3 (by omega) (by dsimp [b03, b02, b01, b0] at hk3 ⊢; omega)]
-              dsimp only; rw [show (k + 1 - (cardB0 S + cardB1 S + cardB2 S)) % 6 = 1 by dsimp [b02, b01, b0] at *; omega,
-                show S.M - 1 - (k + 1 - (cardB0 S + cardB1 S + cardB2 S)) / 6 = m by dsimp [b02, b01, b0] at *; omega]; simp only [gCoordVLin_gPt hg]; exact le_rfl
-          · -- 1 → 2: TL chamfer `u - v = uL - vT + 2/1000`
-            apply disjoint_seg_of_le (L := gCoordULin S.g - gCoordVLin S.g) (t := uL - vT + 2 / 1000) (fun p hp => hp.2.2.2.2.2.2.1)
-            · unfold cardVertP; rw [cardVertQ_b3 (by omega) hk3]
-              dsimp only; rw [show k - (cardB0 S + cardB1 S + cardB2 S) = j3 from rfl, hmod, show S.M - 1 - j3 / 6 = m from hm_eq]
-              simp only [LinearMap.sub_apply, gCoordULin_gPt hg, gCoordVLin_gPt hg]; push_cast; linarith only []
-            · unfold cardVertP; rw [cardVertQ_b3 (by omega) (by dsimp [b03, b02, b01, b0] at hk3 ⊢; omega)]
-              dsimp only; rw [show (k + 1 - (cardB0 S + cardB1 S + cardB2 S)) % 6 = 2 by dsimp [b02, b01, b0] at *; omega,
-                show S.M - 1 - (k + 1 - (cardB0 S + cardB1 S + cardB2 S)) / 6 = m by dsimp [b02, b01, b0] at *; omega]
-              simp only [LinearMap.sub_apply, gCoordULin_gPt hg, gCoordVLin_gPt hg]; push_cast; linarith only []
-          · -- 2 → 3: left vertical `u = uL`
-            apply disjoint_seg_of_le (L := gCoordULin S.g) (t := uL) (fun p hp => hp.1)
-            · unfold cardVertP; rw [cardVertQ_b3 (by omega) hk3]
-              dsimp only; rw [show k - (cardB0 S + cardB1 S + cardB2 S) = j3 from rfl, hmod, show S.M - 1 - j3 / 6 = m from hm_eq]; simp only [gCoordULin_gPt hg]; exact le_rfl
-            · unfold cardVertP; rw [cardVertQ_b3 (by omega) (by dsimp [b03, b02, b01, b0] at hk3 ⊢; omega)]
-              dsimp only; rw [show (k + 1 - (cardB0 S + cardB1 S + cardB2 S)) % 6 = 3 by dsimp [b02, b01, b0] at *; omega,
-                show S.M - 1 - (k + 1 - (cardB0 S + cardB1 S + cardB2 S)) / 6 = m by dsimp [b02, b01, b0] at *; omega]; simp only [gCoordULin_gPt hg]; exact le_rfl
-          · -- 3 → 4: BL chamfer `u + v = uL + vB + 2/1000`
-            apply disjoint_seg_of_le (L := gCoordULin S.g + gCoordVLin S.g) (t := uL + vB + 2 / 1000) (fun p hp => hp.2.2.2.2.1)
-            · unfold cardVertP; rw [cardVertQ_b3 (by omega) hk3]
-              dsimp only; rw [show k - (cardB0 S + cardB1 S + cardB2 S) = j3 from rfl, hmod, show S.M - 1 - j3 / 6 = m from hm_eq]
-              simp only [LinearMap.add_apply, gCoordULin_gPt hg, gCoordVLin_gPt hg, hvB_eq]; push_cast; linarith only []
-            · unfold cardVertP; rw [cardVertQ_b3 (by omega) (by dsimp [b03, b02, b01, b0] at hk3 ⊢; omega)]
-              dsimp only; rw [show (k + 1 - (cardB0 S + cardB1 S + cardB2 S)) % 6 = 4 by dsimp [b02, b01, b0] at *; omega,
-                show S.M - 1 - (k + 1 - (cardB0 S + cardB1 S + cardB2 S)) / 6 = m by dsimp [b02, b01, b0] at *; omega]
-              simp only [LinearMap.add_apply, gCoordULin_gPt hg, gCoordVLin_gPt hg, hvB_eq]; push_cast; linarith only []
-          · -- 4 → 5: bottom shoulder `v = vB`
-            apply disjoint_seg_of_le (L := gCoordVLin S.g) (t := vB) (fun p hp => hp.2.2.1)
-            · unfold cardVertP; rw [cardVertQ_b3 (by omega) hk3]
-              dsimp only; rw [show k - (cardB0 S + cardB1 S + cardB2 S) = j3 from rfl, hmod, show S.M - 1 - j3 / 6 = m from hm_eq]; simp only [gCoordVLin_gPt hg, hvB_eq]; exact le_rfl
-            · unfold cardVertP; rw [cardVertQ_b3 (by omega) (by dsimp [b03, b02, b01, b0] at hk3 ⊢; omega)]
-              dsimp only; rw [show (k + 1 - (cardB0 S + cardB1 S + cardB2 S)) % 6 = 5 by dsimp [b02, b01, b0] at *; omega,
-                show S.M - 1 - (k + 1 - (cardB0 S + cardB1 S + cardB2 S)) / 6 = m by dsimp [b02, b01, b0] at *; omega]; simp only [gCoordVLin_gPt hg, hvB_eq]; exact le_rfl
-          · -- 5 → next: `v ≤ vB`
-            apply disjoint_seg_of_le (L := gCoordVLin S.g) (t := vB) (fun p hp => hp.2.2.1)
-            · unfold cardVertP; rw [cardVertQ_b3 (by omega) hk3]
-              dsimp only; rw [show k - (cardB0 S + cardB1 S + cardB2 S) = j3 from rfl, hmod, show S.M - 1 - j3 / 6 = m from hm_eq]; simp only [gCoordVLin_gPt hg, hvB_eq]; exact le_rfl
-            · by_cases hk1_b3 : k + 1 < b03
-              · unfold cardVertP; rw [cardVertQ_b3 (by omega) hk1_b3]
-                dsimp only; rw [show (k + 1 - (cardB0 S + cardB1 S + cardB2 S)) % 6 = 0 by dsimp [b02, b01, b0] at *; omega,
-                  show S.M - 1 - (k + 1 - (cardB0 S + cardB1 S + cardB2 S)) / 6 = m - 1 by dsimp [b02, b01, b0] at *; omega]; simp only [gCoordVLin_gPt hg, hvB_eq]
-                have hstep := slabV_mono_real hS (show 2 * (m - 1) ≤ 2 * m by omega)
-                have hgap : (2 : ℝ) ≤ ((2 * m - 2 * (m - 1) : ℕ) : ℝ) := by exact_mod_cast (show 2 ≤ 2 * m - 2 * (m - 1) by omega)
-                unfold vBotEv vTopEv; push_cast at hstep ⊢; linarith only [hstep, hgap]
-              · unfold cardVertP; rw [cardVertQ_b4 (by omega) (by omega)]
-                dsimp only; rw [dif_pos (by dsimp [b03, b02, b01, b0] at *; omega), gCoordVLin_gPt hg, hvB_eq]
-                have hstep := slabV_mono_real hS (show 0 ≤ 2 * m by omega)
-                rw [Nat.sub_zero] at hstep
-                have hgap : (2 : ℝ) ≤ 2 * (m : ℝ) := by exact_mod_cast (show 2 ≤ 2 * m by omega)
-                unfold vBotEv vTopEv; push_cast at hstep ⊢; linarith only [hstep, hgap]
-    · -- Block 4: `b03 ≤ k < b04 - 1`
-      set j4 := k - (cardB0 S + cardB1 S + cardB2 S + cardB3 S)
-      have hb4_len : cardB4 S = 5 + 5 * S.leftProbes.length := rfl
-      have hj4_lt : j4 < 4 + 5 * S.leftProbes.length := by dsimp [b04, b03, b02, b01, b0] at hk_lt; omega
-      by_cases hm0 : m = 0
-      · subst hm0
-        have hvB_eq : vB = (vBot0 S.g : ℝ) := if_pos rfl
-        by_cases h40 : j4 = 0
-        · apply disjoint_seg_of_ge (L := gCoordVLin S.g) (t := vT) (fun p hp => hp.2.2.2.1)
-          · unfold cardVertP; rw [cardVertQ_b4 (by omega) (by omega)]
-            dsimp only; rw [dif_pos (by dsimp [b03, b02, b01, b0] at *; omega), gCoordVLin_gPt hg]
-          · unfold cardVertP; rw [cardVertQ_b4 (by omega) (by omega)]
-            dsimp only; rw [dif_neg (by dsimp [b03, b02, b01, b0] at *; omega), dif_pos (by dsimp [b03, b02, b01, b0] at *; omega), gCoordVLin_gPt hg]
-        by_cases h41 : j4 = 1
-        · apply disjoint_seg_of_le (L := gCoordULin S.g - gCoordVLin S.g) (t := uL - vT + 2 / 1000) (fun p hp => hp.2.2.2.2.2.2.1)
-          · unfold cardVertP; rw [cardVertQ_b4 (by omega) (by omega)]
-            dsimp only; rw [dif_neg (by dsimp [b03, b02, b01, b0] at *; omega), dif_pos (by dsimp [b03, b02, b01, b0] at *; omega)]
-            simp only [LinearMap.sub_apply, gCoordULin_gPt hg, gCoordVLin_gPt hg]; push_cast; linarith only []
-          · unfold cardVertP; rw [cardVertQ_b4 (by omega) (by omega)]
-            dsimp only; rw [dif_neg (by dsimp [b03, b02, b01, b0] at *; omega), dif_neg (by dsimp [b03, b02, b01, b0] at *; omega),
-              dif_pos (by dsimp [b03, b02, b01, b0] at *; omega)]
-            simp only [LinearMap.sub_apply, gCoordULin_gPt hg, gCoordVLin_gPt hg]; push_cast; linarith only []
-        by_cases h4last : j4 = 3 + 5 * S.leftProbes.length
-        · apply disjoint_seg_of_le (L := gCoordULin S.g + gCoordVLin S.g) (t := uL + vB + 2 / 1000) (fun p hp => hp.2.2.2.2.1)
-          · unfold cardVertP; rw [cardVertQ_b4 (by omega) (by omega)]
-            dsimp only; rw [dif_neg (by dsimp [b03, b02, b01, b0] at *; omega), dif_neg (by dsimp [b03, b02, b01, b0] at *; omega),
-              dif_neg (by dsimp [b03, b02, b01, b0] at *; omega), dif_neg (by dsimp [b03, b02, b01, b0] at *; omega),
-              if_pos (by dsimp [b03, b02, b01, b0] at *; omega)]
-            simp only [LinearMap.add_apply, gCoordULin_gPt hg, gCoordVLin_gPt hg, hvB_eq]; push_cast; linarith only []
-          · unfold cardVertP; rw [cardVertQ_b4 (by omega) (by omega)]
-            dsimp only; rw [dif_neg (by dsimp [b03, b02, b01, b0] at *; omega), dif_neg (by dsimp [b03, b02, b01, b0] at *; omega),
-              dif_neg (by dsimp [b03, b02, b01, b0] at *; omega), dif_neg (by dsimp [b03, b02, b01, b0] at *; omega),
-              if_neg (by dsimp [b03, b02, b01, b0] at *; omega)]
-            simp only [LinearMap.add_apply, gCoordULin_gPt hg, gCoordVLin_gPt hg, hvB_eq]; push_cast; linarith only []
-        · have hu_le : ∀ r : ℕ, 2 ≤ r → r ≤ 3 + 5 * S.leftProbes.length →
-              gCoordULin S.g (cardVertP S (b03 + r)) ≤ uL := by
-            intro r hr1 hr2
-            unfold cardVertP; rw [cardVertQ_b4 (by omega) (by dsimp [b04, b03, b02, b01, b0] at *; omega)]
-            have hsub_r : b03 + r - (cardB0 S + cardB1 S + cardB2 S + cardB3 S) = r := by dsimp [b03, b02, b01, b0]; omega
-            simp only [hsub_r, dif_neg (show r ≠ 0 by omega), dif_neg (show r ≠ 1 by omega)]
-            by_cases hr_2 : r = 2
-            · rw [dif_pos hr_2, gCoordULin_gPt hg]
-            rw [dif_neg hr_2]
-            by_cases hr_pr : r < 3 + 5 * S.leftProbes.length
-            · rw [dif_pos hr_pr]
-              set h := S.leftProbes[(r - 3) / 5]'(by omega)
-              have hh_val := hS.leftProbes_mem h (List.getElem_mem _)
-              have hsub_u : (gCoordU S.g ⟨-3211, h⟩ : ℝ) ≤ uL - 200 := by
-                have hu_p : (gCoordU S.g ⟨-3211, h⟩ : ℝ) =
-                    (S.g.re : ℝ) * (-3211 : ℝ) + (S.g.im : ℝ) * (h : ℝ) := by
-                  unfold gCoordU VPort.qdot; push_cast; ring
-                have huL_eq : uL = (S.g.im : ℝ) * 2000 - 300198 / 100 := by
-                  dsimp [uL]; unfold uL_ev; push_cast; rw [slabU_cast_eq]; ring
-                have hh' : (3000 : ℝ) ≤ (h : ℝ) ∧ (h : ℝ) ≤ 4000 := by
-                  rcases hh_val with heq | heq <;> rw [heq] <;> norm_num
-                have him' := abs_le.mp him_le
-                nlinarith only [hu_p, huL_eq, hre_lo, hh'.1, hh'.2, him'.1, him'.2]
-              unfold leftProbeVertQ; dsimp only
-              have hmod : (r - 3) % 5 < 5 := Nat.mod_lt _ (by omega)
-              generalize (r - 3) % 5 = rem at hmod ⊢
-              interval_cases rem <;> simp only []
-              · rw [gCoordULin_gPt hg]
-              · rw [gCoordULin_gPt hg]; push_cast; linarith only [hsub_u]
-              · rw [gCoordULin_toComplex]; linarith only [hsub_u]
-              · rw [gCoordULin_gPt hg]; push_cast; linarith only [hsub_u]
-              · rw [gCoordULin_gPt hg]
-            · rw [dif_neg hr_pr, if_pos (by omega), gCoordULin_gPt hg]
-          have hk_eq : k = b03 + j4 := by dsimp [b03, b02, b01, b0]; omega
-          have hk1_eq : k + 1 = b03 + (j4 + 1) := by dsimp [b03, b02, b01, b0]; omega
-          rw [hk1_eq, hk_eq]
-          exact disjoint_seg_of_le (L := gCoordULin S.g) (t := uL) (fun p hp => hp.1)
-            (hu_le j4 (by omega) (by omega)) (hu_le (j4 + 1) (by omega) (by omega))
-      · -- `m ≥ 1`, Block 4: all vertices in Block 4 have `v ≤ vTopEv 0 ≤ vB`!
-        have hv_b4 : ∀ r : ℕ, r < cardB4 S → gCoordVLin S.g (cardVertP S (b03 + r)) ≤ (vTopEv S.g 0 : ℝ) := by
-          intro r hr
-          unfold cardVertP; rw [cardVertQ_b4 (by omega) (by dsimp [b03, b02, b01, b0] at *; omega)]
-          have hsub_r : b03 + r - (cardB0 S + cardB1 S + cardB2 S + cardB3 S) = r := by dsimp [b03, b02, b01, b0]; omega
-          simp only [hsub_r]
-          by_cases hr0 : r = 0
-          · rw [dif_pos hr0, gCoordVLin_gPt hg]
-          rw [dif_neg hr0]
-          by_cases hr1 : r = 1
-          · rw [dif_pos hr1, gCoordVLin_gPt hg]
-          rw [dif_neg hr1]
-          by_cases hr2 : r = 2
-          · rw [dif_pos hr2, gCoordVLin_gPt hg]; push_cast; linarith only []
-          rw [dif_neg hr2]
-          by_cases hrpr : r < 3 + 5 * S.leftProbes.length
-          · rw [dif_pos hrpr]
-            set h := S.leftProbes[(r - 3) / 5]'(by omega)
-            have hh_val := hS.leftProbes_mem h (List.getElem_mem _)
-            have hvTip_le : (gCoordV S.g ⟨-3211, h⟩ : ℝ) + 2 ≤ (vTopEv S.g 0 : ℝ) := by
-              have hv_p : (gCoordV S.g ⟨-3211, h⟩ : ℝ) =
-                  -(S.g.im : ℝ) * (-3211 : ℝ) + (S.g.re : ℝ) * (h : ℝ) := by
-                unfold gCoordV VPort.qdot; push_cast; ring
-              have hh' : (3000 : ℝ) ≤ (h : ℝ) ∧ (h : ℝ) ≤ 4000 := by
-                rcases hh_val with heq | heq <;> rw [heq] <;> norm_num
-              have him' := abs_le.mp him_le
-              nlinarith only [hv_p, hvTop0.1, hre_hi, hh'.1, hh'.2, him'.1, him'.2]
-            unfold leftProbeVertQ; dsimp only
-            have hmod : (r - 3) % 5 < 5 := Nat.mod_lt _ (by omega)
-            generalize (r - 3) % 5 = rem at hmod ⊢
-            interval_cases rem <;> simp only []
-            · rw [gCoordVLin_gPt hg]; push_cast; linarith only [hvTip_le]
-            · rw [gCoordVLin_gPt hg]; push_cast; linarith only [hvTip_le]
-            · rw [gCoordVLin_toComplex]; linarith only [hvTip_le]
-            · rw [gCoordVLin_gPt hg]; push_cast; linarith only [hvTip_le]
-            · rw [gCoordVLin_gPt hg]; push_cast; linarith only [hvTip_le]
-          rw [dif_neg hrpr]
-          by_cases hr3 : r = 3 + 5 * S.leftProbes.length
-          · rw [if_pos hr3, gCoordVLin_gPt hg]; push_cast; linarith only [hvBot0.2, hvTop0.1]
-          · rw [if_neg hr3, gCoordVLin_gPt hg]; linarith only [hvBot0.2, hvTop0.1]
-        have hvTop0_le_vB : (vTopEv S.g 0 : ℝ) ≤ vB := by
-          dsimp [vB]; rw [if_neg hm0]
-          have h1 := slabV_mono_real hS (show 0 ≤ 2 * m by omega)
-          rw [Nat.sub_zero] at h1
-          have hm2 : (2 : ℝ) ≤ 2 * (m : ℝ) := by exact_mod_cast (show 2 ≤ 2 * m by omega)
-          unfold vBotEv vTopEv; push_cast at h1 ⊢; linarith only [h1, hm2]
-        have hk_eq : k = b03 + j4 := by dsimp [b03, b02, b01, b0]; omega
-        have hk1_eq : k + 1 = b03 + (j4 + 1) := by dsimp [b03, b02, b01, b0]; omega
-        rw [hk1_eq, hk_eq]
-        exact disjoint_seg_of_le (L := gCoordVLin S.g) (t := vB) (fun p hp => hp.2.2.1)
-          (le_trans (hv_b4 j4 (by omega)) hvTop0_le_vB)
-          (le_trans (hv_b4 (j4 + 1) (by omega)) hvTop0_le_vB)
+      · unfold cardVertP; rw [cardVertQ_b0 (by omega),
+          dif_neg (by omega), dif_neg (by omega), dif_neg (by omega), if_neg (by omega), if_pos h_last3]
+        rw [gCoordVLin_gPt hg]
+      · unfold cardVertP; rw [cardVertQ_b0 (by omega),
+          dif_neg (by omega), dif_neg (by omega), dif_neg (by omega), if_neg (by omega), if_neg (by omega)]
+        rw [gCoordVLin_toComplex, gCoordV_spineBR hre_ne]
+    by_cases h_last4 : k = 4 + 5 * S.rightProbes.length
+    · apply disjoint_seg_of_ge (L := gCoordVLin S.g) (t := vT) (fun p hp => hp.2.2.2.1)
+      · unfold cardVertP; rw [cardVertQ_b0 (by omega),
+          dif_neg (by omega), dif_neg (by omega), dif_neg (by omega), if_neg (by omega), if_neg (by omega)]
+        rw [gCoordVLin_toComplex, gCoordV_spineBR hre_ne]
+      · exact hv_upper (k + 1) (by omega) (by omega)
+    · have hu_ge : ∀ r : ℕ, 1 ≤ r → r ≤ 2 + 5 * S.rightProbes.length → uR ≤ gCoordULin S.g (cardVertP S r) := by
+        intro r hr1 hr2
+        unfold cardVertP; rw [cardVertQ_b0 (by omega), dif_neg (by omega)]
+        by_cases hr_1 : r = 1
+        · rw [dif_pos hr_1, gCoordULin_gPt hg]
+        rw [dif_neg hr_1]
+        by_cases hr_pr : r < 2 + 5 * S.rightProbes.length
+        · rw [dif_pos hr_pr]
+          set h := S.rightProbes[(r - 2) / 5]'(by omega)
+          have hh_mem : h ∈ S.rightProbes := List.getElem_mem _
+          have hh_val := hS.rightProbes_mem h hh_mem
+          have hrx := hS.rightProbeX_bounds
+          have hsub_u : uR + 200 ≤ (gCoordU S.g ⟨S.rightProbeX, h⟩ : ℝ) := by
+            have hu_p : (gCoordU S.g ⟨S.rightProbeX, h⟩ : ℝ) =
+                (S.g.re : ℝ) * (S.rightProbeX : ℝ) + (S.g.im : ℝ) * (h : ℝ) := by
+              unfold gCoordU VPort.qdot; push_cast; ring
+            have huR_eq : uR = (S.g.im : ℝ) * 2000 + 300198 / 100 := by
+              dsimp [uR]; unfold uR_ev; push_cast; rw [slabU_cast_eq]; ring
+            have hrx' : (3209 : ℝ) ≤ (S.rightProbeX : ℝ) := by exact_mod_cast hrx.1
+            have hh' : (3000 : ℝ) ≤ (h : ℝ) ∧ (h : ℝ) ≤ 4000 := by
+              rcases hh_val with heq | heq | heq <;> rw [heq] <;> norm_num
+            have him' := abs_le.mp him_le
+            nlinarith only [hu_p, huR_eq, hre_lo, hrx', hh'.1, hh'.2, him'.1, him'.2]
+          unfold rightProbeVertQ; dsimp only
+          have hmod : (r - 2) % 5 < 5 := Nat.mod_lt _ (by omega)
+          generalize (r - 2) % 5 = rem at hmod ⊢
+          interval_cases rem <;> simp only []
+          · rw [gCoordULin_gPt hg]
+          · rw [gCoordULin_gPt hg]; push_cast; linarith only [hsub_u]
+          · rw [gCoordULin_toComplex]; linarith only [hsub_u]
+          · rw [gCoordULin_gPt hg]; push_cast; linarith only [hsub_u]
+          · rw [gCoordULin_gPt hg]
+        · rw [dif_neg hr_pr, if_pos (by omega), gCoordULin_gPt hg]
+      exact disjoint_seg_of_ge (L := gCoordULin S.g) (t := uR) (fun p hp => hp.2.1)
+        (hu_ge k (by omega) (by omega)) (hu_ge (k + 1) (by omega) (by omega))
+  -- Block 4 (`b03 ≤ k < b04 - 1`)
+  set j4 := k - (cardB0 S + cardB1 S + cardB2 S + cardB3 S)
+  have hb4_len : cardB4 S = 5 + 5 * S.leftProbes.length := rfl
+  have hj4_lt : j4 < 4 + 5 * S.leftProbes.length := by dsimp [b04, b03, b02, b01, b0] at hbot ⊢; omega
+  by_cases h40 : j4 = 0
+  · apply disjoint_seg_of_ge (L := gCoordVLin S.g) (t := vT) (fun p hp => hp.2.2.2.1)
+    · unfold cardVertP; rw [cardVertQ_b4 (by omega) (by omega)]
+      dsimp only; rw [dif_pos (by dsimp [b03, b02, b01, b0] at *; omega), gCoordVLin_toComplex, gCoordV_spineBL hre_ne]
+    · unfold cardVertP; rw [cardVertQ_b4 (by omega) (by omega)]
+      dsimp only; rw [dif_neg (by dsimp [b03, b02, b01, b0] at *; omega), dif_pos (by dsimp [b03, b02, b01, b0] at *; omega), gCoordVLin_gPt hg]
+  by_cases h41 : j4 = 1
+  · apply disjoint_seg_of_le (L := gCoordULin S.g - gCoordVLin S.g) (t := uL - vT + 2 / 1000) (fun p hp => hp.2.2.2.2.2.2.1)
+    · unfold cardVertP; rw [cardVertQ_b4 (by omega) (by omega)]
+      dsimp only; rw [dif_neg (by dsimp [b03, b02, b01, b0] at *; omega), dif_pos (by dsimp [b03, b02, b01, b0] at *; omega)]
+      simp only [LinearMap.sub_apply, gCoordULin_gPt hg, gCoordVLin_gPt hg]; push_cast; linarith only []
+    · unfold cardVertP; rw [cardVertQ_b4 (by omega) (by omega)]
+      dsimp only; rw [dif_neg (by dsimp [b03, b02, b01, b0] at *; omega), dif_neg (by dsimp [b03, b02, b01, b0] at *; omega),
+        dif_pos (by dsimp [b03, b02, b01, b0] at *; omega)]
+      simp only [LinearMap.sub_apply, gCoordULin_gPt hg, gCoordVLin_gPt hg]; push_cast; linarith only []
+  by_cases h4last : j4 = 3 + 5 * S.leftProbes.length
+  · apply disjoint_seg_of_le (L := gCoordULin S.g + gCoordVLin S.g) (t := uL + vB + 2 / 1000) (fun p hp => hp.2.2.2.2.1)
+    · unfold cardVertP; rw [cardVertQ_b4 (by omega) (by omega)]
+      dsimp only; rw [dif_neg (by dsimp [b03, b02, b01, b0] at *; omega), dif_neg (by dsimp [b03, b02, b01, b0] at *; omega),
+        dif_neg (by dsimp [b03, b02, b01, b0] at *; omega), dif_neg (by dsimp [b03, b02, b01, b0] at *; omega),
+        if_pos (by dsimp [b03, b02, b01, b0] at *; omega)]
+      simp only [LinearMap.add_apply, gCoordULin_gPt hg, gCoordVLin_gPt hg]; push_cast; linarith only []
+    · unfold cardVertP; rw [cardVertQ_b4 (by omega) (by omega)]
+      dsimp only; rw [dif_neg (by dsimp [b03, b02, b01, b0] at *; omega), dif_neg (by dsimp [b03, b02, b01, b0] at *; omega),
+        dif_neg (by dsimp [b03, b02, b01, b0] at *; omega), dif_neg (by dsimp [b03, b02, b01, b0] at *; omega),
+        if_neg (by dsimp [b03, b02, b01, b0] at *; omega)]
+      simp only [LinearMap.add_apply, gCoordULin_gPt hg, gCoordVLin_gPt hg]; push_cast; linarith only []
+  · have hu_le : ∀ r : ℕ, 2 ≤ r → r ≤ 3 + 5 * S.leftProbes.length →
+        gCoordULin S.g (cardVertP S (b03 + r)) ≤ uL := by
+      intro r hr1 hr2
+      unfold cardVertP; rw [cardVertQ_b4 (by omega) (by dsimp [b04, b03, b02, b01, b0] at *; omega)]
+      have hsub_r : b03 + r - (cardB0 S + cardB1 S + cardB2 S + cardB3 S) = r := by dsimp [b03, b02, b01, b0]; omega
+      simp only [hsub_r, dif_neg (show r ≠ 0 by omega), dif_neg (show r ≠ 1 by omega)]
+      by_cases hr_2 : r = 2
+      · rw [dif_pos hr_2, gCoordULin_gPt hg]
+      rw [dif_neg hr_2]
+      by_cases hr_pr : r < 3 + 5 * S.leftProbes.length
+      · rw [dif_pos hr_pr]
+        set h := S.leftProbes[(r - 3) / 5]'(by omega)
+        have hh_val := hS.leftProbes_mem h (List.getElem_mem _)
+        have hsub_u : (gCoordU S.g ⟨-3211, h⟩ : ℝ) ≤ uL - 200 := by
+          have hu_p : (gCoordU S.g ⟨-3211, h⟩ : ℝ) =
+              (S.g.re : ℝ) * (-3211 : ℝ) + (S.g.im : ℝ) * (h : ℝ) := by
+            unfold gCoordU VPort.qdot; push_cast; ring
+          have huL_eq : uL = (S.g.im : ℝ) * 2000 - 300198 / 100 := by
+            dsimp [uL]; unfold uL_ev; push_cast; rw [slabU_cast_eq]; ring
+          have hh' : (3000 : ℝ) ≤ (h : ℝ) ∧ (h : ℝ) ≤ 4000 := by
+            rcases hh_val with heq | heq <;> rw [heq] <;> norm_num
+          have him' := abs_le.mp him_le
+          nlinarith only [hu_p, huL_eq, hre_lo, hh'.1, hh'.2, him'.1, him'.2]
+        unfold leftProbeVertQ; dsimp only
+        have hmod : (r - 3) % 5 < 5 := Nat.mod_lt _ (by omega)
+        generalize (r - 3) % 5 = rem at hmod ⊢
+        interval_cases rem <;> simp only []
+        · rw [gCoordULin_gPt hg]
+        · rw [gCoordULin_gPt hg]; push_cast; linarith only [hsub_u]
+        · rw [gCoordULin_toComplex]; linarith only [hsub_u]
+        · rw [gCoordULin_gPt hg]; push_cast; linarith only [hsub_u]
+        · rw [gCoordULin_gPt hg]
+      · rw [dif_neg hr_pr, if_pos (by omega), gCoordULin_gPt hg]
+    have hk_eq : k = b03 + j4 := by dsimp [b03, b02, b01, b0] at hk0 hup ⊢; omega
+    have hk1_eq : k + 1 = b03 + (j4 + 1) := by dsimp [b03, b02, b01, b0] at hk0 hup ⊢; omega
+    rw [hk1_eq, hk_eq]
+    exact disjoint_seg_of_le (L := gCoordULin S.g) (t := uL) (fun p hp => hp.1)
+      (hu_le j4 (by omega) (by omega)) (hu_le (j4 + 1) (by omega) (by omega))
 
 /-- Every vertex in Block 0 has `u ≥ uR_od 1` and `v ≤ vTopEv 0`. -/
 private lemma cardVert_b0_bounds {S : CardSpec} (hS : ValidCardSpec S) {r : ℕ} (hr : r < cardB0 S) :
     (uR_od S.g 1 : ℝ) ≤ gCoordULin S.g (cardVertP S r) ∧
     gCoordVLin S.g (cardVertP S r) ≤ (vTopEv S.g 0 : ℝ) := by
   have hg := hS.g_unit
+  have hre_ne : S.g.re ≠ 0 := validCardSpec_g_re_ne_zero hS
   have ⟨hre_lo, hre_hi, him_le⟩ := validCardSpec_g_bounds hS
   have him' := abs_le.mp him_le
   have hvBot0 := vBot0_bounds hS
@@ -8522,8 +8208,8 @@ private lemma cardVert_b0_bounds {S : CardSpec} (hS : ValidCardSpec S) {r : ℕ}
     set h := S.rightProbes[(r - 2) / 5]'(by omega)
     have hh_val := hS.rightProbes_mem h (List.getElem_mem _)
     have hrx := hS.rightProbeX_bounds
-    have hrx' : (3209 : ℝ) ≤ (S.rightProbeX : ℝ) ∧ (S.rightProbeX : ℝ) ≤ 3210 :=
-      ⟨by exact_mod_cast hrx.1, by exact_mod_cast hrx.2⟩
+    have hrx' : (3209 : ℝ) ≤ (S.rightProbeX : ℝ) ∧ (S.rightProbeX : ℝ) ≤ 3211 :=
+      ⟨by exact_mod_cast hrx.1, le_trans (show (S.rightProbeX : ℝ) ≤ 3210 by exact_mod_cast hrx.2) (by norm_num)⟩
     have hh' : (3000 : ℝ) ≤ (h : ℝ) ∧ (h : ℝ) ≤ 4000 := by
       rcases hh_val with heq | heq | heq <;> rw [heq] <;> norm_num
     have hsub_u : (uR_ev S.g 0 : ℝ) + 200 ≤ (gCoordU S.g ⟨S.rightProbeX, h⟩ : ℝ) := by
@@ -8553,13 +8239,14 @@ private lemma cardVert_b0_bounds {S : CardSpec} (hS : ValidCardSpec S) {r : ℕ}
   rw [if_neg hr2]
   by_cases hr3 : r = 3 + 5 * S.rightProbes.length
   · rw [if_pos hr3, gCoordULin_gPt hg, gCoordVLin_gPt hg]; push_cast; exact ⟨by linarith only [hu_diff], le_rfl⟩
-  · rw [if_neg hr3, gCoordULin_gPt hg, gCoordVLin_gPt hg]; exact ⟨le_rfl, le_rfl⟩
+  · rw [if_neg hr3]; exact ⟨spineBR_gCoordU_ge_od1 hS, by rw [gCoordVLin_toComplex, gCoordV_spineBR hre_ne]⟩
 
 /-- Every vertex in Block 4 has `u ≤ uL_od 1` and `v ≤ vTopEv 0`. -/
 private lemma cardVert_b4_bounds {S : CardSpec} (hS : ValidCardSpec S) {r : ℕ} (hr : r < cardB4 S) :
     gCoordULin S.g (cardVertP S (cardB0 S + cardB1 S + cardB2 S + cardB3 S + r)) ≤ (uL_od S.g 1 : ℝ) ∧
     gCoordVLin S.g (cardVertP S (cardB0 S + cardB1 S + cardB2 S + cardB3 S + r)) ≤ (vTopEv S.g 0 : ℝ) := by
   have hg := hS.g_unit
+  have hre_ne : S.g.re ≠ 0 := validCardSpec_g_re_ne_zero hS
   have ⟨hre_lo, hre_hi, him_le⟩ := validCardSpec_g_bounds hS
   have him' := abs_le.mp him_le
   have hvBot0 := vBot0_bounds hS
@@ -8569,7 +8256,7 @@ private lemma cardVert_b4_bounds {S : CardSpec} (hS : ValidCardSpec S) {r : ℕ}
   have hsub_r : cardB0 S + cardB1 S + cardB2 S + cardB3 S + r - (cardB0 S + cardB1 S + cardB2 S + cardB3 S) = r := by omega
   simp only [hsub_r]
   by_cases hr0 : r = 0
-  · rw [dif_pos hr0, gCoordULin_gPt hg, gCoordVLin_gPt hg]; exact ⟨le_rfl, le_rfl⟩
+  · rw [dif_pos hr0]; exact ⟨spineBL_gCoordU_le_od1 hS, by rw [gCoordVLin_toComplex, gCoordV_spineBL hre_ne]⟩
   rw [dif_neg hr0]
   by_cases hr1 : r = 1
   · rw [dif_pos hr1, gCoordULin_gPt hg, gCoordVLin_gPt hg]; push_cast; exact ⟨by linarith only [hu_diff], le_rfl⟩
@@ -8612,54 +8299,48 @@ private lemma cardVert_b4_bounds {S : CardSpec} (hS : ValidCardSpec S) {r : ℕ}
     exact ⟨by linarith only [hu_diff], by linarith only [hvBot0.2, hvTop0.1]⟩
 
 set_option maxHeartbeats 400000 in
-/-- Odd-slab open chamfered rectangle `m < S.M` (extended by `1` into adjacent even slabs)
-lies in `(cardPolySimple S hS).polyInt`. -/
-lemma cardPoly_oddSlab_subset_interior {S : CardSpec} (hS : ValidCardSpec S)
-    {m : ℕ} (hm : m < S.M) :
-    gChamferRectOpen S.g (uL_od S.g (2 * m + 1) : ℝ) (uR_od S.g (2 * m + 1) : ℝ)
-      ((vTopEv S.g (2 * m) : ℝ) - 1)
-      (if m + 1 < S.M then (vBotEv S.g (2 * m + 2) : ℝ) + 1 else (vTopLast S : ℝ)) (2 / 1000) ⊆
-      (cardPolySimple S hS).polyInt := by
-  set uL : ℝ := (uL_od S.g (2 * m + 1) : ℝ)
-  set uR : ℝ := (uR_od S.g (2 * m + 1) : ℝ)
-  set vB : ℝ := (vTopEv S.g (2 * m) : ℝ) - 1
-  set vT : ℝ := if m + 1 < S.M then (vBotEv S.g (2 * m + 2) : ℝ) + 1 else (vTopLast S : ℝ)
+/-- Top-collar open chamfered rectangle lies in `(cardPolySimple S hS).polyInt`. -/
+lemma cardPoly_topCollar_subset_interior {S : CardSpec} (hS : ValidCardSpec S) :
+    gChamferRectOpen S.g (uL_ev S.g (2 * S.M - 1) : ℝ) (uR_ev S.g (2 * S.M - 1) : ℝ)
+      (vBotTop S : ℝ) (vTopLast S : ℝ) (2 / 1000) ⊆ (cardPolySimple S hS).polyInt := by
+  set uL : ℝ := (uL_ev S.g (2 * S.M - 1) : ℝ)
+  set uR : ℝ := (uR_ev S.g (2 * S.M - 1) : ℝ)
+  set vB : ℝ := (vBotTop S : ℝ)
+  set vT : ℝ := (vTopLast S : ℝ)
   set U := gChamferRectOpen S.g uL uR vB vT (2 / 1000)
   have hg := hS.g_unit
+  have hre_ne : S.g.re ≠ 0 := validCardSpec_g_re_ne_zero hS
+  have ⟨hre_lo, hre_hi, him_le⟩ := validCardSpec_g_bounds hS
   have hvBot0 := vBot0_bounds hS
   have hvTop0 := vTopEv0_bounds hS
-  have hvt_last := vTopLast_sub_vTopEv_ge hS hm
-  have hvT_ge : (slabV S.g (2 * m + 1) : ℝ) + 1900 ≤ vT := by
-    dsimp [vT]; split_ifs with hlt
-    · have h1 := (slabV_step_ge_le hS (2 * m + 1)).1
-      unfold vBotEv; push_cast; linarith only [h1]
-    · have hm_last : m = S.M - 1 := by omega
-      have h2m1 : 2 * m + 1 = 2 * S.M - 1 := by omega
-      unfold vTopLast; rw [← h2m1]; split_ifs <;> (push_cast; linarith only [])
-  have hvB_le : vB ≤ (slabV S.g (2 * m + 1) : ℝ) - 1900 := by
-    have h1 := (slabV_step_ge_le hS (2 * m)).1
-    dsimp [vB]; unfold vTopEv; push_cast; linarith only [h1]
-  -- Witness point: `slabCenterQ (2 * m + 1) = (0, 8000 * m + 6000)`
-  let p0 : Plane := c2p (slabCenterQ (2 * m + 1)).toComplex
-  have hp0_u : gCoordULin S.g p0 = (slabU S.g (2 * m + 1) : ℝ) := gCoordULin_toComplex S.g _
-  have hp0_v : gCoordVLin S.g p0 = (slabV S.g (2 * m + 1) : ℝ) := gCoordVLin_toComplex S.g _
+  have hvBotTop_ge := vTopEv0_lt_vBotTop hS
+  have hvTop_sub := vTopLast_sub_vBotTop_ge' hS
+  -- Witness point: `slabCenterQ (2 * S.M - 1) = (0, 8000 * S.M - 2000)`
+  let p0 : Plane := c2p (slabCenterQ (2 * S.M - 1)).toComplex
+  have hp0_u : gCoordULin S.g p0 = (slabU S.g (2 * S.M - 1) : ℝ) := gCoordULin_toComplex S.g _
+  have hp0_v : gCoordVLin S.g p0 = (slabV S.g (2 * S.M - 1) : ℝ) := gCoordVLin_toComplex S.g _
   have hp0_U : p0 ∈ U := by
-    have huL_eq : uL = (slabU S.g (2 * m + 1) : ℝ) - 300098 / 100 := by dsimp [uL]; unfold uL_od; push_cast; rfl
-    have huR_eq : uR = (slabU S.g (2 * m + 1) : ℝ) + 300098 / 100 := by dsimp [uR]; unfold uR_od; push_cast; rfl
+    have huL_eq : uL = (slabU S.g (2 * S.M - 1) : ℝ) - 300198 / 100 := by dsimp [uL]; unfold uL_ev; push_cast; rfl
+    have huR_eq : uR = (slabU S.g (2 * S.M - 1) : ℝ) + 300198 / 100 := by dsimp [uR]; unfold uR_ev; push_cast; rfl
+    have hvB_eq : vB = (slabV S.g (2 * S.M - 1) : ℝ) - 2050 := by dsimp [vB]; unfold vBotTop; push_cast; rfl
+    have hvT_ge : (slabV S.g (2 * S.M - 1) : ℝ) + 1900 ≤ vT := by
+      dsimp [vT]; unfold vTopLast; split_ifs <;> (push_cast; linarith)
     rw [show U = gChamferRectOpen S.g uL uR vB vT (2 / 1000) from rfl]
     refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;>
-      (simp only [hp0_u, hp0_v]; linarith only [huL_eq, huR_eq, hvT_ge, hvB_le])
+      (simp only [hp0_u, hp0_v]; linarith only [huL_eq, huR_eq, hvB_eq, hvT_ge])
   have hp0_int : p0 ∈ (cardPolySimple S hS).polyInt := by
     apply cardPoly_core_subset_interior hS
-    have hp0_0 : p0 0 = 0 := by dsimp [p0, slabCenterQ]; simp [GaussianRat.toComplex]
-    have hp0_1 : p0 1 = 4000 * (2 * (m : ℝ) + 1) + 2000 := by
-      dsimp [p0, slabCenterQ]; simp only [GaussianRat.toComplex]
-      change ((4000 * (2 * m + 1) + 2000 : ℕ) : ℝ) = _; push_cast; ring
-    have hm_lt : (m : ℝ) + 1 ≤ (S.M : ℝ) := by exact_mod_cast hm
-    have hm_nn : (0 : ℝ) ≤ (m : ℝ) := Nat.cast_nonneg m
+    have hp0_0 : p0 0 = 0 := by simp [p0, slabCenterQ, c2p, GaussianRat.toComplex]
+    have hp0_1 : p0 1 = 8000 * (S.M : ℝ) - 2000 := by
+      simp only [p0, slabCenterQ, c2p, GaussianRat.toComplex, Matrix.cons_val_one]
+      have hM1 := hS.M_ge
+      have hcast : ((2 * S.M - 1 : ℕ) : ℝ) = 2 * (S.M : ℝ) - 1 := by
+        rw [Nat.cast_sub (by omega)]; push_cast; ring
+      push_cast; rw [hcast]; ring
+    have hM2 : (2 : ℝ) ≤ (S.M : ℝ) := by exact_mod_cast hS.M_ge2
     change -2999 < p0 0 ∧ p0 0 < 2999 ∧ 70 < p0 1 ∧ p0 1 < 8000 * (S.M : ℝ) - 25
     rw [hp0_0, hp0_1]
-    refine ⟨by norm_num, by norm_num, by linarith only [hm_nn], by linarith only [hm_lt]⟩
+    exact ⟨by norm_num, by norm_num, by linarith only [hM2], by linarith only [hM2]⟩
   apply cardPoly_convexOpen_subset_interior hS (convex_gChamferRectOpen S.g uL uR vB vT (2 / 1000)) hp0_U hp0_int
   intro k hk
   let N := cardVertCount S
@@ -8670,373 +8351,423 @@ lemma cardPoly_oddSlab_subset_interior {S : CardSpec} (hS : ValidCardSpec S)
   let b04 := b03 + cardB4 S
   have hN_eq : N = b04 + cardB5 S := by dsimp [N, b04, b03, b02, b01, b0]; unfold cardVertCount; omega
   have hb0_ge : 5 ≤ b0 := by dsimp [b0]; unfold cardB0; omega
+  have hb1_eq : cardB1 S = 3 := rfl
   have hb2_ge : 4 ≤ cardB2 S := by unfold cardB2; omega
+  have hb3_eq : cardB3 S = 3 := rfl
   have hb4_ge : 5 ≤ cardB4 S := by unfold cardB4; omega
-  have hvBot0_le_vB : (vBot0 S.g : ℝ) ≤ vB := by
-    have h1 := slabV_mono_real hS (show 0 ≤ 2 * m by omega)
-    have hnn : (0 : ℝ) ≤ ((2 * m - 0 : ℕ) : ℝ) := Nat.cast_nonneg _
-    dsimp [vB]; unfold vTopEv; push_cast
-    linarith only [hvBot0.2, hvTop0.1, h1, hnn, show (vTopEv S.g 0 : ℝ) = (slabV S.g 0 : ℝ) + 2050 by unfold vTopEv; push_cast; rfl]
-  -- Bottom chain: `b04 - 1 ≤ k`, `v ≤ vBot0 ≤ vB`
+  have hv_b0_le : ∀ r : ℕ, r < b0 → gCoordVLin S.g (cardVertP S r) ≤ vB := fun r hr =>
+    le_trans (cardVert_b0_bounds hS hr).2 (by linarith only [hvBotTop_ge])
+  have hv_b4_le : ∀ r : ℕ, b03 ≤ r → r < b04 → gCoordVLin S.g (cardVertP S r) ≤ vB := by
+    intro r hr0 hr1
+    have h1 := (cardVert_b4_bounds hS (r := r - b03) (by dsimp [b04, b03, b02, b01, b0] at hr1 ⊢; omega)).2
+    rw [show cardB0 S + cardB1 S + cardB2 S + cardB3 S + (r - b03) = r by dsimp [b03, b02, b01, b0]; omega] at h1
+    linarith only [h1, hvBotTop_ge]
+  -- Bottom chain: `b04 - 1 ≤ k` (`v ≤ vBot0 < vB`)
   by_cases hbot : b04 - 1 ≤ k
   · apply disjoint_seg_of_le (L := gCoordVLin S.g) (t := vB) (fun p hp => hp.2.2.1)
-    · exact le_trans (cardVert_botChain_bounds (k := k) hS (Or.inr ⟨hbot, hk⟩)).1 hvBot0_le_vB
+    · linarith only [(cardVert_botChain_bounds hS (Or.inr ⟨hbot, hk⟩)).1, hvBot0.2, hvTop0.1, hvBotTop_ge]
     · by_cases hlast : k + 1 = N
-      · rw [hlast, Nat.mod_self]; exact le_trans (cardVert_botChain_bounds hS (Or.inl rfl)).1 hvBot0_le_vB
+      · rw [hlast, Nat.mod_self]
+        linarith only [(cardVert_botChain_bounds hS (Or.inl rfl)).1, hvBot0.2, hvTop0.1, hvBotTop_ge]
       · rw [Nat.mod_eq_of_lt (by omega)]
-        exact le_trans (cardVert_botChain_bounds (k := k + 1) hS (Or.inr ⟨by omega, by omega⟩)).1 hvBot0_le_vB
+        linarith only [(cardVert_botChain_bounds (k := k + 1) hS (Or.inr ⟨by omega, by omega⟩)).1, hvBot0.2, hvTop0.1, hvBotTop_ge]
   have hkn : (k + 1) % N = k + 1 := Nat.mod_eq_of_lt (by omega)
   rw [hkn]
-  -- Top chain: `b01 ≤ k < b02 - 1`
+  -- Block 0 (`k < b0`): both `k` and `k + 1` have `v ≤ vB`
+  by_cases hk0 : k < b0
+  · apply disjoint_seg_of_le (L := gCoordVLin S.g) (t := vB) (fun p hp => hp.2.2.1)
+    · exact hv_b0_le k hk0
+    · by_cases hk1 : k + 1 < b0
+      · exact hv_b0_le (k + 1) hk1
+      · unfold cardVertP; rw [cardVertQ_b1 (by omega) (by omega)]
+        simp only [show k + 1 - cardB0 S = 0 by dsimp [b0] at *; omega, gCoordVLin_toComplex, gCoordV_spineTR hre_ne hS.M_ge]; exact le_rfl
+  -- Block 1 (`b0 ≤ k < b01`, 3 vertices)
+  by_cases hk1 : k < b01
+  · have hj1 : k - b0 < 3 := by dsimp [b01, b0] at hk1 ⊢; omega
+    generalize hj1_eq : k - b0 = j1 at hj1
+    interval_cases j1
+    · -- `0 → 1`: `spineTR → (uR - 2/1000, vB)`, both have `v = vB`
+      apply disjoint_seg_of_le (L := gCoordVLin S.g) (t := vB) (fun p hp => hp.2.2.1)
+      · unfold cardVertP; rw [cardVertQ_b1 (by omega) hk1]
+        simp only [show k - cardB0 S = 0 by dsimp [b0] at hj1_eq; omega, gCoordVLin_toComplex, gCoordV_spineTR hre_ne hS.M_ge]; exact le_rfl
+      · unfold cardVertP; rw [cardVertQ_b1 (by omega) (by dsimp [b01, b0] at *; omega)]
+        simp only [show k + 1 - cardB0 S = 1 by dsimp [b0] at hj1_eq; omega, gCoordVLin_gPt hg]; exact le_rfl
+    · -- `1 → 2`: BR chamfer `u - v = uR - vB - 2/1000`
+      apply disjoint_seg_of_ge (L := gCoordULin S.g - gCoordVLin S.g) (t := uR - vB - 2 / 1000) (fun p hp => hp.2.2.2.2.2.2.2)
+      · unfold cardVertP; rw [cardVertQ_b1 (by omega) hk1]
+        simp only [show k - cardB0 S = 1 by dsimp [b0] at hj1_eq; omega, LinearMap.sub_apply, gCoordULin_gPt hg, gCoordVLin_gPt hg]; push_cast; linarith only []
+      · unfold cardVertP; rw [cardVertQ_b1 (by omega) (by dsimp [b01, b0] at *; omega)]
+        simp only [show k + 1 - cardB0 S = 2 by dsimp [b0] at hj1_eq; omega, LinearMap.sub_apply, gCoordULin_gPt hg, gCoordVLin_gPt hg]; push_cast; linarith only []
+    · -- `2 → b01`: right wall `u = uR`
+      apply disjoint_seg_of_ge (L := gCoordULin S.g) (t := uR) (fun p hp => hp.2.1)
+      · unfold cardVertP; rw [cardVertQ_b1 (by omega) hk1]
+        simp only [show k - cardB0 S = 2 by dsimp [b0] at hj1_eq; omega, gCoordULin_gPt hg]; exact le_rfl
+      · unfold cardVertP; rw [cardVertQ_b2 (by dsimp [b01, b0] at *; omega) (by dsimp [b02, b01, b0] at *; omega)]
+        dsimp only; rw [dif_pos (by dsimp [b01, b0] at *; omega), gCoordULin_gPt hg]
+  -- Block 2 (`b01 ≤ k < b02 - 1`)
+  by_cases hk2 : k < b02 - 1
+  · set j2 := k - (cardB0 S + cardB1 S)
+    have hb2_def : cardB2 S = 4 + 16 * S.outPorts.length := rfl
+    have hj2_lt : j2 < 3 + 16 * S.outPorts.length := by dsimp [b02, b01, b0] at hk2 ⊢; omega
+    by_cases h20 : j2 = 0
+    · apply disjoint_seg_of_ge (L := gCoordULin S.g + gCoordVLin S.g) (t := uR + vT - 2 / 1000) (fun p hp => hp.2.2.2.2.2.1)
+      · unfold cardVertP; rw [cardVertQ_b2 (by omega) (by omega)]
+        dsimp only; rw [dif_pos h20]; simp only [LinearMap.add_apply, gCoordULin_gPt hg, gCoordVLin_gPt hg]; push_cast; linarith only []
+      · unfold cardVertP; rw [cardVertQ_b2 (by omega) (by omega)]
+        dsimp only; rw [dif_neg (by omega), dif_pos (by omega)]; simp only [LinearMap.add_apply, gCoordULin_gPt hg, gCoordVLin_gPt hg]; push_cast; linarith only []
+    by_cases h2last : j2 = 2 + 16 * S.outPorts.length
+    · apply disjoint_seg_of_le (L := gCoordULin S.g - gCoordVLin S.g) (t := uL - vT + 2 / 1000) (fun p hp => hp.2.2.2.2.2.2.1)
+      · unfold cardVertP; rw [cardVertQ_b2 (by omega) (by omega)]
+        dsimp only; rw [dif_neg (by omega), dif_neg (by omega), dif_neg (by omega), if_pos h2last]
+        simp only [LinearMap.sub_apply, gCoordULin_gPt hg, gCoordVLin_gPt hg]; push_cast; linarith only []
+      · unfold cardVertP; rw [cardVertQ_b2 (by omega) (by omega)]
+        dsimp only; rw [dif_neg (by omega), dif_neg (by omega), dif_neg (by omega), if_neg (by omega)]
+        simp only [LinearMap.sub_apply, gCoordULin_gPt hg, gCoordVLin_gPt hg]; push_cast; linarith only []
+    · have hv_ge : ∀ r : ℕ, 1 ≤ r → r ≤ 2 + 16 * S.outPorts.length → vT ≤ gCoordVLin S.g (cardVertP S (b01 + r)) := by
+        intro r hr1 hr2
+        unfold cardVertP; rw [cardVertQ_b2 (by dsimp [b01, b0]; omega) (by dsimp [b02, b01, b0]; omega)]
+        have hsub_r : b01 + r - (cardB0 S + cardB1 S) = r := by dsimp [b01, b0]; omega
+        simp only [hsub_r, dif_neg (show r ≠ 0 by omega)]
+        by_cases h1 : r = 1
+        · rw [dif_pos h1, gCoordVLin_gPt hg]
+        rw [dif_neg h1]
+        by_cases hpo : r < 2 + 16 * S.outPorts.length
+        · rw [dif_pos hpo]
+          set j := (r - 2) / 16
+          have hj : j < S.outPorts.length := by omega
+          set pt := S.outPorts[j]'hj
+          have hpt_mem : pt ∈ S.outPorts := List.getElem_mem hj
+          have hms := (outPort_module_simple (hS.outPorts_props pt hpt_mem).2.2 (validCardSpec_outPort_hvTop hS hpt_mem)).1
+          have hsub_lt : (r - 2) % 16 < 16 := Nat.mod_lt _ (by omega)
+          by_cases hs15 : (r - 2) % 16 = 15
+          · unfold outPortVertQ; simp only [hs15, gCoordVLin_gPt hg]; exact le_rfl
+          by_cases hs0 : (r - 2) % 16 = 0
+          · unfold outPortVertQ; simp only [hs0, gCoordVLin_gPt hg]; exact le_rfl
+          by_cases hs14 : (r - 2) % 16 = 14
+          · unfold outPortVertQ; simp only [hs14, gCoordVLin_gPt hg]
+            have hvt_d := validCardSpec_outPort_hvTop hS hpt_mem
+            dsimp [vT]; push_cast; linarith only [hvt_d.2]
+          · have hbox := hms ⟨(r - 2) % 16, by omega⟩ _ (left_mem_segment ℝ _ _)
+            have hvt_d := validCardSpec_outPort_hvTop hS hpt_mem
+            have hbox_lo_all : ∀ a : Fin 15, 1 ≤ a.1 → a.1 ≤ 13 → (-21900 : ℝ) ≤ ((outPortEdgeBoxZ a).2.2.1 : ℝ) :=
+              fun ⟨a, ha⟩ h1 h13 => by interval_cases a <;> (unfold outPortEdgeBoxZ; norm_num)
+            have hbox_lo := hbox_lo_all ⟨(r - 2) % 16, by omega⟩ (by dsimp only; omega) (by dsimp only; omega)
+            have hvB_ge : (vT : ℝ) ≤ (gCoordV S.g pt.apex : ℝ) + ((outPortEdgeBoxZ ⟨(r - 2) % 16, by omega⟩).2.2.1 : ℝ) / 1000 := by
+              dsimp [vT]; linarith only [hvt_d.2, hbox_lo]
+            have hbox_v : (gCoordV S.g pt.apex : ℝ) + ((outPortEdgeBoxZ ⟨(r - 2) % 16, by omega⟩).2.2.1 : ℝ) / 1000 ≤
+                gCoordVLin S.g (c2p (outPortVertQ S.g (vTopLast S) pt ⟨(r - 2) % 16, by omega⟩).toComplex) := by
+              linarith only [hbox.2.2.1]
+            exact le_trans hvB_ge hbox_v
+        · rw [dif_neg hpo, if_pos (by omega), gCoordVLin_gPt hg]
+      have hk_eq : k = b01 + j2 := by dsimp [b01, b0] at hk1 ⊢; omega
+      have hk1_eq : k + 1 = b01 + (j2 + 1) := by dsimp [b01, b0] at hk1 ⊢; omega
+      rw [hk1_eq, hk_eq]
+      exact disjoint_seg_of_ge (L := gCoordVLin S.g) (t := vT) (fun p hp => hp.2.2.2.1)
+        (hv_ge j2 (by omega) (by omega)) (hv_ge (j2 + 1) (by omega) (by omega))
+  -- Edge `b02 - 1 → b02`: left wall `u = uL`
+  by_cases htl : k = b02 - 1
+  · apply disjoint_seg_of_le (L := gCoordULin S.g) (t := uL) (fun p hp => hp.1)
+    · unfold cardVertP; rw [cardVertQ_b2 (by dsimp [b02, b01, b0] at htl ⊢; omega) (by dsimp [b02, b01, b0] at htl ⊢; omega)]
+      have hb2_def : cardB2 S = 4 + 16 * S.outPorts.length := rfl
+      dsimp only; rw [dif_neg (by dsimp [b02, b01, b0] at htl ⊢; omega), dif_neg (by dsimp [b02, b01, b0] at htl ⊢; omega),
+        dif_neg (by dsimp [b02, b01, b0] at htl ⊢; omega), if_neg (by dsimp [b02, b01, b0] at htl ⊢; omega), gCoordULin_gPt hg]
+    · unfold cardVertP; rw [cardVertQ_b3 (by dsimp [b02, b01, b0] at htl ⊢; omega) (by dsimp [b03, b02, b01, b0] at htl ⊢; omega)]
+      simp only [show k + 1 - (cardB0 S + cardB1 S + cardB2 S) = 0 by dsimp [b02, b01, b0] at htl ⊢; omega, gCoordULin_gPt hg]; exact le_rfl
+  -- Block 3 (`b02 ≤ k < b03`, 3 vertices)
+  by_cases hk3 : k < b03
+  · have hj3 : k - b02 < 3 := by dsimp [b03, b02, b01, b0] at hk3 ⊢; omega
+    generalize hj3_eq : k - b02 = j3 at hj3
+    interval_cases j3
+    · apply disjoint_seg_of_le (L := gCoordULin S.g + gCoordVLin S.g) (t := uL + vB + 2 / 1000) (fun p hp => hp.2.2.2.2.1)
+      · unfold cardVertP; rw [cardVertQ_b3 (by omega) hk3]
+        simp only [show k - (cardB0 S + cardB1 S + cardB2 S) = 0 by dsimp [b02, b01, b0] at hj3_eq; omega, LinearMap.add_apply, gCoordULin_gPt hg, gCoordVLin_gPt hg]; push_cast; linarith only []
+      · unfold cardVertP; rw [cardVertQ_b3 (by omega) (by dsimp [b03, b02, b01, b0] at *; omega)]
+        simp only [show k + 1 - (cardB0 S + cardB1 S + cardB2 S) = 1 by dsimp [b02, b01, b0] at hj3_eq; omega, LinearMap.add_apply, gCoordULin_gPt hg, gCoordVLin_gPt hg]; push_cast; linarith only []
+    · apply disjoint_seg_of_le (L := gCoordVLin S.g) (t := vB) (fun p hp => hp.2.2.1)
+      · unfold cardVertP; rw [cardVertQ_b3 (by omega) hk3]
+        simp only [show k - (cardB0 S + cardB1 S + cardB2 S) = 1 by dsimp [b02, b01, b0] at hj3_eq; omega, gCoordVLin_gPt hg]; exact le_rfl
+      · unfold cardVertP; rw [cardVertQ_b3 (by omega) (by dsimp [b03, b02, b01, b0] at *; omega)]
+        simp only [show k + 1 - (cardB0 S + cardB1 S + cardB2 S) = 2 by dsimp [b02, b01, b0] at hj3_eq; omega, gCoordVLin_toComplex, gCoordV_spineTL hre_ne hS.M_ge]; exact le_rfl
+    · apply disjoint_seg_of_le (L := gCoordVLin S.g) (t := vB) (fun p hp => hp.2.2.1)
+      · unfold cardVertP; rw [cardVertQ_b3 (by omega) hk3]
+        simp only [show k - (cardB0 S + cardB1 S + cardB2 S) = 2 by dsimp [b02, b01, b0] at hj3_eq; omega, gCoordVLin_toComplex, gCoordV_spineTL hre_ne hS.M_ge]; exact le_rfl
+      · exact hv_b4_le (k + 1) (by omega) (by omega)
+  -- Block 4 (`b03 ≤ k < b04 - 1`): both have `v ≤ vB`
+  exact disjoint_seg_of_le (L := gCoordVLin S.g) (t := vB) (fun p hp => hp.2.2.1)
+    (hv_b4_le k (by omega) (by omega)) (hv_b4_le (k + 1) (by omega) (by omega))
+
+set_option maxHeartbeats 400000 in
+/-- **Card Spine Interior Containment**: For any valid card `S`, the open spine rectangle
+`(-3001, 3001) × (70, 8000 * S.M - 25)` lies in `(cardPolySimple S hS).polyInt`. -/
+lemma cardPoly_spine_subset_interior {S : CardSpec} (hS : ValidCardSpec S) :
+    {p : Plane | -3001 < p 0 ∧ p 0 < 3001 ∧ 70 < p 1 ∧ p 1 < (8000 * S.M : ℝ) - 25} ⊆
+      (cardPolySimple S hS).polyInt := by
+  set U : Set Plane := {p : Plane | -3001 < p 0 ∧ p 0 < 3001 ∧ 70 < p 1 ∧ p 1 < (8000 * S.M : ℝ) - 25}
+  have hg := hS.g_unit
+  have ⟨hre_lo, hre_hi, him_le⟩ := validCardSpec_g_bounds hS
+  have him' := abs_le.mp him_le
+  have hM1 : (1 : ℝ) ≤ (S.M : ℝ) := by exact_mod_cast hS.M_ge
+  have hvb := vBot0_bounds hS
+  have hconv : Convex ℝ U := by
+    intro x hx y hy a b ha hb hab
+    dsimp only [U, Set.mem_setOf_eq] at hx hy ⊢
+    have h0 : (a • x + b • y) 0 = a * x 0 + b * y 0 := rfl
+    have h1 : (a • x + b • y) 1 = a * x 1 + b * y 1 := rfl
+    by_cases ha0 : a = 0
+    · subst ha0; have hb1 : b = 1 := by linarith only [hab]
+      subst hb1; rw [h0, h1]; exact ⟨by linarith only [hy.1], by linarith only [hy.2.1], by linarith only [hy.2.2.1], by linarith only [hy.2.2.2]⟩
+    · have ha_pos : 0 < a := lt_of_le_of_ne ha (Ne.symm ha0)
+      exact ⟨by rw [h0]; nlinarith only [hx.1, hy.1, ha_pos, hb, hab],
+             by rw [h0]; nlinarith only [hx.2.1, hy.2.1, ha_pos, hb, hab],
+             by rw [h1]; nlinarith only [hx.2.2.1, hy.2.2.1, ha_pos, hb, hab],
+             by rw [h1]; nlinarith only [hx.2.2.2, hy.2.2.2, ha_pos, hb, hab]⟩
+  let p0 : Plane := c2p ⟨0, 2000⟩
+  have hp0_U : p0 ∈ U := by
+    have h0 : p0 0 = 0 := by simp [p0, c2p]
+    have h1 : p0 1 = 2000 := by simp [p0, c2p]
+    change -3001 < p0 0 ∧ p0 0 < 3001 ∧ 70 < p0 1 ∧ p0 1 < (8000 * S.M : ℝ) - 25
+    rw [h0, h1]; exact ⟨by norm_num, by norm_num, by norm_num, by linarith only [hM1]⟩
+  have hp0_int : p0 ∈ (cardPolySimple S hS).polyInt := by
+    apply cardPoly_core_subset_interior hS
+    have h0 : p0 0 = 0 := by simp [p0, c2p]
+    have h1 : p0 1 = 2000 := by simp [p0, c2p]
+    change -2999 < p0 0 ∧ p0 0 < 2999 ∧ 70 < p0 1 ∧ p0 1 < (8000 * S.M : ℝ) - 25
+    rw [h0, h1]; exact ⟨by norm_num, by norm_num, by norm_num, by linarith only [hM1]⟩
+  apply cardPoly_convexOpen_subset_interior hS hconv hp0_U hp0_int
+  intro k hk
+  let N := cardVertCount S
+  let b0 := cardB0 S
+  let b01 := b0 + cardB1 S
+  let b02 := b01 + cardB2 S
+  let b03 := b02 + cardB3 S
+  let b04 := b03 + cardB4 S
+  have hN_eq : N = b04 + cardB5 S := by dsimp [N, b04, b03, b02, b01, b0]; unfold cardVertCount; omega
+  have hb0_ge : 5 ≤ b0 := by dsimp [b0]; unfold cardB0; omega
+  have hb1_eq : cardB1 S = 3 := rfl
+  have hb2_ge : 4 ≤ cardB2 S := by unfold cardB2; omega
+  have hb3_eq : cardB3 S = 3 := rfl
+  have hb4_ge : 5 ≤ cardB4 S := by unfold cardB4; omega
+  have hgPt_x : ∀ (u v : ℚ), (c2p (gPt S.g u v).toComplex) 0 = (S.g.re : ℝ) * (u : ℝ) - (S.g.im : ℝ) * (v : ℝ) := by
+    intro u v; simp only [gPt, c2p_zero_coord, GaussianRat.toComplex, GaussianRat.mul_re, Rat.cast_sub, Rat.cast_mul]; ring
+  have hslab_cancel : ∀ j : ℕ, (S.g.re : ℝ) * (slabU S.g j : ℝ) - (S.g.im : ℝ) * (slabV S.g j : ℝ) = 0 := by
+    intro j; rw [slabU_cast_eq, slabV_cast_eq]; ring
+  have hgPt_x_ge : ∀ (j : ℕ) (u v : ℚ),
+      (slabU S.g j : ℝ) + 3001.5 ≤ (u : ℝ) → |(v : ℝ) - (slabV S.g j : ℝ)| ≤ 2100 →
+      (3001 : ℝ) ≤ (c2p (gPt S.g u v).toComplex) 0 := by
+    intro j u v hu hv
+    rw [hgPt_x]; have hcan := hslab_cancel j
+    have hv' := abs_le.mp hv
+    have hdiff : (S.g.re : ℝ) * (u : ℝ) - (S.g.im : ℝ) * (v : ℝ) =
+        (S.g.re : ℝ) * ((u : ℝ) - (slabU S.g j : ℝ)) - (S.g.im : ℝ) * ((v : ℝ) - (slabV S.g j : ℝ)) := by
+      linarith only [hcan]
+    rw [hdiff]; nlinarith only [hu, hv'.1, hv'.2, hre_lo, him'.1, him'.2]
+  have hgPt_x_le : ∀ (j : ℕ) (u v : ℚ),
+      (u : ℝ) ≤ (slabU S.g j : ℝ) - 3001.5 → |(v : ℝ) - (slabV S.g j : ℝ)| ≤ 2100 →
+      (c2p (gPt S.g u v).toComplex) 0 ≤ -3001 := by
+    intro j u v hu hv
+    rw [hgPt_x]; have hcan := hslab_cancel j
+    have hv' := abs_le.mp hv
+    have hdiff : (S.g.re : ℝ) * (u : ℝ) - (S.g.im : ℝ) * (v : ℝ) =
+        (S.g.re : ℝ) * ((u : ℝ) - (slabU S.g j : ℝ)) - (S.g.im : ℝ) * ((v : ℝ) - (slabV S.g j : ℝ)) := by
+      linarith only [hcan]
+    rw [hdiff]; nlinarith only [hu, hv'.1, hv'.2, hre_lo, him'.1, him'.2]
+  have hy_le_bot : ∀ p : Plane, |p 0| ≤ 3212 → gCoordVLin S.g p ≤ (vBot0 S.g : ℝ) → p 1 ≤ 70 := by
+    intro p hx hv
+    have hgv : gCoordVLin S.g p = -(S.g.im : ℝ) * p 0 + (S.g.re : ℝ) * p 1 := rfl
+    have him_p0 : |(S.g.im : ℝ) * p 0| ≤ (1 / 10 ^ 6) * 3212 := by
+      rw [abs_mul]; exact mul_le_mul him_le hx (abs_nonneg _) (by norm_num)
+    have him'' := (abs_le.mp him_p0).2
+    nlinarith only [hv, hvb.2, hgv, him'', hre_lo, hre_hi]
+  have hy_ge_top : ∀ p : Plane, |p 0| ≤ 3212 → (vTopLast S : ℝ) - 2 / 1000 ≤ gCoordVLin S.g p →
+      (8000 * S.M : ℝ) - 25 ≤ p 1 := by
+    intro p hx hv
+    have hgv : gCoordVLin S.g p = -(S.g.im : ℝ) * p 0 + (S.g.re : ℝ) * p 1 := rfl
+    have him_p0 : |(S.g.im : ℝ) * p 0| ≤ (1 / 10 ^ 6) * 3212 := by
+      rw [abs_mul]; exact mul_le_mul him_le hx (abs_nonneg _) (by norm_num)
+    have him'' := (abs_le.mp him_p0).1
+    have hvt_lo : (S.g.re : ℝ) * (8000 * (S.M : ℝ) - 2000) + 197798 / 100 ≤ (vTopLast S : ℝ) := by
+      unfold vTopLast
+      have hsv : (slabV S.g (2 * S.M - 1) : ℝ) = (S.g.re : ℝ) * (8000 * (S.M : ℝ) - 2000) := by
+        rw [slabV_cast_eq]; have hM := hS.M_ge
+        rw [Nat.cast_sub (by omega)]; push_cast; ring
+      split_ifs <;> (push_cast; rw [hsv]; try linarith)
+    nlinarith only [hv, hvt_lo, hgv, him'', hre_lo, hre_hi, hM1]
+  let L0 : Plane →ₗ[ℝ] ℝ := { toFun := fun p => p 0, map_add' := fun _ _ => rfl, map_smul' := fun _ _ => rfl }
+  let L1 : Plane →ₗ[ℝ] ℝ := { toFun := fun p => p 1, map_add' := fun _ _ => rfl, map_smul' := fun _ _ => rfl }
+  -- Case 1: Top chain (`b01 ≤ k < b02 - 1`): `v ≥ vTopLast S - 2/1000`, so any point with `|x 0| < 3001` has `x 1 ≥ 8000*S.M - 25`!
   by_cases htop : b01 ≤ k ∧ k + 1 < b02
-  · by_cases hlt : m + 1 < S.M
-    · have hvT_lt : vT ≤ (vTopLast S : ℝ) - 2 / 1000 := by
-        dsimp [vT]; rw [if_pos hlt]
-        have h1 := vTopLast_sub_vTopEv_ge hS hlt
-        rw [show 2 * (m + 1) = 2 * m + 2 by omega] at h1
-        simp only [vBotEv, vTopEv] at h1 ⊢; push_cast at h1 ⊢; linarith only [h1]
-      apply disjoint_seg_of_ge (L := gCoordVLin S.g) (t := vT) (fun p hp => hp.2.2.2.1)
-      · exact le_trans hvT_lt (cardVert_topChain_bounds (k := k) hS htop.1 (by omega)).1
-      · exact le_trans hvT_lt (cardVert_topChain_bounds (k := k + 1) hS (by omega) htop.2).1
-    · have hm_last : 2 * m + 1 = 2 * S.M - 1 := by omega
-      have hvT_eq : vT = (vTopLast S : ℝ) := if_neg hlt
-      by_cases hk_tr : k = b01
-      · -- TR chamfer `0 → 1`: `u + v = uR + vT - 2/1000`
-        apply disjoint_seg_of_ge (L := gCoordULin S.g + gCoordVLin S.g) (t := uR + vT - 2 / 1000) (fun p hp => hp.2.2.2.2.2.1)
-        · unfold cardVertP; rw [cardVertQ_b2 (by dsimp [b01, b0] at *; omega) (by dsimp [b02, b01, b0] at *; omega)]
-          dsimp only; rw [dif_pos (by dsimp [b01, b0] at *; omega)]
-          simp only [LinearMap.add_apply, gCoordULin_gPt hg, gCoordVLin_gPt hg, hvT_eq]; dsimp [uR]; rw [hm_last]; push_cast; linarith only []
-        · unfold cardVertP; rw [cardVertQ_b2 (by dsimp [b01, b0] at *; omega) (by dsimp [b02, b01, b0] at *; omega)]
-          dsimp only; rw [dif_neg (by dsimp [b01, b0] at *; omega), dif_pos (by dsimp [b01, b0] at *; omega)]
-          simp only [LinearMap.add_apply, gCoordULin_gPt hg, gCoordVLin_gPt hg, hvT_eq]; dsimp [uR]; rw [hm_last]; push_cast; linarith only []
-      by_cases hk_tl : k = b02 - 2
-      · -- TL chamfer `(2+16o) → (3+16o)`: `u - v = uL - vT + 2/1000`
-        have hb2_def : cardB2 S = 4 + 16 * S.outPorts.length := rfl
-        apply disjoint_seg_of_le (L := gCoordULin S.g - gCoordVLin S.g) (t := uL - vT + 2 / 1000) (fun p hp => hp.2.2.2.2.2.2.1)
-        · unfold cardVertP; rw [cardVertQ_b2 (by dsimp [b02, b01, b0] at *; omega) (by dsimp [b02, b01, b0] at *; omega)]
-          dsimp only; rw [dif_neg (by dsimp [b02, b01, b0] at *; omega), dif_neg (by dsimp [b02, b01, b0] at *; omega),
-            dif_neg (by dsimp [b02, b01, b0] at *; omega), if_pos (by dsimp [b02, b01, b0] at *; omega)]
-          simp only [LinearMap.sub_apply, gCoordULin_gPt hg, gCoordVLin_gPt hg, hvT_eq]; dsimp [uL]; rw [hm_last]; push_cast; linarith only []
-        · unfold cardVertP; rw [cardVertQ_b2 (by dsimp [b02, b01, b0] at *; omega) (by dsimp [b02, b01, b0] at *; omega)]
-          dsimp only; rw [dif_neg (by dsimp [b02, b01, b0] at *; omega), dif_neg (by dsimp [b02, b01, b0] at *; omega),
-            dif_neg (by dsimp [b02, b01, b0] at *; omega), if_neg (by dsimp [b02, b01, b0] at *; omega)]
-          simp only [LinearMap.sub_apply, gCoordULin_gPt hg, gCoordVLin_gPt hg, hvT_eq]; dsimp [uL]; rw [hm_last]; push_cast; linarith only []
-      · -- Middle of top chain: `b01 < k` and `k + 1 < b02 - 1`, both endpoints have `v ≥ vTopLast = vT`!
-        apply disjoint_seg_of_ge (L := gCoordVLin S.g) (t := vT) (fun p hp => hp.2.2.2.1)
-        · rw [hvT_eq]; exact (cardVert_topChain_bounds (k := k) hS htop.1 (by omega)).2 (by omega) (by omega)
-        · rw [hvT_eq]; exact (cardVert_topChain_bounds (k := k + 1) hS (by omega) htop.2).2 (by omega) (by omega)
-  -- Helper: right-side vertices in Block 1 (`m' = 1 + (r - b0)/6`)
-  have hb1_len : cardB1 S = 6 * (S.M - 1) := rfl
-  have hb3_len : cardB3 S = 6 * (S.M - 1) := rfl
-  -- Right side: `k < b01`
+  · rw [Nat.mod_eq_of_lt (by omega), Set.disjoint_left]
+    intro x hxU hxS
+    have hv := (seg_lin_bounds (gCoordVLin S.g) hxS).1
+    have h1 := (cardVert_topChain_bounds hS htop.1 (by omega)).1
+    have h2 := (cardVert_topChain_bounds hS (by omega) htop.2).1
+    have hy := hy_ge_top x (abs_le.mpr ⟨by linarith only [hxU.1], by linarith only [hxU.2.1]⟩) (le_trans (le_min h1 h2) hv)
+    linarith only [hy, hxU.2.2.2]
+  -- Case 2: Bottom chain (`b04 - 1 ≤ k`): `v ≤ vBot0 S.g`, so any point with `|x 0| < 3001` has `x 1 ≤ 70`!
+  by_cases hbot : b04 - 1 ≤ k
+  · rw [Set.disjoint_left]; intro x hxU hxS
+    have hv := (seg_lin_bounds (gCoordVLin S.g) hxS).2
+    have h1 := (cardVert_botChain_bounds hS (Or.inr ⟨hbot, hk⟩)).1
+    have h2 : gCoordVLin S.g (cardVertP S ((k + 1) % N)) ≤ (vBot0 S.g : ℝ) := by
+      by_cases hlast : k + 1 = N
+      · rw [hlast, Nat.mod_self]; exact (cardVert_botChain_bounds hS (Or.inl rfl)).1
+      · rw [Nat.mod_eq_of_lt (by omega)]; exact (cardVert_botChain_bounds (k := k + 1) hS (Or.inr ⟨by omega, by omega⟩)).1
+    have hy := hy_le_bot x (abs_le.mpr ⟨by linarith only [hxU.1], by linarith only [hxU.2.1]⟩) (le_trans hv (max_le h1 h2))
+    linarith only [hy, hxU.2.2.1]
+  have hkn : (k + 1) % N = k + 1 := Nat.mod_eq_of_lt (by omega)
+  rw [hkn]
+  -- Case 3: Right side (`k < b01`): every vertex `r ≤ b01` has `p 0 ≥ 3001`!
   by_cases hright : k < b01
-  · -- For `m' ≤ m`: `v ≤ vTopEv (2*m)`. Only `m' = m` (or Block 0 if `m = 0`) has `v > vB = vTopEv (2*m) - 1`, and those vertices ALL have `u ≥ uR`!
-    -- For `m' = m + 1`: vertices `0..4` have `u ≥ uR`, vertex `5` has `v = vTopEv (2*m+2) > vT`.
-    -- For `m' > m + 1`: `v ≥ vBotEv (2*m') > vT`.
-    -- Key fact: EVERY vertex `r` with `r ≤ b01` satisfies `v ≤ vB ∨ vT ≤ v ∨ uR ≤ u`!
-    -- Even better: for EVERY edge `(k, k + 1)` with `k < b01`, both endpoints share ONE of `{v ≤ vB, vT ≤ v, uR ≤ u}`!
-    by_cases hk0 : k < b0
-    · by_cases hm0 : m = 0
-      · subst hm0
-        -- Every vertex in Block 0 has `u ≥ uR_od 1 = uR`, and if `k + 1 = b0` then vertex `b0` is either `uR_od 1` (Block 1, rem 0) or `uR_od (2*1-1)` (Block 2, `k = 0`)!
-        apply disjoint_seg_of_ge (L := gCoordULin S.g) (t := uR) (fun p hp => hp.2.1)
-        · exact (cardVert_b0_bounds hS hk0).1
-        · by_cases hk1 : k + 1 < b0
-          · exact (cardVert_b0_bounds hS hk1).1
-          · by_cases hM1 : S.M = 1
-            · unfold cardVertP; rw [cardVertQ_b2 (by dsimp [b01, b0] at *; omega) (by dsimp [b02, b01, b0] at *; omega)]
-              dsimp only; rw [dif_pos (by dsimp [b01, b0] at *; omega), gCoordULin_gPt hg]
-              dsimp [uR]; rw [show 2 * S.M - 1 = 1 by omega]
-            · unfold cardVertP; rw [cardVertQ_b1 (by dsimp [b0] at *; omega) (by dsimp [b01, b0] at *; omega)]
-              dsimp only; rw [show (k + 1 - cardB0 S) % 6 = 0 by dsimp [b0] at *; omega,
-                show 1 + (k + 1 - cardB0 S) / 6 = 1 by dsimp [b0] at *; omega]; simp only [gCoordULin_gPt hg]; exact le_rfl
-      · -- `m ≥ 1`, `k < b0`: `v ≤ vTopEv 0 ≤ vB` for `k`, and for `k + 1` either `< b0` or `= b0` (`vBotEv 2 ≤ vB`)!
-        have hv0_le : (vTopEv S.g 0 : ℝ) ≤ vB := by
-          have h1 := slabV_mono_real hS (show 0 ≤ 2 * m by omega); rw [Nat.sub_zero] at h1
-          have hm2 : (2 : ℝ) ≤ 2 * (m : ℝ) := by exact_mod_cast (show 2 ≤ 2 * m by omega)
-          dsimp [vB]; unfold vTopEv; push_cast at h1 ⊢; linarith only [h1, hm2]
-        apply disjoint_seg_of_le (L := gCoordVLin S.g) (t := vB) (fun p hp => hp.2.2.1)
-        · exact le_trans (cardVert_b0_bounds hS hk0).2 hv0_le
-        · by_cases hk1 : k + 1 < b0
-          · exact le_trans (cardVert_b0_bounds hS hk1).2 hv0_le
-          · unfold cardVertP; rw [cardVertQ_b1 (by dsimp [b0] at *; omega) (by dsimp [b01, b0] at *; omega)]
-            dsimp only; rw [show (k + 1 - cardB0 S) % 6 = 0 by dsimp [b0] at *; omega,
-              show 1 + (k + 1 - cardB0 S) / 6 = 1 by dsimp [b0] at *; omega]; simp only [gCoordVLin_gPt hg]
-            have h1 := slabV_mono_real hS (show 2 ≤ 2 * m by omega)
-            have hnn : (0 : ℝ) ≤ ((2 * m - 2 : ℕ) : ℝ) := Nat.cast_nonneg _
-            dsimp [vB]; unfold vBotEv vTopEv; push_cast at h1 ⊢; linarith only [h1, hnn]
-    · -- Block 1: `b0 ≤ k < b01`, `m' = 1 + (k - b0) / 6`
-      set j1 := k - cardB0 S
-      set m' := 1 + j1 / 6
-      have hm'_lt : m' < S.M := by dsimp [b01, b0] at hright; omega
-      by_cases hle_m : m' < m ∨ (m' = m ∧ j1 % 6 ≤ 1)
-      · -- Both endpoints have `v ≤ vB`!
-        have hv_b1_le : ∀ r : ℕ, b0 ≤ r → r < b01 →
-            (1 + (r - cardB0 S) / 6 < m ∨ (1 + (r - cardB0 S) / 6 = m ∧ (r - cardB0 S) % 6 ≤ 2)) →
-            gCoordVLin S.g (cardVertP S r) ≤ vB := by
-          intro r hr0 hr1 hcond
-          unfold cardVertP; rw [cardVertQ_b1 hr0 hr1]
-          set m2 := 1 + (r - cardB0 S) / 6
-          rcases hcond with hlt | ⟨heq, hrem⟩
-          · have hstep := slabV_mono_real hS (show 2 * m2 ≤ 2 * m by omega)
-            have hgap : (2 : ℝ) ≤ ((2 * m - 2 * m2 : ℕ) : ℝ) := by exact_mod_cast (show 2 ≤ 2 * m - 2 * m2 by omega)
-            dsimp only; have hrm6 : (r - cardB0 S) % 6 < 6 := Nat.mod_lt _ (by omega)
-            generalize (r - cardB0 S) % 6 = rem at hrm6 ⊢
-            interval_cases rem <;> (simp only [gCoordVLin_gPt hg]; dsimp [vB]; simp only [vBotEv, vTopEv]; push_cast at hstep ⊢; linarith only [hstep, hgap])
-          · dsimp only; have hrm6 : (r - cardB0 S) % 6 < 6 := Nat.mod_lt _ (by omega)
-            generalize (r - cardB0 S) % 6 = rem at hrem hrm6 ⊢
-            interval_cases rem <;> try omega
-            all_goals (simp only [gCoordVLin_gPt hg, show 1 + (r - cardB0 S) / 6 = m from heq]; dsimp [vB]; simp only [vBotEv, vTopEv]; push_cast; linarith only [])
-        apply disjoint_seg_of_le (L := gCoordVLin S.g) (t := vB) (fun p hp => hp.2.2.1)
-        · exact hv_b1_le k (by omega) hright (by rcases hle_m with h | ⟨h1, h2⟩; exact Or.inl h; exact Or.inr ⟨h1, by omega⟩)
-        · have hk1_lt : k + 1 < b01 := by dsimp [b01, b0] at hright ⊢; omega
-          exact hv_b1_le (k + 1) (by omega) hk1_lt (by
-            rcases hle_m with h | ⟨h1, h2⟩
-            · by_cases h5 : j1 % 6 = 5
-              · by_cases hmeq : m' + 1 = m
-                · exact Or.inr ⟨by omega, by omega⟩
-                · exact Or.inl (by omega)
-              · exact Or.inl (by omega)
-            · exact Or.inr ⟨by omega, by omega⟩)
-      · by_cases hge_m : m + 1 < m' ∨ (m' = m + 1 ∧ 4 ≤ j1 % 6)
-        · -- Both endpoints have `v ≥ vT`!
-          have hv_b1_ge : ∀ r : ℕ, b0 ≤ r → r < b01 →
-              (m + 1 < 1 + (r - cardB0 S) / 6 ∨ (1 + (r - cardB0 S) / 6 = m + 1 ∧ 3 ≤ (r - cardB0 S) % 6)) →
-              vT ≤ gCoordVLin S.g (cardVertP S r) := by
-            intro r hr0 hr1 hcond
-            have hlt_M : m + 1 < S.M := by
-              have : 1 + (r - cardB0 S) / 6 < S.M := by dsimp [b01, b0] at hr1; omega
-              omega
-            have hvT_eq : vT = (vBotEv S.g (2 * m + 2) : ℝ) + 1 := if_pos hlt_M
-            unfold cardVertP; rw [cardVertQ_b1 hr0 hr1]
-            set m2 := 1 + (r - cardB0 S) / 6
-            rcases hcond with hgt | ⟨heq, hrem⟩
-            · have hstep := slabV_mono_real hS (show 2 * m + 2 ≤ 2 * m2 by omega)
-              have hgap : (2 : ℝ) ≤ ((2 * m2 - (2 * m + 2) : ℕ) : ℝ) := by exact_mod_cast (show 2 ≤ 2 * m2 - (2 * m + 2) by omega)
-              dsimp only; have hrm6 : (r - cardB0 S) % 6 < 6 := Nat.mod_lt _ (by omega)
-              generalize (r - cardB0 S) % 6 = rem at hrm6 ⊢
-              interval_cases rem <;> (simp only [gCoordVLin_gPt hg, hvT_eq, vBotEv, vTopEv]; push_cast at hstep ⊢; linarith only [hstep, hgap])
-            · dsimp only; have hrm6 : (r - cardB0 S) % 6 < 6 := Nat.mod_lt _ (by omega)
-              generalize (r - cardB0 S) % 6 = rem at hrem hrm6 ⊢
-              interval_cases rem <;> try omega
-              all_goals (simp only [gCoordVLin_gPt hg, hvT_eq, show 1 + (r - cardB0 S) / 6 = m + 1 from heq, show 2 * (m + 1) = 2 * m + 2 by omega, vBotEv, vTopEv]; push_cast; linarith only [])
-          apply disjoint_seg_of_ge (L := gCoordVLin S.g) (t := vT) (fun p hp => hp.2.2.2.1)
-          · exact hv_b1_ge k (by omega) hright (by rcases hge_m with h | ⟨h1, h2⟩; exact Or.inl h; exact Or.inr ⟨h1, by omega⟩)
-          · by_cases hk1_lt : k + 1 < b01
-            · exact hv_b1_ge (k + 1) (by omega) hk1_lt (by
-                rcases hge_m with h | ⟨h1, h2⟩
-                · exact Or.inl (by omega)
-                · by_cases h5 : j1 % 6 = 5
-                  · exact Or.inl (by omega)
-                  · exact Or.inr ⟨by omega, by omega⟩)
-            · have hlt_M : m + 1 < S.M := by omega
-              have hvT_lt : vT ≤ (vTopLast S : ℝ) - 2 / 1000 := by
-                dsimp [vT]; rw [if_pos hlt_M]
-                have h1 := vTopLast_sub_vTopEv_ge hS hlt_M
-                rw [show 2 * (m + 1) = 2 * m + 2 by omega] at h1
-                simp only [vBotEv, vTopEv] at h1 ⊢; push_cast at h1 ⊢; linarith only [h1]
-              exact le_trans hvT_lt (cardVert_topChain_bounds (k := k + 1) hS (by dsimp [b01, b0] at *; omega) (by dsimp [b02, b01, b0] at *; omega)).1
-        · -- Middle band: `(m' = m ∧ 2 ≤ j1 % 6) ∨ (m' = m + 1 ∧ j1 % 6 ≤ 3)`: BOTH endpoints have `u ≥ uR`!
-          have hu_mid : ∀ r : ℕ, b0 ≤ r → r ≤ b01 →
-              (r < b01 → (1 + (r - cardB0 S) / 6 = m ∧ 2 ≤ (r - cardB0 S) % 6) ∨
-                (1 + (r - cardB0 S) / 6 = m + 1 ∧ (r - cardB0 S) % 6 ≤ 4)) →
-              (r = b01 → m + 1 = S.M) →
-              uR ≤ gCoordULin S.g (cardVertP S r) := by
-            intro r hr0 hr1 hlt_c heq_c
-            by_cases hr_lt : r < b01
-            · unfold cardVertP; rw [cardVertQ_b1 hr0 hr_lt]
-              have hu1 := uR_ev_sub_uR_od_ge hS (j := 2 * m) (k := 2 * m + 1) (Or.inl rfl)
-              have hu2 := uR_ev_sub_uR_od_ge hS (j := 2 * m + 2) (k := 2 * m + 1) (Or.inr rfl)
-              set m2 := 1 + (r - cardB0 S) / 6
-              rcases hlt_c hr_lt with ⟨hm2, hrem⟩ | ⟨hm2, hrem⟩
-              · dsimp only; have hrm6 : (r - cardB0 S) % 6 < 6 := Nat.mod_lt _ (by omega)
-                generalize (r - cardB0 S) % 6 = rem at hrem hrm6 ⊢
-                interval_cases rem <;> try omega
-                all_goals (simp only [gCoordULin_gPt hg, show 1 + (r - cardB0 S) / 6 = m from hm2]; push_cast; dsimp [uR]; linarith only [hu1])
-              · dsimp only; have hrm6 : (r - cardB0 S) % 6 < 6 := Nat.mod_lt _ (by omega)
-                generalize (r - cardB0 S) % 6 = rem at hrem hrm6 ⊢
-                interval_cases rem <;> try omega
-                all_goals (simp only [gCoordULin_gPt hg, show 1 + (r - cardB0 S) / 6 = m + 1 from hm2, show 2 * (m + 1) = 2 * m + 2 by omega]; push_cast; dsimp [uR]; linarith only [hu2])
-            · have hr_eq : r = b01 := by omega
-              have hml := heq_c hr_eq
-              unfold cardVertP; rw [cardVertQ_b2 (by dsimp [b01, b0] at *; omega) (by dsimp [b02, b01, b0] at *; omega)]
-              dsimp only; rw [dif_pos (by dsimp [b01, b0] at *; omega), gCoordULin_gPt hg]
-              dsimp [uR]; rw [show 2 * S.M - 1 = 2 * m + 1 by omega]
-          apply disjoint_seg_of_ge (L := gCoordULin S.g) (t := uR) (fun p hp => hp.2.1)
-          · exact hu_mid k (by omega) (by omega) (fun _ => by omega) (fun h => by omega)
-          · exact hu_mid (k + 1) (by omega) (by omega) (fun _ => by
-              have : (m' = m ∧ 2 ≤ j1 % 6) ∨ (m' = m + 1 ∧ j1 % 6 ≤ 3) := by omega
-              rcases this with ⟨h1, h2⟩ | ⟨h1, h2⟩
-              · by_cases h5 : j1 % 6 = 5
-                · exact Or.inr ⟨by omega, by omega⟩
-                · exact Or.inl ⟨by omega, by omega⟩
-              · exact Or.inr ⟨by omega, by omega⟩)
-              (fun h => by dsimp [b01, b0] at h; omega)
-  · -- Left side: `b02 - 1 ≤ k < b04 - 1` (completely symmetric to Right side!)
-    have hk_ge : b02 - 1 ≤ k := by omega
-    have hk_lt : k < b04 - 1 := by omega
-    by_cases hk_tl : k = b02 - 1
-    · -- Edge from top-left chamfer end down to top of Block 3 / Block 4
-      by_cases hlt : m + 1 < S.M
-      · have hvT_lt : vT ≤ (vTopLast S : ℝ) - 2 / 1000 := by
-          dsimp [vT]; rw [if_pos hlt]
-          have h1 := vTopLast_sub_vTopEv_ge hS hlt
-          rw [show 2 * (m + 1) = 2 * m + 2 by omega] at h1
-          simp only [vBotEv, vTopEv] at h1 ⊢; push_cast at h1 ⊢; linarith only [h1]
-        apply disjoint_seg_of_ge (L := gCoordVLin S.g) (t := vT) (fun p hp => hp.2.2.2.1)
-        · exact le_trans hvT_lt (cardVert_topChain_bounds (k := k) hS (by dsimp [b02, b01, b0] at *; omega) (by dsimp [b02, b01, b0] at *; omega)).1
-        · unfold cardVertP; rw [cardVertQ_b3 (by dsimp [b02, b01, b0] at *; omega) (by dsimp [b03, b02, b01, b0] at *; omega)]
-          dsimp only; rw [show (k + 1 - (cardB0 S + cardB1 S + cardB2 S)) % 6 = 0 by dsimp [b02, b01, b0] at *; omega,
-            show S.M - 1 - (k + 1 - (cardB0 S + cardB1 S + cardB2 S)) / 6 = S.M - 1 by dsimp [b02, b01, b0] at *; omega]
-          simp only [gCoordVLin_gPt hg]
-          dsimp [vT]; rw [if_pos hlt]
-          have hstep := slabV_mono_real hS (show 2 * m + 2 ≤ 2 * (S.M - 1) by omega)
-          have hnn : (0 : ℝ) ≤ ((2 * (S.M - 1) - (2 * m + 2) : ℕ) : ℝ) := Nat.cast_nonneg _
-          unfold vBotEv vTopEv; push_cast at hstep ⊢; linarith only [hstep, hnn]
-      · -- `m + 1 = S.M`: BOTH endpoints have `u = uL_od (2*S.M - 1) = uL`!
-        have hm_last : 2 * S.M - 1 = 2 * m + 1 := by omega
-        apply disjoint_seg_of_le (L := gCoordULin S.g) (t := uL) (fun p hp => hp.1)
-        · have hb2_def : cardB2 S = 4 + 16 * S.outPorts.length := rfl
-          unfold cardVertP; rw [cardVertQ_b2 (by dsimp [b02, b01, b0] at *; omega) (by dsimp [b02, b01, b0] at *; omega)]
-          dsimp only; rw [dif_neg (by dsimp [b02, b01, b0] at *; omega), dif_neg (by dsimp [b02, b01, b0] at *; omega),
-            dif_neg (by dsimp [b02, b01, b0] at *; omega), if_neg (by dsimp [b02, b01, b0] at *; omega), gCoordULin_gPt hg]
-          dsimp [uL]; rw [hm_last]
-        · by_cases hM1 : S.M = 1
-          · unfold cardVertP; rw [cardVertQ_b4 (by dsimp [b03, b02, b01, b0] at *; omega) (by dsimp [b04, b03, b02, b01, b0] at *; omega)]
-            dsimp only; rw [dif_pos (by dsimp [b03, b02, b01, b0] at *; omega), gCoordULin_gPt hg]
-            dsimp [uL]; rw [show 2 * m + 1 = 1 by omega]
-          · unfold cardVertP; rw [cardVertQ_b3 (by dsimp [b02, b01, b0] at *; omega) (by dsimp [b03, b02, b01, b0] at *; omega)]
-            dsimp only; rw [show (k + 1 - (cardB0 S + cardB1 S + cardB2 S)) % 6 = 0 by dsimp [b02, b01, b0] at *; omega,
-              show S.M - 1 - (k + 1 - (cardB0 S + cardB1 S + cardB2 S)) / 6 = S.M - 1 by dsimp [b02, b01, b0] at *; omega]
-            simp only [gCoordULin_gPt hg]; dsimp [uL]; rw [show 2 * (S.M - 1) + 1 = 2 * m + 1 by omega]
-    by_cases hk4 : b03 ≤ k
-    · -- Block 4: `b03 ≤ k < b04 - 1`
-      by_cases hm0 : m = 0
-      · subst hm0
-        apply disjoint_seg_of_le (L := gCoordULin S.g) (t := uL) (fun p hp => hp.1)
-        · have := (cardVert_b4_bounds hS (r := k - b03) (by dsimp [b04, b03, b02, b01, b0] at hk_lt ⊢; omega)).1
-          rwa [show cardB0 S + cardB1 S + cardB2 S + cardB3 S + (k - b03) = k by dsimp [b03, b02, b01, b0]; omega] at this
-        · have := (cardVert_b4_bounds hS (r := k + 1 - b03) (by dsimp [b04, b03, b02, b01, b0] at hk_lt ⊢; omega)).1
-          rwa [show cardB0 S + cardB1 S + cardB2 S + cardB3 S + (k + 1 - b03) = k + 1 by dsimp [b03, b02, b01, b0]; omega] at this
-      · have hv0_le : (vTopEv S.g 0 : ℝ) ≤ vB := by
-          have h1 := slabV_mono_real hS (show 0 ≤ 2 * m by omega); rw [Nat.sub_zero] at h1
-          have hm2 : (2 : ℝ) ≤ 2 * (m : ℝ) := by exact_mod_cast (show 2 ≤ 2 * m by omega)
-          dsimp [vB]; unfold vTopEv; push_cast at h1 ⊢; linarith only [h1, hm2]
-        apply disjoint_seg_of_le (L := gCoordVLin S.g) (t := vB) (fun p hp => hp.2.2.1)
-        · have := (cardVert_b4_bounds hS (r := k - b03) (by dsimp [b04, b03, b02, b01, b0] at hk_lt ⊢; omega)).2
-          rw [show cardB0 S + cardB1 S + cardB2 S + cardB3 S + (k - b03) = k by dsimp [b03, b02, b01, b0]; omega] at this
-          exact le_trans this hv0_le
-        · have := (cardVert_b4_bounds hS (r := k + 1 - b03) (by dsimp [b04, b03, b02, b01, b0] at hk_lt ⊢; omega)).2
-          rw [show cardB0 S + cardB1 S + cardB2 S + cardB3 S + (k + 1 - b03) = k + 1 by dsimp [b03, b02, b01, b0]; omega] at this
-          exact le_trans this hv0_le
-    · -- Block 3: `b02 ≤ k < b03`, `m' = S.M - 1 - (k - b02) / 6`
-      set j3 := k - (cardB0 S + cardB1 S + cardB2 S)
-      set m' := S.M - 1 - j3 / 6
-      have hm'_ge : 1 ≤ m' := by dsimp [b03, b02, b01, b0] at hk4; omega
-      by_cases hge_m : m + 1 < m' ∨ (m' = m + 1 ∧ j3 % 6 ≤ 1)
-      · have hv_b3_ge : ∀ r : ℕ, b02 ≤ r → r < b03 →
-            (m + 1 < S.M - 1 - (r - (cardB0 S + cardB1 S + cardB2 S)) / 6 ∨
-              (S.M - 1 - (r - (cardB0 S + cardB1 S + cardB2 S)) / 6 = m + 1 ∧
-                (r - (cardB0 S + cardB1 S + cardB2 S)) % 6 ≤ 2)) →
-            vT ≤ gCoordVLin S.g (cardVertP S r) := by
-          intro r hr0 hr1 hcond
-          have hlt_M : m + 1 < S.M := by omega
-          have hvT_eq : vT = (vBotEv S.g (2 * m + 2) : ℝ) + 1 := if_pos hlt_M
-          unfold cardVertP; rw [cardVertQ_b3 hr0 hr1]
-          set m2 := S.M - 1 - (r - (cardB0 S + cardB1 S + cardB2 S)) / 6
-          rcases hcond with hgt | ⟨heq, hrem⟩
-          · have hstep := slabV_mono_real hS (show 2 * m + 2 ≤ 2 * m2 by omega)
-            have hgap : (2 : ℝ) ≤ ((2 * m2 - (2 * m + 2) : ℕ) : ℝ) := by exact_mod_cast (show 2 ≤ 2 * m2 - (2 * m + 2) by omega)
-            dsimp only; have hrm6 : (r - (cardB0 S + cardB1 S + cardB2 S)) % 6 < 6 := Nat.mod_lt _ (by omega)
-            generalize (r - (cardB0 S + cardB1 S + cardB2 S)) % 6 = rem at hrm6 ⊢
-            interval_cases rem <;> (simp only [gCoordVLin_gPt hg, hvT_eq, vBotEv, vTopEv]; push_cast at hstep ⊢; linarith only [hstep, hgap])
-          · dsimp only; have hrm6 : (r - (cardB0 S + cardB1 S + cardB2 S)) % 6 < 6 := Nat.mod_lt _ (by omega)
-            generalize (r - (cardB0 S + cardB1 S + cardB2 S)) % 6 = rem at hrem hrm6 ⊢
-            interval_cases rem <;> try omega
-            all_goals (simp only [gCoordVLin_gPt hg, hvT_eq, show S.M - 1 - (r - (cardB0 S + cardB1 S + cardB2 S)) / 6 = m + 1 from heq, show 2 * (m + 1) = 2 * m + 2 by omega, vBotEv, vTopEv]; push_cast; linarith only [])
-        apply disjoint_seg_of_ge (L := gCoordVLin S.g) (t := vT) (fun p hp => hp.2.2.2.1)
-        · exact hv_b3_ge k (by omega) (by omega) (by rcases hge_m with h | ⟨h1, h2⟩; exact Or.inl h; exact Or.inr ⟨h1, by omega⟩)
-        · have hk1_lt : k + 1 < b03 := by dsimp [b03, b02, b01, b0] at hk4 ⊢; omega
-          exact hv_b3_ge (k + 1) (by omega) hk1_lt (by
-            rcases hge_m with h | ⟨h1, h2⟩
-            · by_cases h5 : j3 % 6 = 5
-              · by_cases hmeq : m' - 1 = m + 1
-                · exact Or.inr ⟨by omega, by omega⟩
-                · exact Or.inl (by omega)
-              · exact Or.inl (by omega)
-            · exact Or.inr ⟨by omega, by omega⟩)
-      · by_cases hle_m : m' < m ∨ (m' = m ∧ 4 ≤ j3 % 6)
-        · have hv_b3_le : ∀ r : ℕ, b02 ≤ r → r < b03 →
-              (S.M - 1 - (r - (cardB0 S + cardB1 S + cardB2 S)) / 6 < m ∨
-                (S.M - 1 - (r - (cardB0 S + cardB1 S + cardB2 S)) / 6 = m ∧
-                  3 ≤ (r - (cardB0 S + cardB1 S + cardB2 S)) % 6)) →
-              gCoordVLin S.g (cardVertP S r) ≤ vB := by
-            intro r hr0 hr1 hcond
-            unfold cardVertP; rw [cardVertQ_b3 hr0 hr1]
-            set m2 := S.M - 1 - (r - (cardB0 S + cardB1 S + cardB2 S)) / 6
-            rcases hcond with hlt | ⟨heq, hrem⟩
-            · have hstep := slabV_mono_real hS (show 2 * m2 ≤ 2 * m by omega)
-              have hgap : (2 : ℝ) ≤ ((2 * m - 2 * m2 : ℕ) : ℝ) := by exact_mod_cast (show 2 ≤ 2 * m - 2 * m2 by omega)
-              dsimp only; have hrm6 : (r - (cardB0 S + cardB1 S + cardB2 S)) % 6 < 6 := Nat.mod_lt _ (by omega)
-              generalize (r - (cardB0 S + cardB1 S + cardB2 S)) % 6 = rem at hrm6 ⊢
-              interval_cases rem <;> (simp only [gCoordVLin_gPt hg]; dsimp [vB]; simp only [vBotEv, vTopEv]; push_cast at hstep ⊢; linarith only [hstep, hgap])
-            · dsimp only; have hrm6 : (r - (cardB0 S + cardB1 S + cardB2 S)) % 6 < 6 := Nat.mod_lt _ (by omega)
-              generalize (r - (cardB0 S + cardB1 S + cardB2 S)) % 6 = rem at hrem hrm6 ⊢
-              interval_cases rem <;> try omega
-              all_goals (simp only [gCoordVLin_gPt hg, show S.M - 1 - (r - (cardB0 S + cardB1 S + cardB2 S)) / 6 = m from heq]; dsimp [vB]; simp only [vBotEv, vTopEv]; push_cast; linarith only [])
-          apply disjoint_seg_of_le (L := gCoordVLin S.g) (t := vB) (fun p hp => hp.2.2.1)
-          · exact hv_b3_le k (by omega) (by omega) (by rcases hle_m with h | ⟨h1, h2⟩; exact Or.inl h; exact Or.inr ⟨h1, by omega⟩)
-          · by_cases hk1_lt : k + 1 < b03
-            · exact hv_b3_le (k + 1) (by omega) hk1_lt (by
-                rcases hle_m with h | ⟨h1, h2⟩
-                · exact Or.inl (by omega)
-                · by_cases h5 : j3 % 6 = 5
-                  · exact Or.inl (by omega)
-                  · exact Or.inr ⟨by omega, by omega⟩)
-            · have hm_pos : 1 ≤ m := by omega
-              have hv0_le : (vTopEv S.g 0 : ℝ) ≤ vB := by
-                have h1 := slabV_mono_real hS (show 0 ≤ 2 * m by omega); rw [Nat.sub_zero] at h1
-                have hm2 : (2 : ℝ) ≤ 2 * (m : ℝ) := by exact_mod_cast (show 2 ≤ 2 * m by omega)
-                dsimp [vB]; unfold vTopEv; push_cast at h1 ⊢; linarith only [h1, hm2]
-              have := (cardVert_b4_bounds hS (r := 0) (by omega)).2
-              rw [show cardB0 S + cardB1 S + cardB2 S + cardB3 S + 0 = k + 1 by dsimp [b03, b02, b01, b0] at hk4 hk1_lt ⊢; omega] at this
-              exact le_trans this hv0_le
-        · -- Middle band: `(m' = m + 1 ∧ 2 ≤ j3 % 6) ∨ (m' = m ∧ j3 % 6 ≤ 3)`: BOTH endpoints have `u ≤ uL`!
-          have hu_mid : ∀ r : ℕ, b02 ≤ r → r ≤ b03 →
-              (r < b03 → (S.M - 1 - (r - (cardB0 S + cardB1 S + cardB2 S)) / 6 = m + 1 ∧ 2 ≤ (r - (cardB0 S + cardB1 S + cardB2 S)) % 6) ∨
-                (S.M - 1 - (r - (cardB0 S + cardB1 S + cardB2 S)) / 6 = m ∧ (r - (cardB0 S + cardB1 S + cardB2 S)) % 6 ≤ 4)) →
-              (r = b03 → m = 0) →
-              gCoordULin S.g (cardVertP S r) ≤ uL := by
-            intro r hr0 hr1 hlt_c heq_c
-            by_cases hr_lt : r < b03
-            · unfold cardVertP; rw [cardVertQ_b3 hr0 hr_lt]
-              have hu1 := uL_od_sub_uL_ev_ge hS (j := 2 * m) (k := 2 * m + 1) (Or.inl rfl)
-              have hu2 := uL_od_sub_uL_ev_ge hS (j := 2 * m + 2) (k := 2 * m + 1) (Or.inr rfl)
-              set m2 := S.M - 1 - (r - (cardB0 S + cardB1 S + cardB2 S)) / 6
-              rcases hlt_c hr_lt with ⟨hm2, hrem⟩ | ⟨hm2, hrem⟩
-              · dsimp only; have hrm6 : (r - (cardB0 S + cardB1 S + cardB2 S)) % 6 < 6 := Nat.mod_lt _ (by omega)
-                generalize (r - (cardB0 S + cardB1 S + cardB2 S)) % 6 = rem at hrem hrm6 ⊢
-                interval_cases rem <;> try omega
-                all_goals (simp only [gCoordULin_gPt hg, show S.M - 1 - (r - (cardB0 S + cardB1 S + cardB2 S)) / 6 = m + 1 from hm2, show 2 * (m + 1) = 2 * m + 2 by omega]; push_cast; dsimp [uL]; linarith only [hu2])
-              · dsimp only; have hrm6 : (r - (cardB0 S + cardB1 S + cardB2 S)) % 6 < 6 := Nat.mod_lt _ (by omega)
-                generalize (r - (cardB0 S + cardB1 S + cardB2 S)) % 6 = rem at hrem hrm6 ⊢
-                interval_cases rem <;> try omega
-                all_goals (simp only [gCoordULin_gPt hg, show S.M - 1 - (r - (cardB0 S + cardB1 S + cardB2 S)) / 6 = m from hm2]; push_cast; dsimp [uL]; linarith only [hu1])
-            · have hr_eq : r = b03 := by omega
-              have hm0 := heq_c hr_eq
-              have := (cardVert_b4_bounds hS (r := 0) (by omega)).1
-              rw [show cardB0 S + cardB1 S + cardB2 S + cardB3 S + 0 = r by dsimp [b03, b02, b01, b0] at hr_eq ⊢; omega] at this
-              dsimp [uL]; rw [show 2 * m + 1 = 1 by omega]; exact this
-          apply disjoint_seg_of_le (L := gCoordULin S.g) (t := uL) (fun p hp => hp.1)
-          · exact hu_mid k (by omega) (by omega) (fun _ => by omega) (fun h => by omega)
-          · exact hu_mid (k + 1) (by omega) (by omega) (fun _ => by
-              have : (m' = m + 1 ∧ 2 ≤ j3 % 6) ∨ (m' = m ∧ j3 % 6 ≤ 3) := by omega
-              rcases this with ⟨h1, h2⟩ | ⟨h1, h2⟩
-              · by_cases h5 : j3 % 6 = 5
-                · exact Or.inr ⟨by omega, by omega⟩
-                · exact Or.inl ⟨by omega, by omega⟩
-              · exact Or.inr ⟨by omega, by omega⟩)
-              (fun h => by dsimp [b03, b02, b01, b0] at h; omega)
+  · have hx_right : ∀ r : ℕ, r ≤ b01 → (3001 : ℝ) ≤ L0 (cardVertP S r) := by
+      intro r hr
+      change (3001 : ℝ) ≤ (cardVertP S r) 0
+      by_cases hr0 : r < b0
+      · unfold cardVertP; rw [cardVertQ_b0 hr0]
+        by_cases h0a : r = 0
+        · rw [dif_pos h0a]; apply hgPt_x_ge 0
+          · unfold uR_ev; push_cast; linarith
+          · unfold vBot0; push_cast; rw [abs_le]; constructor <;> linarith
+        rw [dif_neg h0a]
+        by_cases h0b : r = 1
+        · rw [dif_pos h0b]; apply hgPt_x_ge 0
+          · unfold uR_ev; push_cast; linarith
+          · unfold vBot0; push_cast; rw [abs_le]; constructor <;> linarith
+        rw [dif_neg h0b]
+        by_cases hpr : r < 2 + 5 * S.rightProbes.length
+        · rw [dif_pos hpr]
+          set h := S.rightProbes[(r - 2) / 5]'(by omega)
+          have hh_val := hS.rightProbes_mem h (List.getElem_mem _)
+          have hrx := hS.rightProbeX_bounds
+          have hrx' : (3209 : ℝ) ≤ (S.rightProbeX : ℝ) ∧ (S.rightProbeX : ℝ) ≤ 3211 :=
+            ⟨by exact_mod_cast hrx.1, le_trans (show (S.rightProbeX : ℝ) ≤ 3210 by exact_mod_cast hrx.2) (by norm_num)⟩
+          have hh' : (3000 : ℝ) ≤ (h : ℝ) ∧ (h : ℝ) ≤ 4000 := by
+            rcases hh_val with heq | heq | heq <;> rw [heq] <;> norm_num
+          have hsub_u : (slabU S.g 0 : ℝ) + 3200 ≤ (gCoordU S.g ⟨S.rightProbeX, h⟩ : ℝ) := by
+            have hu_p : (gCoordU S.g ⟨S.rightProbeX, h⟩ : ℝ) = (S.g.re : ℝ) * (S.rightProbeX : ℝ) + (S.g.im : ℝ) * (h : ℝ) := by
+              unfold gCoordU VPort.qdot; push_cast; ring
+            have hsu : (slabU S.g 0 : ℝ) = (S.g.im : ℝ) * 2000 := by rw [slabU_cast_eq]; push_cast; ring
+            rw [hsu]; nlinarith only [hu_p, hre_lo, hrx'.1, hh'.1, hh'.2, him'.1, him'.2]
+          have hsub_v : |(gCoordV S.g ⟨S.rightProbeX, h⟩ : ℝ) - (slabV S.g 0 : ℝ)| ≤ 2020 := by
+            have hv_p : (gCoordV S.g ⟨S.rightProbeX, h⟩ : ℝ) = -(S.g.im : ℝ) * (S.rightProbeX : ℝ) + (S.g.re : ℝ) * (h : ℝ) := by
+              unfold gCoordV VPort.qdot; push_cast; ring
+            have hsv : (slabV S.g 0 : ℝ) = (S.g.re : ℝ) * 2000 := by rw [slabV_cast_eq]; push_cast; ring
+            rw [hsv, abs_le]; constructor <;> nlinarith only [hv_p, hre_lo, hre_hi, hrx'.1, hrx'.2, hh'.1, hh'.2, him'.1, him'.2]
+          have hv_abs := abs_le.mp hsub_v
+          unfold rightProbeVertQ; dsimp only
+          have hmod : (r - 2) % 5 < 5 := Nat.mod_lt _ (by omega)
+          generalize (r - 2) % 5 = rem at hmod ⊢
+          interval_cases rem <;> simp only []
+          · exact hgPt_x_ge 0 _ _ (by unfold uR_ev; push_cast; linarith) (by push_cast; rw [abs_le]; constructor <;> linarith only [hv_abs.1, hv_abs.2])
+          · exact hgPt_x_ge 0 _ _ (by push_cast; linarith only [hsub_u]) (by push_cast; rw [abs_le]; constructor <;> linarith only [hv_abs.1, hv_abs.2])
+          · simp only [c2p, GaussianRat.toComplex, Matrix.cons_val_zero]; linarith only [hrx'.1]
+          · exact hgPt_x_ge 0 _ _ (by push_cast; linarith only [hsub_u]) (by push_cast; rw [abs_le]; constructor <;> linarith only [hv_abs.1, hv_abs.2])
+          · exact hgPt_x_ge 0 _ _ (by unfold uR_ev; push_cast; linarith) (by push_cast; rw [abs_le]; constructor <;> linarith only [hv_abs.1, hv_abs.2])
+        rw [dif_neg hpr]
+        by_cases h2 : r = 2 + 5 * S.rightProbes.length
+        · rw [if_pos h2]; apply hgPt_x_ge 0
+          · unfold uR_ev; push_cast; linarith
+          · unfold vTopEv; push_cast; rw [abs_le]; constructor <;> linarith
+        rw [if_neg h2]
+        by_cases h3 : r = 3 + 5 * S.rightProbes.length
+        · rw [if_pos h3]; apply hgPt_x_ge 0
+          · unfold uR_ev; push_cast; linarith
+          · unfold vTopEv; push_cast; rw [abs_le]; constructor <;> linarith
+        · rw [if_neg h3]; simp [spineBR, c2p, GaussianRat.toComplex]
+      by_cases hr1 : r < b01
+      · unfold cardVertP; rw [cardVertQ_b1 (by omega) hr1]
+        have hlt : r - cardB0 S < 3 := by dsimp [b01, b0] at hr1; omega
+        generalize r - cardB0 S = j at hlt ⊢
+        interval_cases j <;> dsimp only
+        · simp [spineTR, c2p, GaussianRat.toComplex]
+        · apply hgPt_x_ge (2 * S.M - 1)
+          · unfold uR_ev; push_cast; linarith
+          · unfold vBotTop; push_cast; rw [abs_le]; constructor <;> linarith
+        · apply hgPt_x_ge (2 * S.M - 1)
+          · unfold uR_ev; push_cast; linarith
+          · unfold vBotTop; push_cast; rw [abs_le]; constructor <;> linarith
+      · have hreq : r = b01 := by omega
+        unfold cardVertP; rw [cardVertQ_b2 (by omega) (by omega)]
+        rw [dif_pos (by dsimp [b01, b0] at hreq ⊢; omega)]
+        apply hgPt_x_ge (2 * S.M - 1)
+        · unfold uR_ev; push_cast; linarith
+        · unfold vTopLast; split_ifs <;> (push_cast; rw [abs_le]; constructor <;> linarith)
+    exact disjoint_seg_of_ge (L := L0) (t := 3001) (fun p hp => hp.2.1)
+      (hx_right k (by omega)) (hx_right (k + 1) (by omega))
+  -- Case 4: Left side (`b02 - 1 ≤ k < b04 - 1`): every vertex `b02 - 1 ≤ r < b04` has `p 0 ≤ -3001`!
+  have hx_left : ∀ r : ℕ, b02 - 1 ≤ r → r < b04 → L0 (cardVertP S r) ≤ -3001 := by
+    intro r hr0 hr1
+    change (cardVertP S r) 0 ≤ -3001
+    by_cases htl : r = b02 - 1
+    · unfold cardVertP; rw [cardVertQ_b2 (by dsimp [b02, b01, b0] at htl ⊢; omega) (by dsimp [b02, b01, b0] at htl ⊢; omega)]
+      have hb2_def : cardB2 S = 4 + 16 * S.outPorts.length := rfl
+      dsimp only; rw [dif_neg (by dsimp [b02, b01, b0] at htl ⊢; omega), dif_neg (by dsimp [b02, b01, b0] at htl ⊢; omega),
+        dif_neg (by dsimp [b02, b01, b0] at htl ⊢; omega), if_neg (by dsimp [b02, b01, b0] at htl ⊢; omega)]
+      apply hgPt_x_le (2 * S.M - 1)
+      · unfold uL_ev; push_cast; linarith
+      · unfold vTopLast; split_ifs <;> (push_cast; rw [abs_le]; constructor <;> linarith)
+    by_cases hr3 : r < b03
+    · unfold cardVertP; rw [cardVertQ_b3 (by dsimp [b02, b01, b0] at hr0 htl ⊢; omega) hr3]
+      have hlt : r - (cardB0 S + cardB1 S + cardB2 S) < 3 := by dsimp [b03, b02, b01, b0] at hr3; omega
+      generalize r - (cardB0 S + cardB1 S + cardB2 S) = j at hlt ⊢
+      interval_cases j <;> dsimp only
+      · apply hgPt_x_le (2 * S.M - 1)
+        · unfold uL_ev; push_cast; linarith
+        · unfold vBotTop; push_cast; rw [abs_le]; constructor <;> linarith
+      · apply hgPt_x_le (2 * S.M - 1)
+        · unfold uL_ev; push_cast; linarith
+        · unfold vBotTop; push_cast; rw [abs_le]; constructor <;> linarith
+      · simp [spineTL, c2p, GaussianRat.toComplex]
+    · unfold cardVertP; rw [cardVertQ_b4 (by omega) hr1]
+      set j := r - (cardB0 S + cardB1 S + cardB2 S + cardB3 S)
+      by_cases h4a : j = 0
+      · rw [dif_pos h4a]; simp [spineBL, c2p, GaussianRat.toComplex]
+      rw [dif_neg h4a]
+      by_cases h4b : j = 1
+      · rw [dif_pos h4b]; apply hgPt_x_le 0
+        · unfold uL_ev; push_cast; linarith
+        · unfold vTopEv; push_cast; rw [abs_le]; constructor <;> linarith
+      rw [dif_neg h4b]
+      by_cases h4c : j = 2
+      · rw [dif_pos h4c]; apply hgPt_x_le 0
+        · unfold uL_ev; push_cast; linarith
+        · unfold vTopEv; push_cast; rw [abs_le]; constructor <;> linarith
+      rw [dif_neg h4c]
+      by_cases hpl : j < 3 + 5 * S.leftProbes.length
+      · rw [dif_pos hpl]
+        set h := S.leftProbes[(j - 3) / 5]'(by omega)
+        have hh_val := hS.leftProbes_mem h (List.getElem_mem _)
+        have hh' : (3000 : ℝ) ≤ (h : ℝ) ∧ (h : ℝ) ≤ 4000 := by
+          rcases hh_val with heq | heq <;> rw [heq] <;> norm_num
+        have hsub_u : (gCoordU S.g ⟨-3211, h⟩ : ℝ) ≤ (slabU S.g 0 : ℝ) - 3200 := by
+          have hu_p : (gCoordU S.g ⟨-3211, h⟩ : ℝ) = (S.g.re : ℝ) * (-3211 : ℝ) + (S.g.im : ℝ) * (h : ℝ) := by
+            unfold gCoordU VPort.qdot; push_cast; ring
+          have hsu : (slabU S.g 0 : ℝ) = (S.g.im : ℝ) * 2000 := by rw [slabU_cast_eq]; push_cast; ring
+          rw [hsu]; nlinarith only [hu_p, hre_lo, hh'.1, hh'.2, him'.1, him'.2]
+        have hsub_v : |(gCoordV S.g ⟨-3211, h⟩ : ℝ) - (slabV S.g 0 : ℝ)| ≤ 2020 := by
+          have hv_p : (gCoordV S.g ⟨-3211, h⟩ : ℝ) = -(S.g.im : ℝ) * (-3211 : ℝ) + (S.g.re : ℝ) * (h : ℝ) := by
+            unfold gCoordV VPort.qdot; push_cast; ring
+          have hsv : (slabV S.g 0 : ℝ) = (S.g.re : ℝ) * 2000 := by rw [slabV_cast_eq]; push_cast; ring
+          rw [hsv, abs_le]; constructor <;> nlinarith only [hv_p, hre_lo, hre_hi, hh'.1, hh'.2, him'.1, him'.2]
+        have hv_abs := abs_le.mp hsub_v
+        unfold leftProbeVertQ; dsimp only
+        have hmod : (j - 3) % 5 < 5 := Nat.mod_lt _ (by omega)
+        generalize (j - 3) % 5 = rem at hmod ⊢
+        interval_cases rem <;> simp only []
+        · exact hgPt_x_le 0 _ _ (by unfold uL_ev; push_cast; linarith) (by push_cast; rw [abs_le]; constructor <;> linarith only [hv_abs.1, hv_abs.2])
+        · exact hgPt_x_le 0 _ _ (by push_cast; linarith only [hsub_u]) (by push_cast; rw [abs_le]; constructor <;> linarith only [hv_abs.1, hv_abs.2])
+        · simp only [c2p, GaussianRat.toComplex, Matrix.cons_val_zero]; norm_num
+        · exact hgPt_x_le 0 _ _ (by push_cast; linarith only [hsub_u]) (by push_cast; rw [abs_le]; constructor <;> linarith only [hv_abs.1, hv_abs.2])
+        · exact hgPt_x_le 0 _ _ (by unfold uL_ev; push_cast; linarith) (by push_cast; rw [abs_le]; constructor <;> linarith only [hv_abs.1, hv_abs.2])
+      rw [dif_neg hpl]
+      by_cases h4d : j = 3 + 5 * S.leftProbes.length
+      · rw [if_pos h4d]; apply hgPt_x_le 0
+        · unfold uL_ev; push_cast; linarith
+        · unfold vBot0; push_cast; rw [abs_le]; constructor <;> linarith
+      · rw [if_neg h4d]; apply hgPt_x_le 0
+        · unfold uL_ev; push_cast; linarith
+        · unfold vBot0; push_cast; rw [abs_le]; constructor <;> linarith
+  exact disjoint_seg_of_le (L := L0) (t := -3001) (fun p hp => hp.1)
+    (hx_left k (by omega) (by omega)) (hx_left (k + 1) (by omega) (by omega))
 
 /-- Every right probe open pentagon (extended left by `1` into slab 0) lies in `(cardPolySimple S hS).polyInt`. -/
 lemma cardPoly_rightProbe_subset_interior {S : CardSpec} (hS : ValidCardSpec S)
@@ -9081,10 +8812,9 @@ lemma cardPoly_rightProbe_subset_interior {S : CardSpec} (hS : ValidCardSpec S)
   have hp0_U : p0 ∈ U := by
     refine ⟨?_, ?_, ?_, ?_, ?_⟩ <;> (simp only [hp0_u, hp0_v]; linarith only [huTip_ge])
   have hp0_int : p0 ∈ (cardPolySimple S hS).polyInt := by
-    apply cardPoly_evenSlab_subset_interior hS (m := 0) hS.M_ge
+    apply cardPoly_botCollar_subset_interior hS
     have huL_eq : (uL_ev S.g 0 : ℝ) = uBase - 600396 / 100 := by
       dsimp [uBase]; unfold uL_ev uR_ev; push_cast; ring
-    rw [show 2 * 0 = 0 from rfl, if_pos rfl]
     refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;>
       (simp only [hp0_u, hp0_v]; linarith only [huL_eq, hvBot0.2, hvTop0.1, hvTip_bounds.1, hvTip_bounds.2])
   apply cardPoly_convexOpen_subset_interior hS (convex_gRightProbeOpen S.g uBase uTip vTip) hp0_U hp0_int
@@ -9134,18 +8864,10 @@ lemma cardPoly_rightProbe_subset_interior {S : CardSpec} (hS : ValidCardSpec S)
         by_cases htl : r = b02 - 1
         · linarith only [(cardVert_topChain_bounds (k := r) hS (by dsimp [b02, b01, b0] at htl ⊢; omega) (by dsimp [b02, b01, b0] at htl ⊢; omega)).1, hvt0]
         by_cases hr3 : r < b03
-        · unfold cardVertP; rw [cardVertQ_b3 (by dsimp [b02, b01, b0] at hr0 htl ⊢; omega) hr3]
-          set m2 := S.M - 1 - (r - (cardB0 S + cardB1 S + cardB2 S)) / 6
-          have hb3_len : cardB3 S = 6 * (S.M - 1) := rfl
-          have hm2_ge : 1 ≤ m2 := by dsimp [b03, b02, b01, b0] at hr3; omega
-          have hstep := slabV_mono_real hS (show 0 ≤ 2 * m2 by omega); rw [Nat.sub_zero] at hstep
-          have hm2_2 : (2 : ℝ) ≤ 2 * (m2 : ℝ) := by exact_mod_cast (show 2 ≤ 2 * m2 by omega)
-          dsimp only; have hrm6 : (r - (cardB0 S + cardB1 S + cardB2 S)) % 6 < 6 := Nat.mod_lt _ (by omega)
-          generalize (r - (cardB0 S + cardB1 S + cardB2 S)) % 6 = rem at hrm6 ⊢
-          interval_cases rem <;> (simp only [gCoordVLin_gPt hg, vBotEv, vTopEv]; push_cast at hstep ⊢; linarith only [hstep, hm2_2])
+        · linarith only [cardVert_b3_v_ge hS (by dsimp [b02, b01, b0] at hr0 htl ⊢; omega) hr3, vTopEv0_lt_vBotTop hS]
         · have hr_eq : r = b03 := by omega
           unfold cardVertP; rw [cardVertQ_b4 (by omega) (by dsimp [b04, b03, b02, b01, b0] at *; omega)]
-          dsimp only; rw [dif_pos (by dsimp [b03, b02, b01, b0] at hr_eq ⊢; omega), gCoordVLin_gPt hg]
+          dsimp only; rw [dif_pos (by dsimp [b03, b02, b01, b0] at hr_eq ⊢; omega), gCoordVLin_toComplex, gCoordV_spineBL (validCardSpec_g_re_ne_zero hS)]
       apply disjoint_seg_of_ge (L := gCoordVLin S.g) (t := vTip + 2) (fun p hp => hp.2.2.1)
       · linarith only [hv_ge_top0 k (by omega) (by omega), hvTop0.1, hvTip_bounds.2]
       · linarith only [hv_ge_top0 (k + 1) (by omega) (by omega), hvTop0.1, hvTip_bounds.2]
@@ -9154,13 +8876,7 @@ lemma cardPoly_rightProbe_subset_interior {S : CardSpec} (hS : ValidCardSpec S)
   · have hv_b1_ge : ∀ r : ℕ, b0 ≤ r → r ≤ b01 → (vTopEv S.g 0 : ℝ) ≤ gCoordVLin S.g (cardVertP S r) := by
       intro r hr0 hr1
       by_cases hlt : r < b01
-      · unfold cardVertP; rw [cardVertQ_b1 hr0 hlt]
-        set m2 := 1 + (r - cardB0 S) / 6
-        have hstep := slabV_mono_real hS (show 0 ≤ 2 * m2 by omega); rw [Nat.sub_zero] at hstep
-        have hm2_2 : (2 : ℝ) ≤ 2 * (m2 : ℝ) := by exact_mod_cast (show 2 ≤ 2 * m2 by omega)
-        dsimp only; have hrm6 : (r - cardB0 S) % 6 < 6 := Nat.mod_lt _ (by omega)
-        generalize (r - cardB0 S) % 6 = rem at hrm6 ⊢
-        interval_cases rem <;> (simp only [gCoordVLin_gPt hg, vBotEv, vTopEv]; push_cast at hstep ⊢; linarith only [hstep, hm2_2])
+      · linarith only [cardVert_b1_v_ge hS hr0 hlt, vTopEv0_lt_vBotTop hS]
       · linarith only [(cardVert_topChain_bounds (k := r) hS (by omega) (by dsimp [b02, b01, b0] at *; omega)).1, hvt0]
     apply disjoint_seg_of_ge (L := gCoordVLin S.g) (t := vTip + 2) (fun p hp => hp.2.2.1)
     · linarith only [hv_b1_ge k hk1 (by omega), hvTop0.1, hvTip_bounds.2]
@@ -9224,16 +8940,8 @@ lemma cardPoly_rightProbe_subset_interior {S : CardSpec} (hS : ValidCardSpec S)
   · have hv_ge : ∀ r : ℕ, 2 + 5 * j + 4 ≤ r → r ≤ b0 → vTip + 2 ≤ gCoordVLin S.g (cardVertP S r) := by
       intro r hr1 hr2
       by_cases hrb0 : r = b0
-      · by_cases hM1 : S.M = 1
-        · have hb1_0 : cardB1 S = 0 := by unfold cardB1; omega
-          linarith only [(cardVert_topChain_bounds (k := r) hS (by dsimp [b0] at hrb0; omega) (by dsimp [b0] at hrb0; omega)).1, hvt0, hvTop0.1, hvTip_bounds.2]
-        · have hb1_pos : 0 < cardB1 S := by have := hS.M_ge; unfold cardB1; omega
-          unfold cardVertP; rw [cardVertQ_b1 (by dsimp [b0] at hrb0; omega) (by dsimp [b0] at hrb0; omega)]
-          dsimp only; rw [show (r - cardB0 S) % 6 = 0 by dsimp [b0] at hrb0; omega,
-            show 1 + (r - cardB0 S) / 6 = 1 by dsimp [b0] at hrb0; omega]; simp only [gCoordVLin_gPt hg]
-          have hstep := slabV_mono_real hS (show 0 ≤ 2 by omega); rw [Nat.sub_zero] at hstep
-          unfold vBotEv; push_cast at hstep ⊢
-          linarith only [hstep, hvTop0.1, hvTip_bounds.2, show (vTopEv S.g 0 : ℝ) = (slabV S.g 0 : ℝ) + 2050 by unfold vTopEv; push_cast; rfl]
+      · have hb1_pos : 0 < cardB1 S := by unfold cardB1; omega
+        linarith only [cardVert_b1_v_ge hS (r := r) (by dsimp [b0] at hrb0; omega) (by dsimp [b0] at hrb0; omega), vTopEv0_lt_vBotTop hS, hvTop0.1, hvTip_bounds.2]
       · unfold cardVertP; rw [cardVertQ_b0 (by omega), dif_neg (by omega), dif_neg (by omega)]
         by_cases hrpr : r < 2 + 5 * S.rightProbes.length
         · rw [dif_pos hrpr]
@@ -9258,7 +8966,7 @@ lemma cardPoly_rightProbe_subset_interior {S : CardSpec} (hS : ValidCardSpec S)
           rw [if_neg h1]
           by_cases h2 : r = 3 + 5 * S.rightProbes.length
           · rw [if_pos h2, gCoordVLin_gPt hg]; linarith only [hvTop0.1, hvTip_bounds.2]
-          · rw [if_neg h2, gCoordVLin_gPt hg]; linarith only [hvTop0.1, hvTip_bounds.2]
+          · rw [if_neg h2, gCoordVLin_toComplex, gCoordV_spineBR (validCardSpec_g_re_ne_zero hS)]; linarith only [hvTop0.1, hvTip_bounds.2]
     exact disjoint_seg_of_ge (L := gCoordVLin S.g) (t := vTip + 2) (fun p hp => hp.2.2.1)
       (hv_ge k hafter (by omega)) (hv_ge (k + 1) (by omega) (by omega))
   -- The 4 edges of probe `j` itself: `k = 2 + 5 * j + sub` (`sub ∈ {0, 1, 2, 3}`)
@@ -9343,10 +9051,9 @@ lemma cardPoly_leftProbe_subset_interior {S : CardSpec} (hS : ValidCardSpec S)
   have hp0_U : p0 ∈ U := by
     refine ⟨?_, ?_, ?_, ?_, ?_⟩ <;> (simp only [hneg_u, hneg_v, hp0_u, hp0_v]; linarith only [huTip_le])
   have hp0_int : p0 ∈ (cardPolySimple S hS).polyInt := by
-    apply cardPoly_evenSlab_subset_interior hS (m := 0) hS.M_ge
+    apply cardPoly_botCollar_subset_interior hS
     have huR_eq : (uR_ev S.g 0 : ℝ) = uBase + 600396 / 100 := by
       dsimp [uBase]; unfold uL_ev uR_ev; push_cast; ring
-    rw [show 2 * 0 = 0 from rfl, if_pos rfl]
     refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;>
       (simp only [hp0_u, hp0_v]; linarith only [huR_eq, hvBot0.2, hvTop0.1, hvTip_bounds.1, hvTip_bounds.2])
   apply cardPoly_convexOpen_subset_interior hS (convex_gRightProbeOpen (-S.g) (-uBase) (-uTip) (-vTip)) hp0_U hp0_int
@@ -9398,15 +9105,9 @@ lemma cardPoly_leftProbe_subset_interior {S : CardSpec} (hS : ValidCardSpec S)
           dif_neg (by dsimp [b0] at hrb0; unfold cardB0 at hrb0; omega),
           dif_neg (by dsimp [b0] at hrb0; unfold cardB0 at hrb0; omega),
           if_neg (by dsimp [b0] at hrb0; unfold cardB0 at hrb0; omega),
-          if_neg (by dsimp [b0] at hrb0; unfold cardB0 at hrb0; omega), gCoordVLin_gPt hg]
+          if_neg (by dsimp [b0] at hrb0; unfold cardB0 at hrb0; omega), gCoordVLin_toComplex, gCoordV_spineBR (validCardSpec_g_re_ne_zero hS)]
       by_cases hlt : r < b01
-      · unfold cardVertP; rw [cardVertQ_b1 (by omega) hlt]
-        set m2 := 1 + (r - cardB0 S) / 6
-        have hstep := slabV_mono_real hS (show 0 ≤ 2 * m2 by omega); rw [Nat.sub_zero] at hstep
-        have hm2_2 : (2 : ℝ) ≤ 2 * (m2 : ℝ) := by exact_mod_cast (show 2 ≤ 2 * m2 by omega)
-        dsimp only; have hrm6 : (r - cardB0 S) % 6 < 6 := Nat.mod_lt _ (by omega)
-        generalize (r - cardB0 S) % 6 = rem at hrm6 ⊢
-        interval_cases rem <;> (simp only [gCoordVLin_gPt hg, vBotEv, vTopEv]; push_cast at hstep ⊢; linarith only [hstep, hm2_2])
+      · linarith only [cardVert_b1_v_ge hS (by omega) hlt, vTopEv0_lt_vBotTop hS]
       · linarith only [(cardVert_topChain_bounds (k := r) hS (by omega) (by dsimp [b02, b01, b0] at *; omega)).1, hvt0]
     apply disjoint_seg_of_ge (L := gCoordVLin S.g) (t := vTip + 2) hU_v_lt
     · linarith only [hv_ge k (by omega) (by omega), hvTop0.1, hvTip_bounds.2]
@@ -9418,18 +9119,10 @@ lemma cardPoly_leftProbe_subset_interior {S : CardSpec} (hS : ValidCardSpec S)
       by_cases htl : r = b02 - 1
       · linarith only [(cardVert_topChain_bounds (k := r) hS (by dsimp [b02, b01, b0] at htl ⊢; omega) (by dsimp [b02, b01, b0] at htl ⊢; omega)).1, hvt0]
       by_cases hr3 : r < b03
-      · unfold cardVertP; rw [cardVertQ_b3 (by dsimp [b02, b01, b0] at hr0 htl ⊢; omega) hr3]
-        set m2 := S.M - 1 - (r - (cardB0 S + cardB1 S + cardB2 S)) / 6
-        have hb3_len : cardB3 S = 6 * (S.M - 1) := rfl
-        have hm2_ge : 1 ≤ m2 := by dsimp [b03, b02, b01, b0] at hr3; omega
-        have hstep := slabV_mono_real hS (show 0 ≤ 2 * m2 by omega); rw [Nat.sub_zero] at hstep
-        have hm2_2 : (2 : ℝ) ≤ 2 * (m2 : ℝ) := by exact_mod_cast (show 2 ≤ 2 * m2 by omega)
-        dsimp only; have hrm6 : (r - (cardB0 S + cardB1 S + cardB2 S)) % 6 < 6 := Nat.mod_lt _ (by omega)
-        generalize (r - (cardB0 S + cardB1 S + cardB2 S)) % 6 = rem at hrm6 ⊢
-        interval_cases rem <;> (simp only [gCoordVLin_gPt hg, vBotEv, vTopEv]; push_cast at hstep ⊢; linarith only [hstep, hm2_2])
+      · linarith only [cardVert_b3_v_ge hS (by dsimp [b02, b01, b0] at hr0 htl ⊢; omega) hr3, vTopEv0_lt_vBotTop hS]
       · have hr_eq : r = b03 := by omega
         unfold cardVertP; rw [cardVertQ_b4 (by omega) (by dsimp [b04, b03, b02, b01, b0] at *; omega)]
-        dsimp only; rw [dif_pos (by dsimp [b03, b02, b01, b0] at hr_eq ⊢; omega), gCoordVLin_gPt hg]
+        dsimp only; rw [dif_pos (by dsimp [b03, b02, b01, b0] at hr_eq ⊢; omega), gCoordVLin_toComplex, gCoordV_spineBL (validCardSpec_g_re_ne_zero hS)]
     apply disjoint_seg_of_ge (L := gCoordVLin S.g) (t := vTip + 2) hU_v_lt
     · linarith only [hv_ge k (by omega) (by omega), hvTop0.1, hvTip_bounds.2]
     · linarith only [hv_ge (k + 1) (by omega) (by omega), hvTop0.1, hvTip_bounds.2]
@@ -9471,7 +9164,7 @@ lemma cardPoly_leftProbe_subset_interior {S : CardSpec} (hS : ValidCardSpec S)
       have hsub_r : b03 + r - (cardB0 S + cardB1 S + cardB2 S + cardB3 S) = r := by dsimp [b03, b02, b01, b0]; omega
       simp only [hsub_r]
       by_cases hr0 : r = 0
-      · rw [dif_pos hr0, gCoordVLin_gPt hg]; linarith only [hvTop0.1, hvTip_bounds.2]
+      · rw [dif_pos hr0, gCoordVLin_toComplex, gCoordV_spineBL (validCardSpec_g_re_ne_zero hS)]; linarith only [hvTop0.1, hvTip_bounds.2]
       rw [dif_neg hr0]
       by_cases hr1 : r = 1
       · rw [dif_pos hr1, gCoordVLin_gPt hg]; linarith only [hvTop0.1, hvTip_bounds.2]
@@ -9632,10 +9325,10 @@ lemma cardPoly_outStemChamfer_subset_interior {S : CardSpec} (hS : ValidCardSpec
         (S.g.re : ℝ) * (pt.apex.re : ℝ) + (S.g.im : ℝ) * ((pt.apex.im : ℝ) - 8000 * (S.M : ℝ) + 2000) := by
       rw [hu1, hu2]; ring
     constructor <;> nlinarith only [hdiff, hre_lo, hre_hi, him'.1, him'.2, hre_b.1, hre_b.2, him_b.1, him_b.2]
-  have huL_gt_od : (uL_od S.g (2 * S.M - 1) : ℝ) + 100 < uL := by
-    dsimp [uL]; unfold uL_od; push_cast; linarith only [hu_rel.1]
-  have huR_lt_od : uR + 100 < (uR_od S.g (2 * S.M - 1) : ℝ) := by
-    dsimp [uR]; unfold uR_od; push_cast; linarith only [hu_rel.2]
+  have huL_gt_od : (uL_ev S.g (2 * S.M - 1) : ℝ) + 100 < uL := by
+    dsimp [uL]; unfold uL_ev; push_cast; linarith only [hu_rel.1]
+  have huR_lt_od : uR + 100 < (uR_ev S.g (2 * S.M - 1) : ℝ) := by
+    dsimp [uR]; unfold uR_ev; push_cast; linarith only [hu_rel.2]
   -- Witness point: `gPt S.g (gCoordU S.g pt.apex - 20) (vTopLast S - 1 / 2)`
   let p0 : Plane := c2p (gPt S.g (gCoordU S.g pt.apex - 20) (vTopLast S - 1 / 2)).toComplex
   have hp0_u : gCoordULin S.g p0 = (gCoordU S.g pt.apex : ℝ) - 20 := by
@@ -9678,47 +9371,26 @@ lemma cardPoly_outStemChamfer_subset_interior {S : CardSpec} (hS : ValidCardSpec
     · apply disjoint_seg_of_le (L := gCoordVLin S.g) (t := vB) (fun p hp => hp.2.2.1)
       · linarith only [(cardVert_rightChain_bounds (k := k) hS (by omega)).2.2.2.2 hright]
       · linarith only [(cardVert_rightChain_bounds (k := k + 1) hS (by omega)).2.2.2.2 hk_last]
-    · -- `k = b01 - 1`, `k + 1 = b01`: both have `u = uR_od (2 * S.M - 1) > uR`!
+    · -- `k = b01 - 1`, `k + 1 = b01`: both have `u = uR_ev (2 * S.M - 1) > uR`!
       apply disjoint_seg_of_ge (L := gCoordULin S.g) (t := uR) (fun p hp => hp.2.1)
-      · by_cases hM1 : S.M = 1
-        · have hb1_0 : cardB1 S = 0 := by unfold cardB1; omega
-          have hb0_def : b0 = 5 + 5 * S.rightProbes.length := rfl
-          unfold cardVertP; rw [cardVertQ_b0 (by dsimp [b01, b0] at hright hk_last ⊢; omega),
-            dif_neg (by dsimp [b01] at hright hk_last; omega),
-            dif_neg (by dsimp [b01] at hright hk_last; omega),
-            dif_neg (by dsimp [b01] at hright hk_last; omega),
-            if_neg (by dsimp [b01] at hright hk_last; omega),
-            if_neg (by dsimp [b01] at hright hk_last; omega), gCoordULin_gPt hg]
-          rw [show 1 = 2 * S.M - 1 by omega]; linarith only [huR_lt_od]
-        · have hb1_len : cardB1 S = 6 * (S.M - 1) := rfl
-          have hM_ge := hS.M_ge
-          unfold cardVertP; rw [cardVertQ_b1 (by dsimp [b01, b0] at hright hk_last ⊢; omega) (by dsimp [b01, b0] at hright ⊢; omega)]
-          dsimp only; rw [show (k - cardB0 S) % 6 = 5 by dsimp [b01, b0] at hright hk_last ⊢; omega,
-            show 1 + (k - cardB0 S) / 6 = S.M - 1 by dsimp [b01, b0] at hright hk_last ⊢; omega]
-          simp only [gCoordULin_gPt hg]; rw [show 2 * (S.M - 1) + 1 = 2 * S.M - 1 by omega]; linarith only [huR_lt_od]
+      · have hb1_len : cardB1 S = 3 := rfl
+        unfold cardVertP; rw [cardVertQ_b1 (by dsimp [b01, b0] at hright hk_last ⊢; omega) (by dsimp [b01, b0] at hright ⊢; omega)]
+        simp only [show k - cardB0 S = 2 by dsimp [b01, b0] at hright hk_last ⊢; omega, gCoordULin_gPt hg]; linarith only [huR_lt_od]
       · unfold cardVertP; rw [cardVertQ_b2 (by dsimp [b01, b0] at *; omega) (by dsimp [b02, b01, b0] at *; omega)]
         dsimp only; rw [dif_pos (by dsimp [b01, b0] at *; omega), gCoordULin_gPt hg]; linarith only [huR_lt_od]
   -- Left chain (`b02 - 1 ≤ k < b04 - 1`):
   by_cases hleft : b02 - 1 ≤ k
   · by_cases hk_tl : k = b02 - 1
-    · -- `k = b02 - 1`, `k + 1 = b02`: both have `u = uL_od (2 * S.M - 1) < uL`!
+    · -- `k = b02 - 1`, `k + 1 = b02`: both have `u = uL_ev (2 * S.M - 1) < uL`!
       have hb2_def : cardB2 S = 4 + 16 * S.outPorts.length := rfl
       apply disjoint_seg_of_le (L := gCoordULin S.g) (t := uL) (fun p hp => hp.1)
       · unfold cardVertP; rw [cardVertQ_b2 (by dsimp [b02, b01, b0] at *; omega) (by dsimp [b02, b01, b0] at *; omega)]
         dsimp only; rw [dif_neg (by dsimp [b02, b01, b0] at *; omega), dif_neg (by dsimp [b02, b01, b0] at *; omega),
           dif_neg (by dsimp [b02, b01, b0] at *; omega), if_neg (by dsimp [b02, b01, b0] at *; omega), gCoordULin_gPt hg]
         linarith only [huL_gt_od]
-      · by_cases hM1 : S.M = 1
-        · have hb3_0 : cardB3 S = 0 := by unfold cardB3; omega
-          unfold cardVertP; rw [cardVertQ_b4 (by dsimp [b03, b02, b01, b0] at *; omega) (by dsimp [b04, b03, b02, b01, b0] at *; omega)]
-          dsimp only; rw [dif_pos (by dsimp [b03, b02, b01, b0] at *; omega), gCoordULin_gPt hg]
-          rw [show 1 = 2 * S.M - 1 by omega]; linarith only [huL_gt_od]
-        · have hb3_len : cardB3 S = 6 * (S.M - 1) := rfl
-          have hM_ge := hS.M_ge
-          unfold cardVertP; rw [cardVertQ_b3 (by dsimp [b02, b01, b0] at hk_tl ⊢; omega) (by dsimp [b03, b02, b01, b0] at hk_tl ⊢; omega)]
-          dsimp only; rw [show (k + 1 - (cardB0 S + cardB1 S + cardB2 S)) % 6 = 0 by dsimp [b02, b01, b0] at hk_tl ⊢; omega,
-            show S.M - 1 - (k + 1 - (cardB0 S + cardB1 S + cardB2 S)) / 6 = S.M - 1 by dsimp [b02, b01, b0] at hk_tl ⊢; omega]
-          simp only [gCoordULin_gPt hg]; rw [show 2 * (S.M - 1) + 1 = 2 * S.M - 1 by omega]; linarith only [huL_gt_od]
+      · have hb3_len : cardB3 S = 3 := rfl
+        unfold cardVertP; rw [cardVertQ_b3 (by dsimp [b02, b01, b0] at hk_tl ⊢; omega) (by dsimp [b03, b02, b01, b0] at hk_tl ⊢; omega)]
+        simp only [show k + 1 - (cardB0 S + cardB1 S + cardB2 S) = 0 by dsimp [b02, b01, b0] at hk_tl ⊢; omega, gCoordULin_gPt hg]; linarith only [huL_gt_od]
     · apply disjoint_seg_of_le (L := gCoordVLin S.g) (t := vB) (fun p hp => hp.2.2.1)
       · linarith only [(cardVert_leftChain_bounds (k := k) hS (by omega) (by omega)).2.2.2.2 (by omega)]
       · linarith only [(cardVert_leftChain_bounds (k := k + 1) hS (by omega) (by omega)).2.2.2.2 (by omega)]
@@ -9947,15 +9619,9 @@ lemma cardPoly_inStemChamfer_subset_interior {S : CardSpec} (hS : ValidCardSpec 
           dif_neg (by dsimp [b0] at hrb0; unfold cardB0 at hrb0; omega),
           dif_neg (by dsimp [b0] at hrb0; unfold cardB0 at hrb0; omega),
           if_neg (by dsimp [b0] at hrb0; unfold cardB0 at hrb0; omega),
-          if_neg (by dsimp [b0] at hrb0; unfold cardB0 at hrb0; omega), gCoordVLin_gPt hg]
+          if_neg (by dsimp [b0] at hrb0; unfold cardB0 at hrb0; omega), gCoordVLin_toComplex, gCoordV_spineBR (validCardSpec_g_re_ne_zero hS)]
       by_cases hlt : r < b01
-      · unfold cardVertP; rw [cardVertQ_b1 (by omega) hlt]
-        set m2 := 1 + (r - cardB0 S) / 6
-        have hstep := slabV_mono_real hS (show 0 ≤ 2 * m2 by omega); rw [Nat.sub_zero] at hstep
-        have hm2_2 : (2 : ℝ) ≤ 2 * (m2 : ℝ) := by exact_mod_cast (show 2 ≤ 2 * m2 by omega)
-        dsimp only; have hrm6 : (r - cardB0 S) % 6 < 6 := Nat.mod_lt _ (by omega)
-        generalize (r - cardB0 S) % 6 = rem at hrm6 ⊢
-        interval_cases rem <;> (simp only [gCoordVLin_gPt hg, vBotEv, vTopEv]; push_cast at hstep ⊢; linarith only [hstep, hm2_2])
+      · linarith only [cardVert_b1_v_ge hS (by omega) hlt, vTopEv0_lt_vBotTop hS]
       · linarith only [(cardVert_topChain_bounds (k := r) hS (by omega) (by dsimp [b02, b01, b0] at *; omega)).1, hvt0]
     apply disjoint_seg_of_ge (L := gCoordVLin S.g) (t := vT) (fun p hp => hp.2.2.2.1)
     · linarith only [hv_ge k (by omega) (by omega), hvTop0.1, hvBot0.2]
@@ -9968,18 +9634,10 @@ lemma cardPoly_inStemChamfer_subset_interior {S : CardSpec} (hS : ValidCardSpec 
       by_cases htl : r = b02 - 1
       · linarith only [(cardVert_topChain_bounds (k := r) hS (by dsimp [b02, b01, b0] at htl ⊢; omega) (by dsimp [b02, b01, b0] at htl ⊢; omega)).1, hvt0]
       by_cases hr3 : r < b03
-      · unfold cardVertP; rw [cardVertQ_b3 (by dsimp [b02, b01, b0] at hr0 htl ⊢; omega) hr3]
-        set m2 := S.M - 1 - (r - (cardB0 S + cardB1 S + cardB2 S)) / 6
-        have hb3_len : cardB3 S = 6 * (S.M - 1) := rfl
-        have hm2_ge : 1 ≤ m2 := by dsimp [b03, b02, b01, b0] at hr3; omega
-        have hstep := slabV_mono_real hS (show 0 ≤ 2 * m2 by omega); rw [Nat.sub_zero] at hstep
-        have hm2_2 : (2 : ℝ) ≤ 2 * (m2 : ℝ) := by exact_mod_cast (show 2 ≤ 2 * m2 by omega)
-        dsimp only; have hrm6 : (r - (cardB0 S + cardB1 S + cardB2 S)) % 6 < 6 := Nat.mod_lt _ (by omega)
-        generalize (r - (cardB0 S + cardB1 S + cardB2 S)) % 6 = rem at hrm6 ⊢
-        interval_cases rem <;> (simp only [gCoordVLin_gPt hg, vBotEv, vTopEv]; push_cast at hstep ⊢; linarith only [hstep, hm2_2])
+      · linarith only [cardVert_b3_v_ge hS (by dsimp [b02, b01, b0] at hr0 htl ⊢; omega) hr3, vTopEv0_lt_vBotTop hS]
       · have hr_eq : r = b03 := by omega
         unfold cardVertP; rw [cardVertQ_b4 (by omega) (by dsimp [b04, b03, b02, b01, b0] at *; omega)]
-        dsimp only; rw [dif_pos (by dsimp [b03, b02, b01, b0] at hr_eq ⊢; omega), gCoordVLin_gPt hg]
+        dsimp only; rw [dif_pos (by dsimp [b03, b02, b01, b0] at hr_eq ⊢; omega), gCoordVLin_toComplex, gCoordV_spineBL (validCardSpec_g_re_ne_zero hS)]
     apply disjoint_seg_of_ge (L := gCoordVLin S.g) (t := vT) (fun p hp => hp.2.2.2.1)
     · linarith only [hv_ge k (by omega) (by omega), hvTop0.1, hvBot0.2]
     · linarith only [hv_ge (k + 1) (by omega) (by omega), hvTop0.1, hvBot0.2]
@@ -10483,6 +10141,122 @@ private lemma seg_lin_Icc (L : Plane →ₗ[ℝ] ℝ) {v₁ v₂ x : Plane} {lo 
   rw [map_add, map_smul, map_smul, smul_eq_mul, smul_eq_mul]
   exact ⟨by nlinarith only [hs0, hs1, h1a, h2a], by nlinarith only [hs0, hs1, h1b, h2b]⟩
 
+private lemma spine_gCoordU_in_collar {S : CardSpec} (hS : ValidCardSpec S) :
+    ((uL_ev S.g 0 : ℝ) + 2 / 1000 ≤ gCoordULin S.g (c2p (spineBR S.g).toComplex) ∧
+      gCoordULin S.g (c2p (spineBR S.g).toComplex) ≤ (uR_ev S.g 0 : ℝ) - 2 / 1000) ∧
+    ((uL_ev S.g 0 : ℝ) + 2 / 1000 ≤ gCoordULin S.g (c2p (spineBL S.g).toComplex) ∧
+      gCoordULin S.g (c2p (spineBL S.g).toComplex) ≤ (uR_ev S.g 0 : ℝ) - 2 / 1000) ∧
+    ((uL_ev S.g (2 * S.M - 1) : ℝ) + 2 / 1000 ≤ gCoordULin S.g (c2p (spineTR S).toComplex) ∧
+      gCoordULin S.g (c2p (spineTR S).toComplex) ≤ (uR_ev S.g (2 * S.M - 1) : ℝ) - 2 / 1000) ∧
+    ((uL_ev S.g (2 * S.M - 1) : ℝ) + 2 / 1000 ≤ gCoordULin S.g (c2p (spineTL S).toComplex) ∧
+      gCoordULin S.g (c2p (spineTL S).toComplex) ≤ (uR_ev S.g (2 * S.M - 1) : ℝ) - 2 / 1000) := by
+  have ⟨hre_lo, hre_hi, him_le⟩ := validCardSpec_g_bounds hS
+  have him' := abs_le.mp him_le
+  have hre_pos : (0 : ℝ) < (S.g.re : ℝ) := by linarith only [hre_lo]
+  have hre_ne : (S.g.re : ℝ) ≠ 0 := ne_of_gt hre_pos
+  have hgu : (S.g.re : ℝ) ^ 2 + (S.g.im : ℝ) ^ 2 = 1 := by
+    have := hS.g_unit; unfold GaussianRat.normSq at this; exact_mod_cast this
+  have h2M : ((2 * S.M - 1 : ℕ) : ℝ) = 2 * (S.M : ℝ) - 1 := by
+    rw [Nat.cast_sub (by have := hS.M_ge; omega)]; push_cast; ring
+  have hdiff_BR : gCoordULin S.g (c2p (spineBR S.g).toComplex) - (slabU S.g 0 : ℝ) =
+      (3001 + 2050 * (S.g.im : ℝ)) / (S.g.re : ℝ) := by
+    rw [gCoordULin_toComplex, slabU_cast_eq]; unfold gCoordU spineBR VPort.qdot; push_cast
+    field_simp [hre_ne]; nlinarith only [hgu]
+  have hdiff_BL : gCoordULin S.g (c2p (spineBL S.g).toComplex) - (slabU S.g 0 : ℝ) =
+      (-3001 + 2050 * (S.g.im : ℝ)) / (S.g.re : ℝ) := by
+    rw [gCoordULin_toComplex, slabU_cast_eq]; unfold gCoordU spineBL VPort.qdot; push_cast
+    field_simp [hre_ne]; nlinarith only [hgu]
+  have hdiff_TR : gCoordULin S.g (c2p (spineTR S).toComplex) - (slabU S.g (2 * S.M - 1) : ℝ) =
+      (3001 - 2050 * (S.g.im : ℝ)) / (S.g.re : ℝ) := by
+    rw [gCoordULin_toComplex, slabU_cast_eq]; unfold gCoordU spineTR VPort.qdot; push_cast; rw [h2M]
+    field_simp [hre_ne]; nlinarith only [hgu]
+  have hdiff_TL : gCoordULin S.g (c2p (spineTL S).toComplex) - (slabU S.g (2 * S.M - 1) : ℝ) =
+      (-3001 - 2050 * (S.g.im : ℝ)) / (S.g.re : ℝ) := by
+    rw [gCoordULin_toComplex, slabU_cast_eq]; unfold gCoordU spineTL VPort.qdot; push_cast; rw [h2M]
+    field_simp [hre_ne]; nlinarith only [hgu]
+  have hbound : ∀ (c : ℝ), -3001.5 ≤ c → c ≤ 3001.5 →
+      (-300198 / 100 + 2 / 1000 : ℝ) ≤ c / (S.g.re : ℝ) ∧ c / (S.g.re : ℝ) ≤ (300198 / 100 - 2 / 1000 : ℝ) := by
+    intro c hc1 hc2
+    exact ⟨(le_div_iff₀ hre_pos).mpr (by nlinarith only [hc1, hre_lo, hre_hi]),
+           (div_le_iff₀ hre_pos).mpr (by nlinarith only [hc2, hre_lo, hre_hi])⟩
+  have hBR := hbound (3001 + 2050 * (S.g.im : ℝ)) (by nlinarith only [him'.1, him'.2]) (by nlinarith only [him'.1, him'.2])
+  have hBL := hbound (-3001 + 2050 * (S.g.im : ℝ)) (by nlinarith only [him'.1, him'.2]) (by nlinarith only [him'.1, him'.2])
+  have hTR := hbound (3001 - 2050 * (S.g.im : ℝ)) (by nlinarith only [him'.1, him'.2]) (by nlinarith only [him'.1, him'.2])
+  have hTL := hbound (-3001 - 2050 * (S.g.im : ℝ)) (by nlinarith only [him'.1, him'.2]) (by nlinarith only [him'.1, him'.2])
+  unfold uL_ev uR_ev; push_cast
+  exact ⟨⟨by linarith only [hdiff_BR, hBR.1], by linarith only [hdiff_BR, hBR.2]⟩,
+         ⟨by linarith only [hdiff_BL, hBL.1], by linarith only [hdiff_BL, hBL.2]⟩,
+         ⟨by linarith only [hdiff_TR, hTR.1], by linarith only [hdiff_TR, hTR.2]⟩,
+         ⟨by linarith only [hdiff_TL, hTL.1], by linarith only [hdiff_TL, hTL.2]⟩⟩
+
+private lemma spine_im_bounds {S : CardSpec} (hS : ValidCardSpec S) :
+    (4049 : ℝ) ≤ ((spineBR S.g).im : ℝ) ∧ ((spineBR S.g).im : ℝ) ≤ 4051 ∧
+    (4049 : ℝ) ≤ ((spineBL S.g).im : ℝ) ∧ ((spineBL S.g).im : ℝ) ≤ 4051 ∧
+    8000 * (S.M : ℝ) - 4051 ≤ ((spineTR S).im : ℝ) ∧ ((spineTR S).im : ℝ) ≤ 8000 * (S.M : ℝ) - 4049 ∧
+    8000 * (S.M : ℝ) - 4051 ≤ ((spineTL S).im : ℝ) ∧ ((spineTL S).im : ℝ) ≤ 8000 * (S.M : ℝ) - 4049 := by
+  have ⟨hre_lo, hre_hi, him_le⟩ := validCardSpec_g_bounds hS
+  have him' := abs_le.mp him_le
+  have hre_pos : (0 : ℝ) < (S.g.re : ℝ) := by linarith only [hre_lo]
+  have h2M : ((2 * S.M - 1 : ℕ) : ℝ) = 2 * (S.M : ℝ) - 1 := by
+    rw [Nat.cast_sub (by have := hS.M_ge; omega)]; push_cast; ring
+  have hdiv : ∀ (c : ℝ), 2049.5 ≤ c → c ≤ 2050.5 → (2049 : ℝ) ≤ c / (S.g.re : ℝ) ∧ c / (S.g.re : ℝ) ≤ 2051 := fun c h1 h2 =>
+    ⟨(le_div_iff₀ hre_pos).mpr (by nlinarith only [h1, hre_lo, hre_hi]),
+     (div_le_iff₀ hre_pos).mpr (by nlinarith only [h2, hre_lo, hre_hi])⟩
+  have hdivN : ∀ (c : ℝ), -2050.5 ≤ c → c ≤ -2049.5 → (-2051 : ℝ) ≤ c / (S.g.re : ℝ) ∧ c / (S.g.re : ℝ) ≤ -2049 := fun c h1 h2 =>
+    ⟨(le_div_iff₀ hre_pos).mpr (by nlinarith only [h1, hre_lo, hre_hi]),
+     (div_le_iff₀ hre_pos).mpr (by nlinarith only [h2, hre_lo, hre_hi])⟩
+  have hBR := hdiv (2050 + 3001 * (S.g.im : ℝ)) (by nlinarith only [him'.1, him'.2]) (by nlinarith only [him'.1, him'.2])
+  have hBL := hdiv (2050 - 3001 * (S.g.im : ℝ)) (by nlinarith only [him'.1, him'.2]) (by nlinarith only [him'.1, him'.2])
+  have hTR := hdivN (-2050 + 3001 * (S.g.im : ℝ)) (by nlinarith only [him'.1, him'.2]) (by nlinarith only [him'.1, him'.2])
+  have hTL := hdivN (-2050 - 3001 * (S.g.im : ℝ)) (by nlinarith only [him'.1, him'.2]) (by nlinarith only [him'.1, him'.2])
+  simp only [spineBR, spineBL, spineTR, spineTL, Rat.cast_add, Rat.cast_div, Rat.cast_sub,
+    Rat.cast_mul, Rat.cast_ofNat, Rat.cast_natCast, Rat.cast_neg, Rat.cast_one]
+  refine ⟨by linarith only [hBR.1], by linarith only [hBR.2],
+          by linarith only [hBL.1], by linarith only [hBL.2],
+          by linarith only [hTR.1], by linarith only [hTR.2],
+          by linarith only [hTL.1], by linarith only [hTL.2]⟩
+
+private lemma edgeHasInwardDisk_of_spine {S : CardSpec} (hS : ValidCardSpec S)
+    {v₁ v₂ x : Plane} (hx : x ∈ segment ℝ v₁ v₂)
+    (s : ℝ) (hs : s = 3001 ∨ s = -3001)
+    (hv1x : v₁ 0 = s) (hv2x : v₂ 0 = s)
+    (hy1 : 100 ≤ v₁ 1 ∧ v₁ 1 ≤ 8000 * (S.M : ℝ) - 100)
+    (hy2 : 100 ≤ v₂ 1 ∧ v₂ 1 ≤ 8000 * (S.M : ℝ) - 100) :
+    EdgeHasInwardDisk (cardPolySimple S hS).polyInt v₁ v₂ x := by
+  let L0 : Plane →ₗ[ℝ] ℝ := { toFun := fun p => p 0, map_add' := fun _ _ => rfl, map_smul' := fun _ _ => rfl }
+  let L1 : Plane →ₗ[ℝ] ℝ := { toFun := fun p => p 1, map_add' := fun _ _ => rfl, map_smul' := fun _ _ => rfl }
+  have hx0 : x 0 = s := by
+    have h := seg_lin_Icc L0 hx (show s ≤ v₁ 0 from le_of_eq hv1x.symm) (le_of_eq hv1x)
+      (le_of_eq hv2x.symm) (le_of_eq hv2x)
+    exact le_antisymm h.2 h.1
+  have hx1 : 100 ≤ x 1 ∧ x 1 ≤ 8000 * (S.M : ℝ) - 100 :=
+    seg_lin_Icc L1 hx hy1.1 hy1.2 hy2.1 hy2.2
+  set d : ℝ := if s = 3001 then -1 else 1
+  have hd_sq : d ^ 2 = 1 := by dsimp [d]; split_ifs <;> norm_num
+  refine ⟨c2p ⟨d, 0⟩, c2p ⟨0, 1⟩, ?_, ?_, ?_, ?_, 0, by norm_num, ?_⟩
+  · rw [EuclideanSpace.norm_eq]; simp [c2p, hd_sq]
+  · rw [EuclideanSpace.norm_eq]; simp [c2p]
+  · simp only [EuclideanSpace.inner_eq_star_dotProduct, dotProduct, Fin.sum_univ_two, star_trivial,
+      PiLp.sub_apply, c2p, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons, hv1x, hv2x]
+    ring
+  · simp [EuclideanSpace.inner_eq_star_dotProduct, dotProduct, Fin.sum_univ_two, c2p]
+  · intro z hz
+    apply cardPoly_spine_subset_interior hS
+    rw [Metric.mem_ball, dist_eq_norm] at hz
+    have h0 := lt_of_le_of_lt (PiLp.norm_apply_le _ 0) hz
+    have h1 := lt_of_le_of_lt (PiLp.norm_apply_le _ 1) hz
+    rw [PiLp.sub_apply, Real.norm_eq_abs] at h0 h1
+    simp only [PiLp.add_apply, PiLp.smul_apply, smul_eq_mul, zero_mul, add_zero, c2p,
+      Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons, mul_zero, hx0] at h0 h1
+    rcases abs_lt.mp h0 with ⟨h0a, h0b⟩; rcases abs_lt.mp h1 with ⟨h1a, h1b⟩
+    rcases hs with rfl | rfl
+    · have hd : d = -1 := if_pos rfl
+      rw [hd] at h0a h0b
+      exact ⟨by linarith only [h0a], by linarith only [h0b], by linarith only [h1a, hx1.1], by linarith only [h1b, hx1.2]⟩
+    · have hd : d = 1 := if_neg (by norm_num)
+      rw [hd] at h0a h0b
+      exact ⟨by linarith only [h0a], by linarith only [h0b], by linarith only [h1a, hx1.1], by linarith only [h1b, hx1.2]⟩
+
 private lemma cardPoly_edge_inward_b0 {S : CardSpec} (hS : ValidCardSpec S)
     {k : ℕ} (hk : k < cardB0 S) {x : Plane}
     (hx : x ∈ segment ℝ (cardVertP S k) (cardVertP S (k + 1))) :
@@ -10490,14 +10264,7 @@ private lemma cardPoly_edge_inward_b0 {S : CardSpec} (hS : ValidCardSpec S)
   have hg := hS.g_unit
   have hvBot0 := vBot0_bounds hS
   have hvTop0 := vTopEv0_bounds hS
-  have hvt0 : (vTopEv S.g (2 * 0) : ℝ) + 3800 ≤ (vTopLast S : ℝ) := by
-    have hv_last : (slabV S.g (2 * S.M - 1) : ℝ) + 1950 ≤ (vTopLast S : ℝ) := by unfold vTopLast; split_ifs <;> (push_cast; linarith)
-    have hstep := slabV_mono_real hS (show 0 ≤ 2 * S.M - 1 by have := hS.M_ge; omega)
-    rw [Nat.sub_zero] at hstep
-    have h1 : (1 : ℝ) ≤ ((2 * S.M - 1 : ℕ) : ℝ) := by exact_mod_cast (show 1 ≤ 2 * S.M - 1 by have := hS.M_ge; omega)
-    unfold vTopEv at *; push_cast at hstep ⊢; linarith only [hv_last, hstep, h1]
-  have hU_ev0 := cardPoly_evenSlab_subset_interior hS (m := 0) (by have := hS.M_ge; omega)
-  simp only [Nat.mul_zero, ite_true] at hU_ev0
+  have hU_ev0 := cardPoly_botCollar_subset_interior hS
   have hw_ev0 : (1 : ℝ) ≤ (uR_ev S.g 0 : ℝ) - (uL_ev S.g 0 : ℝ) := by
     unfold uR_ev uL_ev; push_cast; norm_num
   have hh_ev0 : (1 : ℝ) ≤ (vTopEv S.g 0 : ℝ) - (vBot0 S.g : ℝ) := by linarith only [hvBot0.2, hvTop0.1]
@@ -10652,176 +10419,81 @@ private lemma cardPoly_edge_inward_b0 {S : CardSpec} (hS : ValidCardSpec S)
   by_cases hk3 : k = 3 + 5 * S.rightProbes.length
   · have hv1 : cardVertP S k = c2p (gPt S.g (uR_ev S.g 0 - 2 / 1000) (vTopEv S.g 0)).toComplex := by
       unfold cardVertP; rw [cardVertQ_b0 hk, dif_neg hk0, dif_neg hk1, dif_neg hpr, if_neg hk2, if_pos hk3]
-    have hv2 : cardVertP S (k + 1) = c2p (gPt S.g (uR_od S.g 1) (vTopEv S.g 0)).toComplex := by
+    have hv2 : cardVertP S (k + 1) = c2p (spineBR S.g).toComplex := by
       unfold cardVertP; rw [cardVertQ_b0 (by unfold cardB0; omega), dif_neg (by omega), dif_neg (by omega),
         dif_neg (by omega), if_neg (by omega), if_neg (by omega)]
-    have hud : (uL_ev S.g 0 : ℝ) + 2 / 1000 ≤ (uR_od S.g 1 : ℝ) ∧ (uR_od S.g 1 : ℝ) ≤ (uR_ev S.g 0 : ℝ) - 2 / 1000 := by
-      have hdu := slabU_step_le hS (0); rw [Nat.zero_add] at hdu; have hdu' := abs_le.mp hdu
-      unfold uL_ev uR_ev uR_od; push_cast; constructor <;> linarith only [hdu'.1, hdu'.2]
+    have hud := (spine_gCoordU_in_collar hS).1
     apply edgeHasInwardDisk_of_gChamferRect_axis hg hw_ev0 hh_ev0 hU_ev0 hx
     right; left
-    refine ⟨by rw [hv1, gCoordVLin_gPt hg], by rw [hv2, gCoordVLin_gPt hg], ?_⟩
+    refine ⟨by rw [hv1, gCoordVLin_gPt hg], by rw [hv2, gCoordVLin_toComplex, gCoordV_spineBR (validCardSpec_g_re_ne_zero hS)], ?_⟩
     exact seg_lin_Icc (gCoordULin S.g) hx
       (by rw [hv1, gCoordULin_gPt hg]; push_cast; linarith only [hw_ev0]) (by rw [hv1, gCoordULin_gPt hg]; push_cast; linarith)
-      (by rw [hv2, gCoordULin_gPt hg]; exact hud.1) (by rw [hv2, gCoordULin_gPt hg]; exact hud.2)
-  · -- `k = 4 + 5 * len = cardB0 S - 1`: right vertical of odd slab 0
+      (by rw [hv2]; exact hud.1) (by rw [hv2]; exact hud.2)
+  · -- `k = 4 + 5 * len = cardB0 S - 1`: right spine edge `spineBR → spineTR`
     have hk4 : k = 4 + 5 * S.rightProbes.length := by unfold cardB0 at hk; omega
-    have hv1 : cardVertP S k = c2p (gPt S.g (uR_od S.g 1) (vTopEv S.g 0)).toComplex := by
+    have hv1 : cardVertP S k = c2p (spineBR S.g).toComplex := by
       unfold cardVertP; rw [cardVertQ_b0 hk, dif_neg hk0, dif_neg hk1, dif_neg hpr, if_neg hk2, if_neg hk3]
-    have hU_od0 := cardPoly_oddSlab_subset_interior hS (m := 0) (by have := hS.M_ge; omega)
-    simp only [Nat.mul_zero, Nat.zero_add] at hU_od0
-    have hw_od0 : (1 : ℝ) ≤ (uR_od S.g 1 : ℝ) - (uL_od S.g 1 : ℝ) := by unfold uR_od uL_od; push_cast; norm_num
-    by_cases hM1 : 1 < S.M
-    · simp only [if_pos hM1] at hU_od0
-      have hvstep := slabV_mono_real hS (show 0 ≤ 2 by omega); rw [Nat.sub_zero] at hvstep
-      have hv_gap : (vTopEv S.g 0 : ℝ) + 3900 ≤ (vBotEv S.g 2 : ℝ) := by
-        unfold vBotEv vTopEv; push_cast at hvstep ⊢; linarith only [hvstep]
-      have hh_od0 : (1 : ℝ) ≤ ((vBotEv S.g 2 : ℝ) + 1) - ((vTopEv S.g 0 : ℝ) - 1) := by linarith only [hv_gap]
-      have hv2 : cardVertP S (k + 1) = c2p (gPt S.g (uR_od S.g 1) (vBotEv S.g 2)).toComplex := by
-        unfold cardVertP; rw [cardVertQ_b1 (by unfold cardB0; omega) (by unfold cardB0 cardB1; omega)]
-        simp only [show k + 1 - cardB0 S = 0 by unfold cardB0; omega, Nat.zero_div, Nat.zero_mod]
-      apply edgeHasInwardDisk_of_gChamferRect_axis hg hw_od0 hh_od0 hU_od0 hx
-      right; right; right
-      refine ⟨by rw [hv1, gCoordULin_gPt hg], by rw [hv2, gCoordULin_gPt hg], ?_⟩
-      exact seg_lin_Icc (gCoordVLin S.g) hx
-        (by rw [hv1, gCoordVLin_gPt hg]; linarith) (by rw [hv1, gCoordVLin_gPt hg]; linarith only [hv_gap])
-        (by rw [hv2, gCoordVLin_gPt hg]; linarith only [hv_gap]) (by rw [hv2, gCoordVLin_gPt hg]; linarith)
-    · simp only [if_neg hM1] at hU_od0
-      have hM_eq : S.M = 1 := by have := hS.M_ge; omega
-      have hh_od0 : (1 : ℝ) ≤ (vTopLast S : ℝ) - ((vTopEv S.g 0 : ℝ) - 1) := by linarith only [hvt0]
-      have hv2 : cardVertP S (k + 1) = c2p (gPt S.g (uR_od S.g 1) (vTopLast S - 2 / 1000)).toComplex := by
-        unfold cardVertP; rw [cardVertQ_b2 (by unfold cardB0 cardB1; omega) (by unfold cardB0 cardB1 cardB2; omega)]
-        dsimp only; rw [dif_pos (by unfold cardB0 cardB1; omega), hM_eq]
-      apply edgeHasInwardDisk_of_gChamferRect_axis hg hw_od0 hh_od0 hU_od0 hx
-      right; right; right
-      refine ⟨by rw [hv1, gCoordULin_gPt hg], by rw [hv2, gCoordULin_gPt hg], ?_⟩
-      exact seg_lin_Icc (gCoordVLin S.g) hx
-        (by rw [hv1, gCoordVLin_gPt hg]; linarith) (by rw [hv1, gCoordVLin_gPt hg]; linarith only [hvt0])
-        (by rw [hv2, gCoordVLin_gPt hg]; push_cast; linarith only [hvt0]) (by rw [hv2, gCoordVLin_gPt hg]; push_cast; linarith)
+    have hv2 : cardVertP S (k + 1) = c2p (spineTR S).toComplex := by
+      unfold cardVertP; rw [cardVertQ_b1 (by unfold cardB0; omega) (by unfold cardB0 cardB1; omega)]
+      simp only [show k + 1 - cardB0 S = 0 by unfold cardB0; omega]
+    have him_sp := spine_im_bounds hS
+    have hM2 : (2 : ℝ) ≤ (S.M : ℝ) := by exact_mod_cast hS.M_ge2
+    exact edgeHasInwardDisk_of_spine hS hx 3001 (Or.inl rfl)
+      (by rw [hv1]; simp [spineBR, c2p_zero_coord, GaussianRat.toComplex])
+      (by rw [hv2]; simp [spineTR, c2p_zero_coord, GaussianRat.toComplex])
+      (by rw [hv1]; simp only [c2p_one_coord, GaussianRat.toComplex]; exact ⟨by linarith only [him_sp.1], by linarith only [him_sp.2.1, hM2]⟩)
+      (by rw [hv2]; simp only [c2p_one_coord, GaussianRat.toComplex]; exact ⟨by linarith only [him_sp.2.2.2.2.1, hM2], by linarith only [him_sp.2.2.2.2.2.1]⟩)
 
 private lemma cardPoly_edge_inward_b1 {S : CardSpec} (hS : ValidCardSpec S)
     {k : ℕ} (hk0 : cardB0 S ≤ k) (hk1 : k < cardB0 S + cardB1 S) {x : Plane}
     (hx : x ∈ segment ℝ (cardVertP S k) (cardVertP S (k + 1))) :
     EdgeHasInwardDisk (cardPolySimple S hS).polyInt (cardVertP S k) (cardVertP S (k + 1)) x := by
   have hg := hS.g_unit
-  set r := k - cardB0 S
-  set m := 1 + r / 6
-  have hm_lt : m < S.M := by unfold cardB1 at hk1; omega
-  have hU_ev := cardPoly_evenSlab_subset_interior hS hm_lt
-  rw [if_neg (by omega : m ≠ 0)] at hU_ev
-  have hw_ev : (1 : ℝ) ≤ (uR_ev S.g (2 * m) : ℝ) - (uL_ev S.g (2 * m) : ℝ) := by unfold uR_ev uL_ev; push_cast; norm_num
-  have hh_ev : (1 : ℝ) ≤ (vTopEv S.g (2 * m) : ℝ) - (vBotEv S.g (2 * m) : ℝ) := by unfold vTopEv vBotEv; push_cast; norm_num
-  have hrem : r % 6 < 6 := Nat.mod_lt _ (by omega)
-  generalize hrem_eq : r % 6 = rem at hrem
-  interval_cases rem
-  · -- `rem = 0`: bottom horizontal of even slab `m`
-    have hv1 : cardVertP S k = c2p (gPt S.g (uR_od S.g (2 * m - 1)) (vBotEv S.g (2 * m))).toComplex := by
-      unfold cardVertP; rw [cardVertQ_b1 hk0 hk1]; simp only [show k - cardB0 S = r by rfl, hrem_eq]; rfl
-    have hv2 : cardVertP S (k + 1) = c2p (gPt S.g (uR_ev S.g (2 * m) - 2 / 1000) (vBotEv S.g (2 * m))).toComplex := by
+  have hU_top := cardPoly_topCollar_subset_interior hS
+  have hw_top : (1 : ℝ) ≤ (uR_ev S.g (2 * S.M - 1) : ℝ) - (uL_ev S.g (2 * S.M - 1) : ℝ) := by unfold uR_ev uL_ev; push_cast; norm_num
+  have hvt_top := vTopLast_sub_vBotTop_ge' hS
+  have hh_top : (1 : ℝ) ≤ (vTopLast S : ℝ) - (vBotTop S : ℝ) := by linarith only [hvt_top]
+  have hr_lt : k - cardB0 S < 3 := by unfold cardB1 at hk1; omega
+  generalize hr_eq : k - cardB0 S = r at hr_lt
+  interval_cases r
+  · -- `0 → 1`: `spineTR → (uR_ev (2*M-1) - 2/1000, vBotTop)` (top collar bottom horizontal)
+    have hv1 : cardVertP S k = c2p (spineTR S).toComplex := by
+      unfold cardVertP; rw [cardVertQ_b1 hk0 hk1]; simp only [hr_eq]
+    have hv2 : cardVertP S (k + 1) = c2p (gPt S.g (uR_ev S.g (2 * S.M - 1) - 2 / 1000) (vBotTop S)).toComplex := by
       unfold cardVertP; rw [cardVertQ_b1 (by omega) (by unfold cardB1 at hk1 ⊢; omega)]
-      simp only [show (k + 1 - cardB0 S) / 6 = r / 6 by omega, show (k + 1 - cardB0 S) % 6 = 1 by omega]; rfl
-    have hud : (uL_ev S.g (2 * m) : ℝ) + 2 / 1000 ≤ (uR_od S.g (2 * m - 1) : ℝ) ∧
-        (uR_od S.g (2 * m - 1) : ℝ) ≤ (uR_ev S.g (2 * m) : ℝ) - 2 / 1000 := by
-      have hdu := slabU_step_le hS (2 * m - 1); rw [show 2 * m - 1 + 1 = 2 * m by omega] at hdu
-      have hdu' := abs_le.mp hdu; unfold uL_ev uR_ev uR_od; push_cast; constructor <;> linarith only [hdu'.1, hdu'.2]
-    apply edgeHasInwardDisk_of_gChamferRect_axis hg hw_ev hh_ev hU_ev hx
+      simp only [show k + 1 - cardB0 S = 1 by omega]
+    have hud := (spine_gCoordU_in_collar hS).2.2.1
+    apply edgeHasInwardDisk_of_gChamferRect_axis hg hw_top hh_top hU_top hx
     left
-    refine ⟨by rw [hv1, gCoordVLin_gPt hg], by rw [hv2, gCoordVLin_gPt hg], ?_⟩
+    refine ⟨by rw [hv1, gCoordVLin_toComplex, gCoordV_spineTR (validCardSpec_g_re_ne_zero hS) hS.M_ge], by rw [hv2, gCoordVLin_gPt hg], ?_⟩
     exact seg_lin_Icc (gCoordULin S.g) hx
-      (by rw [hv1, gCoordULin_gPt hg]; exact hud.1) (by rw [hv1, gCoordULin_gPt hg]; exact hud.2)
-      (by rw [hv2, gCoordULin_gPt hg]; push_cast; linarith only [hw_ev]) (by rw [hv2, gCoordULin_gPt hg]; try (push_cast; linarith))
-  · -- `rem = 1`: BR chamfer of even slab `m`
-    have hv1 : cardVertP S k = c2p (gPt S.g (uR_ev S.g (2 * m) - 2 / 1000) (vBotEv S.g (2 * m))).toComplex := by
-      unfold cardVertP; rw [cardVertQ_b1 hk0 hk1]; simp only [show k - cardB0 S = r by rfl, hrem_eq]; rfl
-    have hv2 : cardVertP S (k + 1) = c2p (gPt S.g (uR_ev S.g (2 * m)) (vBotEv S.g (2 * m) + 2 / 1000)).toComplex := by
+      (by rw [hv1]; exact hud.1) (by rw [hv1]; exact hud.2)
+      (by rw [hv2, gCoordULin_gPt hg]; push_cast; linarith only [hw_top]) (by rw [hv2, gCoordULin_gPt hg]; push_cast; linarith)
+  · -- `1 → 2`: BR chamfer of top collar
+    have hv1 : cardVertP S k = c2p (gPt S.g (uR_ev S.g (2 * S.M - 1) - 2 / 1000) (vBotTop S)).toComplex := by
+      unfold cardVertP; rw [cardVertQ_b1 hk0 hk1]; simp only [hr_eq]
+    have hv2 : cardVertP S (k + 1) = c2p (gPt S.g (uR_ev S.g (2 * S.M - 1)) (vBotTop S + 2 / 1000)).toComplex := by
       unfold cardVertP; rw [cardVertQ_b1 (by omega) (by unfold cardB1 at hk1 ⊢; omega)]
-      simp only [show (k + 1 - cardB0 S) / 6 = r / 6 by omega, show (k + 1 - cardB0 S) % 6 = 2 by omega]; rfl
-    apply edgeHasInwardDisk_of_gChamferRect_chamfer hg hw_ev hh_ev hU_ev hx
+      simp only [show k + 1 - cardB0 S = 2 by omega]
+    apply edgeHasInwardDisk_of_gChamferRect_chamfer hg hw_top hh_top hU_top hx
     right; right; right
     refine ⟨by rw [hv1, gCoordULin_gPt hg, gCoordVLin_gPt hg]; push_cast; ring,
            by rw [hv2, gCoordULin_gPt hg, gCoordVLin_gPt hg]; push_cast; ring, ?_⟩
     exact seg_lin_Icc (gCoordULin S.g) hx
       (by rw [hv1, gCoordULin_gPt hg]; push_cast; linarith) (by rw [hv1, gCoordULin_gPt hg]; push_cast; linarith)
       (by rw [hv2, gCoordULin_gPt hg]; try linarith) (by rw [hv2, gCoordULin_gPt hg]; try linarith)
-  · -- `rem = 2`: right vertical of even slab `m`
-    have hv1 : cardVertP S k = c2p (gPt S.g (uR_ev S.g (2 * m)) (vBotEv S.g (2 * m) + 2 / 1000)).toComplex := by
-      unfold cardVertP; rw [cardVertQ_b1 hk0 hk1]; simp only [show k - cardB0 S = r by rfl, hrem_eq]; rfl
-    have hv2 : cardVertP S (k + 1) = c2p (gPt S.g (uR_ev S.g (2 * m)) (vTopEv S.g (2 * m) - 2 / 1000)).toComplex := by
-      unfold cardVertP; rw [cardVertQ_b1 (by omega) (by unfold cardB1 at hk1 ⊢; omega)]
-      simp only [show (k + 1 - cardB0 S) / 6 = r / 6 by omega, show (k + 1 - cardB0 S) % 6 = 3 by omega]; rfl
-    apply edgeHasInwardDisk_of_gChamferRect_axis hg hw_ev hh_ev hU_ev hx
+  · -- `2 → b01`: right vertical of top collar
+    have hv1 : cardVertP S k = c2p (gPt S.g (uR_ev S.g (2 * S.M - 1)) (vBotTop S + 2 / 1000)).toComplex := by
+      unfold cardVertP; rw [cardVertQ_b1 hk0 hk1]; simp only [hr_eq]
+    have hv2 : cardVertP S (k + 1) = c2p (gPt S.g (uR_ev S.g (2 * S.M - 1)) (vTopLast S - 2 / 1000)).toComplex := by
+      unfold cardVertP; rw [cardVertQ_b2 (by unfold cardB1 at hk1 ⊢; omega) (by unfold cardB1 cardB2; omega)]
+      dsimp only; rw [dif_pos (by unfold cardB1 at hk1 ⊢; omega)]
+    apply edgeHasInwardDisk_of_gChamferRect_axis hg hw_top hh_top hU_top hx
     right; right; right
     refine ⟨by rw [hv1, gCoordULin_gPt hg], by rw [hv2, gCoordULin_gPt hg], ?_⟩
     exact seg_lin_Icc (gCoordVLin S.g) hx
-      (by rw [hv1, gCoordVLin_gPt hg]; push_cast; linarith) (by rw [hv1, gCoordVLin_gPt hg]; push_cast; linarith only [hh_ev])
-      (by rw [hv2, gCoordVLin_gPt hg]; push_cast; linarith only [hh_ev]) (by rw [hv2, gCoordVLin_gPt hg]; push_cast; linarith)
-  · -- `rem = 3`: TR chamfer of even slab `m`
-    have hv1 : cardVertP S k = c2p (gPt S.g (uR_ev S.g (2 * m)) (vTopEv S.g (2 * m) - 2 / 1000)).toComplex := by
-      unfold cardVertP; rw [cardVertQ_b1 hk0 hk1]; simp only [show k - cardB0 S = r by rfl, hrem_eq]; rfl
-    have hv2 : cardVertP S (k + 1) = c2p (gPt S.g (uR_ev S.g (2 * m) - 2 / 1000) (vTopEv S.g (2 * m))).toComplex := by
-      unfold cardVertP; rw [cardVertQ_b1 (by omega) (by unfold cardB1 at hk1 ⊢; omega)]
-      simp only [show (k + 1 - cardB0 S) / 6 = r / 6 by omega, show (k + 1 - cardB0 S) % 6 = 4 by omega]; rfl
-    apply edgeHasInwardDisk_of_gChamferRect_chamfer hg hw_ev hh_ev hU_ev hx
-    right; left
-    refine ⟨by rw [hv1, gCoordULin_gPt hg, gCoordVLin_gPt hg]; push_cast; ring,
-           by rw [hv2, gCoordULin_gPt hg, gCoordVLin_gPt hg]; push_cast; ring, ?_⟩
-    exact seg_lin_Icc (gCoordULin S.g) hx
-      (by rw [hv1, gCoordULin_gPt hg]; try linarith) (by rw [hv1, gCoordULin_gPt hg]; try linarith)
-      (by rw [hv2, gCoordULin_gPt hg]; push_cast; linarith) (by rw [hv2, gCoordULin_gPt hg]; push_cast; linarith)
-  · -- `rem = 4`: top horizontal of even slab `m`
-    have hv1 : cardVertP S k = c2p (gPt S.g (uR_ev S.g (2 * m) - 2 / 1000) (vTopEv S.g (2 * m))).toComplex := by
-      unfold cardVertP; rw [cardVertQ_b1 hk0 hk1]; simp only [show k - cardB0 S = r by rfl, hrem_eq]; rfl
-    have hv2 : cardVertP S (k + 1) = c2p (gPt S.g (uR_od S.g (2 * m + 1)) (vTopEv S.g (2 * m))).toComplex := by
-      unfold cardVertP; rw [cardVertQ_b1 (by omega) (by unfold cardB1 at hk1 ⊢; omega)]
-      simp only [show (k + 1 - cardB0 S) / 6 = r / 6 by omega, show (k + 1 - cardB0 S) % 6 = 5 by omega]; rfl
-    have hud : (uL_ev S.g (2 * m) : ℝ) + 2 / 1000 ≤ (uR_od S.g (2 * m + 1) : ℝ) ∧
-        (uR_od S.g (2 * m + 1) : ℝ) ≤ (uR_ev S.g (2 * m) : ℝ) - 2 / 1000 := by
-      have hdu := slabU_step_le hS (2 * m); have hdu' := abs_le.mp hdu
-      unfold uL_ev uR_ev uR_od; push_cast; constructor <;> linarith only [hdu'.1, hdu'.2]
-    apply edgeHasInwardDisk_of_gChamferRect_axis hg hw_ev hh_ev hU_ev hx
-    right; left
-    refine ⟨by rw [hv1, gCoordVLin_gPt hg], by rw [hv2, gCoordVLin_gPt hg], ?_⟩
-    exact seg_lin_Icc (gCoordULin S.g) hx
-      (by rw [hv1, gCoordULin_gPt hg]; push_cast; linarith only [hw_ev]) (by rw [hv1, gCoordULin_gPt hg]; push_cast; linarith)
-      (by rw [hv2, gCoordULin_gPt hg]; exact hud.1) (by rw [hv2, gCoordULin_gPt hg]; exact hud.2)
-  · -- `rem = 5`: right vertical of odd slab `m`
-    have hv1 : cardVertP S k = c2p (gPt S.g (uR_od S.g (2 * m + 1)) (vTopEv S.g (2 * m))).toComplex := by
-      unfold cardVertP; rw [cardVertQ_b1 hk0 hk1]; simp only [show k - cardB0 S = r by rfl, hrem_eq]; rfl
-    have hU_od := cardPoly_oddSlab_subset_interior hS hm_lt
-    have hw_od : (1 : ℝ) ≤ (uR_od S.g (2 * m + 1) : ℝ) - (uL_od S.g (2 * m + 1) : ℝ) := by unfold uR_od uL_od; push_cast; norm_num
-    by_cases hm1 : m + 1 < S.M
-    · rw [if_pos hm1] at hU_od
-      have hvstep := slabV_mono_real hS (show 2 * m ≤ 2 * m + 2 by omega); rw [show 2 * m + 2 - 2 * m = 2 by omega] at hvstep
-      have hv_gap : (vTopEv S.g (2 * m) : ℝ) + 3900 ≤ (vBotEv S.g (2 * m + 2) : ℝ) := by
-        unfold vBotEv vTopEv; push_cast at hvstep ⊢; linarith only [hvstep]
-      have hh_od : (1 : ℝ) ≤ ((vBotEv S.g (2 * m + 2) : ℝ) + 1) - ((vTopEv S.g (2 * m) : ℝ) - 1) := by linarith only [hv_gap]
-      have hv2 : cardVertP S (k + 1) = c2p (gPt S.g (uR_od S.g (2 * m + 1)) (vBotEv S.g (2 * m + 2))).toComplex := by
-        unfold cardVertP; rw [cardVertQ_b1 (by omega) (by unfold cardB1; omega)]
-        simp only [show (k + 1 - cardB0 S) / 6 = r / 6 + 1 by omega, show (k + 1 - cardB0 S) % 6 = 0 by omega,
-          show 2 * (1 + (r / 6 + 1)) = 2 * m + 2 by omega, show 2 * m + 2 - 1 = 2 * m + 1 by omega]
-      apply edgeHasInwardDisk_of_gChamferRect_axis hg hw_od hh_od hU_od hx
-      right; right; right
-      refine ⟨by rw [hv1, gCoordULin_gPt hg], by rw [hv2, gCoordULin_gPt hg], ?_⟩
-      exact seg_lin_Icc (gCoordVLin S.g) hx
-        (by rw [hv1, gCoordVLin_gPt hg]; linarith) (by rw [hv1, gCoordVLin_gPt hg]; linarith only [hv_gap])
-        (by rw [hv2, gCoordVLin_gPt hg]; linarith only [hv_gap]) (by rw [hv2, gCoordVLin_gPt hg]; linarith)
-    · rw [if_neg hm1] at hU_od
-      have hm_eq : m = S.M - 1 := by omega
-      have hvt_m : (vTopEv S.g (2 * m) : ℝ) + 3800 ≤ (vTopLast S : ℝ) := by
-        have hv_last : (slabV S.g (2 * S.M - 1) : ℝ) + 1950 ≤ (vTopLast S : ℝ) := by unfold vTopLast; split_ifs <;> (push_cast; linarith)
-        have hstep := slabV_mono_real hS (show 2 * m ≤ 2 * S.M - 1 by omega)
-        have hdiff : (2 * S.M - 1 - 2 * m : ℕ) = 1 := by omega
-        rw [hdiff] at hstep; unfold vTopEv at *; push_cast at hstep ⊢; linarith only [hv_last, hstep]
-      have hh_od : (1 : ℝ) ≤ (vTopLast S : ℝ) - ((vTopEv S.g (2 * m) : ℝ) - 1) := by linarith only [hvt_m]
-      have hv2 : cardVertP S (k + 1) = c2p (gPt S.g (uR_od S.g (2 * m + 1)) (vTopLast S - 2 / 1000)).toComplex := by
-        unfold cardVertP; rw [cardVertQ_b2 (by unfold cardB1; omega) (by unfold cardB1 cardB2; omega)]
-        dsimp only; rw [dif_pos (by unfold cardB1; omega), show 2 * S.M - 1 = 2 * m + 1 by omega]
-      apply edgeHasInwardDisk_of_gChamferRect_axis hg hw_od hh_od hU_od hx
-      right; right; right
-      refine ⟨by rw [hv1, gCoordULin_gPt hg], by rw [hv2, gCoordULin_gPt hg], ?_⟩
-      exact seg_lin_Icc (gCoordVLin S.g) hx
-        (by rw [hv1, gCoordVLin_gPt hg]; linarith) (by rw [hv1, gCoordVLin_gPt hg]; linarith only [hvt_m])
-        (by rw [hv2, gCoordVLin_gPt hg]; push_cast; linarith only [hvt_m]) (by rw [hv2, gCoordVLin_gPt hg]; push_cast; linarith)
+      (by rw [hv1, gCoordVLin_gPt hg]; push_cast; linarith) (by rw [hv1, gCoordVLin_gPt hg]; push_cast; linarith only [hvt_top])
+      (by rw [hv2, gCoordVLin_gPt hg]; push_cast; linarith only [hvt_top]) (by rw [hv2, gCoordVLin_gPt hg]; push_cast; linarith)
 
 private lemma cardPoly_edge_inward_b2 {S : CardSpec} (hS : ValidCardSpec S)
     {k : ℕ} (hk0 : cardB0 S + cardB1 S ≤ k) (hk1 : k < cardB0 S + cardB1 S + cardB2 S) {x : Plane}
@@ -10829,20 +10501,14 @@ private lemma cardPoly_edge_inward_b2 {S : CardSpec} (hS : ValidCardSpec S)
     EdgeHasInwardDisk (cardPolySimple S hS).polyInt (cardVertP S k) (cardVertP S (k + 1)) x := by
   have hg := hS.g_unit
   set r := k - (cardB0 S + cardB1 S)
-  have hm_lt : S.M - 1 < S.M := by have := hS.M_ge; omega
-  have hU_od := cardPoly_oddSlab_subset_interior hS hm_lt
-  rw [if_neg (by omega : ¬ S.M - 1 + 1 < S.M), show 2 * (S.M - 1) + 1 = 2 * S.M - 1 by have := hS.M_ge; omega] at hU_od
-  have hvt_m : (vTopEv S.g (2 * (S.M - 1)) : ℝ) + 3800 ≤ (vTopLast S : ℝ) := by
-    have hv_last : (slabV S.g (2 * S.M - 1) : ℝ) + 1950 ≤ (vTopLast S : ℝ) := by unfold vTopLast; split_ifs <;> (push_cast; linarith)
-    have hstep := slabV_mono_real hS (show 2 * (S.M - 1) ≤ 2 * S.M - 1 by have := hS.M_ge; omega)
-    have hdiff : (2 * S.M - 1 - 2 * (S.M - 1) : ℕ) = 1 := by have := hS.M_ge; omega
-    rw [hdiff] at hstep; unfold vTopEv at *; push_cast at hstep ⊢; linarith only [hv_last, hstep]
-  have hw_od : (1 : ℝ) ≤ (uR_od S.g (2 * S.M - 1) : ℝ) - (uL_od S.g (2 * S.M - 1) : ℝ) := by unfold uR_od uL_od; push_cast; norm_num
-  have hh_od : (1 : ℝ) ≤ (vTopLast S : ℝ) - ((vTopEv S.g (2 * (S.M - 1)) : ℝ) - 1) := by linarith only [hvt_m]
+  have hU_od := cardPoly_topCollar_subset_interior hS
+  have hvt_m := vTopLast_sub_vBotTop_ge' hS
+  have hw_od : (1 : ℝ) ≤ (uR_ev S.g (2 * S.M - 1) : ℝ) - (uL_ev S.g (2 * S.M - 1) : ℝ) := by unfold uR_ev uL_ev; push_cast; norm_num
+  have hh_od : (1 : ℝ) ≤ (vTopLast S : ℝ) - (vBotTop S : ℝ) := by linarith only [hvt_m]
   have hout_u_in : ∀ {j : ℕ} (hj : j < S.outPorts.length),
       let pt := S.outPorts[j]'hj
-      (uL_od S.g (2 * S.M - 1) : ℝ) + 2 / 1000 ≤ (gCoordU S.g pt.apex : ℝ) - 2998 / 100 ∧
-      (gCoordU S.g pt.apex : ℝ) - 1202 / 100 ≤ (uR_od S.g (2 * S.M - 1) : ℝ) - 2 / 1000 := by
+      (uL_ev S.g (2 * S.M - 1) : ℝ) + 2 / 1000 ≤ (gCoordU S.g pt.apex : ℝ) - 2998 / 100 ∧
+      (gCoordU S.g pt.apex : ℝ) - 1202 / 100 ≤ (uR_ev S.g (2 * S.M - 1) : ℝ) - 2 / 1000 := by
     intro j hj pt
     have hpt := hS.outPorts_props pt (List.getElem_mem hj)
     have ⟨hre_lo, hre_hi, him_le⟩ := validCardSpec_g_bounds hS; have him' := abs_le.mp him_le
@@ -10858,11 +10524,11 @@ private lemma cardPoly_edge_inward_b2 {S : CardSpec} (hS : ValidCardSpec S)
       nlinarith only [hu_eq, hre_lo, hre_hi, him'.1, him'.2, hre_b.1, hre_b.2, him_diff.1, him_diff.2]
     have hrel2 : (gCoordU S.g pt.apex : ℝ) - (slabU S.g (2 * S.M - 1) : ℝ) ≤ -1798 := by
       nlinarith only [hu_eq, hre_lo, hre_hi, him'.1, him'.2, hre_b.1, hre_b.2, him_diff.1, him_diff.2]
-    unfold uL_od uR_od; push_cast; exact ⟨by linarith only [hrel1], by linarith only [hrel2]⟩
+    unfold uL_ev uR_ev; push_cast; exact ⟨by linarith only [hrel1], by linarith only [hrel2]⟩
   by_cases hr0 : r = 0
-  · have hv1 : cardVertP S k = c2p (gPt S.g (uR_od S.g (2 * S.M - 1)) (vTopLast S - 2 / 1000)).toComplex := by
+  · have hv1 : cardVertP S k = c2p (gPt S.g (uR_ev S.g (2 * S.M - 1)) (vTopLast S - 2 / 1000)).toComplex := by
       unfold cardVertP; rw [cardVertQ_b2 hk0 hk1]; dsimp only; rw [dif_pos (show k - (cardB0 S + cardB1 S) = 0 by omega)]
-    have hv2 : cardVertP S (k + 1) = c2p (gPt S.g (uR_od S.g (2 * S.M - 1) - 2 / 1000) (vTopLast S)).toComplex := by
+    have hv2 : cardVertP S (k + 1) = c2p (gPt S.g (uR_ev S.g (2 * S.M - 1) - 2 / 1000) (vTopLast S)).toComplex := by
       unfold cardVertP; rw [cardVertQ_b2 (by omega) (by unfold cardB2; omega)]
       dsimp only; rw [dif_neg (show k + 1 - (cardB0 S + cardB1 S) ≠ 0 by omega), dif_pos (show k + 1 - (cardB0 S + cardB1 S) = 1 by omega)]
     apply edgeHasInwardDisk_of_gChamferRect_chamfer hg hw_od hh_od hU_od hx
@@ -10873,11 +10539,11 @@ private lemma cardPoly_edge_inward_b2 {S : CardSpec} (hS : ValidCardSpec S)
       (by rw [hv1, gCoordULin_gPt hg]; try linarith) (by rw [hv1, gCoordULin_gPt hg]; try linarith)
       (by rw [hv2, gCoordULin_gPt hg]; push_cast; linarith) (by rw [hv2, gCoordULin_gPt hg]; push_cast; linarith)
   by_cases hr1 : r = 1
-  · have hv1 : cardVertP S k = c2p (gPt S.g (uR_od S.g (2 * S.M - 1) - 2 / 1000) (vTopLast S)).toComplex := by
+  · have hv1 : cardVertP S k = c2p (gPt S.g (uR_ev S.g (2 * S.M - 1) - 2 / 1000) (vTopLast S)).toComplex := by
       unfold cardVertP; rw [cardVertQ_b2 hk0 hk1]; dsimp only; rw [dif_neg (show k - (cardB0 S + cardB1 S) ≠ 0 by omega), dif_pos (show k - (cardB0 S + cardB1 S) = 1 by omega)]
     have hv2_uv : gCoordVLin S.g (cardVertP S (k + 1)) = (vTopLast S : ℝ) ∧
-        (uL_od S.g (2 * S.M - 1) : ℝ) + 2 / 1000 ≤ gCoordULin S.g (cardVertP S (k + 1)) ∧
-        gCoordULin S.g (cardVertP S (k + 1)) ≤ (uR_od S.g (2 * S.M - 1) : ℝ) - 2 / 1000 := by
+        (uL_ev S.g (2 * S.M - 1) : ℝ) + 2 / 1000 ≤ gCoordULin S.g (cardVertP S (k + 1)) ∧
+        gCoordULin S.g (cardVertP S (k + 1)) ≤ (uR_ev S.g (2 * S.M - 1) : ℝ) - 2 / 1000 := by
       unfold cardVertP; rw [cardVertQ_b2 (by omega) (by unfold cardB2; omega)]
       dsimp only; rw [dif_neg (show k + 1 - (cardB0 S + cardB1 S) ≠ 0 by omega), dif_neg (show k + 1 - (cardB0 S + cardB1 S) ≠ 1 by omega)]
       by_cases hpo : 2 < 2 + 16 * S.outPorts.length
@@ -10902,15 +10568,15 @@ private lemma cardPoly_edge_inward_b2 {S : CardSpec} (hS : ValidCardSpec S)
     by_cases hsub15 : sub = 15
     · -- Top horizontal of odd slab `M - 1` after outPort `j`
       have hv1_uv : gCoordVLin S.g (cardVertP S k) = (vTopLast S : ℝ) ∧
-          (uL_od S.g (2 * S.M - 1) : ℝ) + 2 / 1000 ≤ gCoordULin S.g (cardVertP S k) ∧
-          gCoordULin S.g (cardVertP S k) ≤ (uR_od S.g (2 * S.M - 1) : ℝ) - 2 / 1000 := by
+          (uL_ev S.g (2 * S.M - 1) : ℝ) + 2 / 1000 ≤ gCoordULin S.g (cardVertP S k) ∧
+          gCoordULin S.g (cardVertP S k) ≤ (uR_ev S.g (2 * S.M - 1) : ℝ) - 2 / 1000 := by
         unfold cardVertP; rw [cardVertQ_b2 hk0 hk1]
         dsimp only; rw [dif_neg hr0, dif_neg hr1, dif_pos hpo]
         simp only [show (k - (cardB0 S + cardB1 S) - 2) / 16 = j by omega, show (k - (cardB0 S + cardB1 S) - 2) % 16 = 15 by omega, outPortVertQ, gCoordULin_gPt hg, gCoordVLin_gPt hg]
         push_cast; have ho := hout_u_in hj; exact ⟨trivial, ho.1, by linarith only [ho.2]⟩
       have hv2_uv : gCoordVLin S.g (cardVertP S (k + 1)) = (vTopLast S : ℝ) ∧
-          (uL_od S.g (2 * S.M - 1) : ℝ) + 2 / 1000 ≤ gCoordULin S.g (cardVertP S (k + 1)) ∧
-          gCoordULin S.g (cardVertP S (k + 1)) ≤ (uR_od S.g (2 * S.M - 1) : ℝ) - 2 / 1000 := by
+          (uL_ev S.g (2 * S.M - 1) : ℝ) + 2 / 1000 ≤ gCoordULin S.g (cardVertP S (k + 1)) ∧
+          gCoordULin S.g (cardVertP S (k + 1)) ≤ (uR_ev S.g (2 * S.M - 1) : ℝ) - 2 / 1000 := by
         unfold cardVertP; rw [cardVertQ_b2 (by omega) (by unfold cardB2; omega)]
         dsimp only; rw [dif_neg (show k + 1 - (cardB0 S + cardB1 S) ≠ 0 by omega), dif_neg (show k + 1 - (cardB0 S + cardB1 S) ≠ 1 by omega)]
         by_cases hpo1 : r + 1 < 2 + 16 * S.outPorts.length
@@ -11022,10 +10688,10 @@ private lemma cardPoly_edge_inward_b2 {S : CardSpec} (hS : ValidCardSpec S)
           (by unfold outPortVertQ; simp only [gCoordVLin_gPt hg]; linarith)
           (by unfold outPortVertQ; simp only [gCoordVLin_gPt hg]; linarith only [hvTop_diff.2])
   by_cases hr2 : r = 2 + 16 * S.outPorts.length
-  · have hv1 : cardVertP S k = c2p (gPt S.g (uL_od S.g (2 * S.M - 1) + 2 / 1000) (vTopLast S)).toComplex := by
+  · have hv1 : cardVertP S k = c2p (gPt S.g (uL_ev S.g (2 * S.M - 1) + 2 / 1000) (vTopLast S)).toComplex := by
       unfold cardVertP; rw [cardVertQ_b2 hk0 hk1]
       simp only [show k - (cardB0 S + cardB1 S) = r by rfl, dif_neg hr0, dif_neg hr1, dif_neg hpo, if_pos hr2]
-    have hv2 : cardVertP S (k + 1) = c2p (gPt S.g (uL_od S.g (2 * S.M - 1)) (vTopLast S - 2 / 1000)).toComplex := by
+    have hv2 : cardVertP S (k + 1) = c2p (gPt S.g (uL_ev S.g (2 * S.M - 1)) (vTopLast S - 2 / 1000)).toComplex := by
       unfold cardVertP; rw [cardVertQ_b2 (by omega) (by unfold cardB2; omega)]
       dsimp only; rw [dif_neg (show k + 1 - (cardB0 S + cardB1 S) ≠ 0 by omega), dif_neg (show k + 1 - (cardB0 S + cardB1 S) ≠ 1 by omega), dif_neg (by omega), if_neg (by omega)]
     apply edgeHasInwardDisk_of_gChamferRect_chamfer hg hw_od hh_od hU_od hx
@@ -11035,25 +10701,20 @@ private lemma cardPoly_edge_inward_b2 {S : CardSpec} (hS : ValidCardSpec S)
     exact seg_lin_Icc (gCoordULin S.g) hx
       (by rw [hv1, gCoordULin_gPt hg]; push_cast; linarith) (by rw [hv1, gCoordULin_gPt hg]; push_cast; linarith)
       (by rw [hv2, gCoordULin_gPt hg]; try linarith) (by rw [hv2, gCoordULin_gPt hg]; try linarith)
-  · -- `r = 3 + 16 * len`: left vertical of odd slab `M - 1`
-    have hv1 : cardVertP S k = c2p (gPt S.g (uL_od S.g (2 * S.M - 1)) (vTopLast S - 2 / 1000)).toComplex := by
+  · -- `r = 3 + 16 * len`: left vertical of top collar
+    have hv1 : cardVertP S k = c2p (gPt S.g (uL_ev S.g (2 * S.M - 1)) (vTopLast S - 2 / 1000)).toComplex := by
       unfold cardVertP; rw [cardVertQ_b2 hk0 hk1]
       simp only [show k - (cardB0 S + cardB1 S) = r by rfl, dif_neg hr0, dif_neg hr1, dif_neg hpo, if_neg hr2]
-    have hv2 : cardVertP S (k + 1) = c2p (gPt S.g (uL_od S.g (2 * S.M - 1)) (vTopEv S.g (2 * (S.M - 1)))).toComplex := by
+    have hv2 : cardVertP S (k + 1) = c2p (gPt S.g (uL_ev S.g (2 * S.M - 1)) (vBotTop S + 2 / 1000)).toComplex := by
       unfold cardVertP
-      by_cases hM1 : 1 < S.M
-      · rw [cardVertQ_b3 (by unfold cardB2 at hk1 ⊢; omega) (by unfold cardB2 at hk1 ⊢; unfold cardB3; omega)]
-        simp only [show k + 1 - (cardB0 S + cardB1 S + cardB2 S) = 0 by unfold cardB2 at hk1 ⊢; omega,
-          Nat.zero_div, Nat.zero_mod, Nat.sub_zero, show 2 * (S.M - 1) + 1 = 2 * S.M - 1 by omega]
-      · have hM_eq : S.M = 1 := by have := hS.M_ge; omega
-        rw [cardVertQ_b4 (by unfold cardB2 at hk1 ⊢; unfold cardB3; omega) (by unfold cardB2 at hk1 ⊢; unfold cardB3 cardB4; omega)]
-        dsimp only; rw [dif_pos (by unfold cardB2 at hk1 ⊢; unfold cardB3; omega), hM_eq]
+      rw [cardVertQ_b3 (by unfold cardB2 at hk1 ⊢; omega) (by unfold cardB2 at hk1 ⊢; unfold cardB3; omega)]
+      simp only [show k + 1 - (cardB0 S + cardB1 S + cardB2 S) = 0 by unfold cardB2 at hk1 ⊢; omega]
     apply edgeHasInwardDisk_of_gChamferRect_axis hg hw_od hh_od hU_od hx
     right; right; left
     refine ⟨by rw [hv1, gCoordULin_gPt hg], by rw [hv2, gCoordULin_gPt hg], ?_⟩
     exact seg_lin_Icc (gCoordVLin S.g) hx
       (by rw [hv1, gCoordVLin_gPt hg]; push_cast; linarith only [hvt_m]) (by rw [hv1, gCoordVLin_gPt hg]; push_cast; linarith)
-      (by rw [hv2, gCoordVLin_gPt hg]; linarith) (by rw [hv2, gCoordVLin_gPt hg]; linarith only [hvt_m])
+      (by rw [hv2, gCoordVLin_gPt hg]; push_cast; linarith) (by rw [hv2, gCoordVLin_gPt hg]; push_cast; linarith only [hvt_m])
 
 private lemma cardPoly_edge_inward_b3 {S : CardSpec} (hS : ValidCardSpec S)
     {k : ℕ} (hk0 : cardB0 S + cardB1 S + cardB2 S ≤ k)
@@ -11061,120 +10722,52 @@ private lemma cardPoly_edge_inward_b3 {S : CardSpec} (hS : ValidCardSpec S)
     (hx : x ∈ segment ℝ (cardVertP S k) (cardVertP S (k + 1))) :
     EdgeHasInwardDisk (cardPolySimple S hS).polyInt (cardVertP S k) (cardVertP S (k + 1)) x := by
   have hg := hS.g_unit
-  set r := k - (cardB0 S + cardB1 S + cardB2 S)
-  set m := S.M - 1 - r / 6
-  have hm_ge : 1 ≤ m := by unfold cardB3 at hk1; omega
-  have hm_lt : m < S.M := by have := hS.M_ge; omega
-  have hU_ev := cardPoly_evenSlab_subset_interior hS hm_lt
-  rw [if_neg (by omega : m ≠ 0)] at hU_ev
-  have hw_ev : (1 : ℝ) ≤ (uR_ev S.g (2 * m) : ℝ) - (uL_ev S.g (2 * m) : ℝ) := by unfold uR_ev uL_ev; push_cast; norm_num
-  have hh_ev : (1 : ℝ) ≤ (vTopEv S.g (2 * m) : ℝ) - (vBotEv S.g (2 * m) : ℝ) := by unfold vTopEv vBotEv; push_cast; norm_num
-  have hrem : r % 6 < 6 := Nat.mod_lt _ (by omega)
-  generalize hrem_eq : r % 6 = rem at hrem
-  interval_cases rem
-  · -- `rem = 0`: top horizontal of even slab `m`
-    have hv1 : cardVertP S k = c2p (gPt S.g (uL_od S.g (2 * m + 1)) (vTopEv S.g (2 * m))).toComplex := by
-      unfold cardVertP; rw [cardVertQ_b3 hk0 hk1]; simp only [show k - (cardB0 S + cardB1 S + cardB2 S) = r by rfl, hrem_eq]; rfl
-    have hv2 : cardVertP S (k + 1) = c2p (gPt S.g (uL_ev S.g (2 * m) + 2 / 1000) (vTopEv S.g (2 * m))).toComplex := by
+  have hU_top := cardPoly_topCollar_subset_interior hS
+  have hw_top : (1 : ℝ) ≤ (uR_ev S.g (2 * S.M - 1) : ℝ) - (uL_ev S.g (2 * S.M - 1) : ℝ) := by unfold uR_ev uL_ev; push_cast; norm_num
+  have hvt_top := vTopLast_sub_vBotTop_ge' hS
+  have hh_top : (1 : ℝ) ≤ (vTopLast S : ℝ) - (vBotTop S : ℝ) := by linarith only [hvt_top]
+  have hr_lt : k - (cardB0 S + cardB1 S + cardB2 S) < 3 := by unfold cardB3 at hk1; omega
+  generalize hr_eq : k - (cardB0 S + cardB1 S + cardB2 S) = r at hr_lt
+  interval_cases r
+  · -- `0 → 1`: BL chamfer of top collar
+    have hv1 : cardVertP S k = c2p (gPt S.g (uL_ev S.g (2 * S.M - 1)) (vBotTop S + 2 / 1000)).toComplex := by
+      unfold cardVertP; rw [cardVertQ_b3 hk0 hk1]; simp only [hr_eq]
+    have hv2 : cardVertP S (k + 1) = c2p (gPt S.g (uL_ev S.g (2 * S.M - 1) + 2 / 1000) (vBotTop S)).toComplex := by
       unfold cardVertP; rw [cardVertQ_b3 (by omega) (by unfold cardB3 at hk1 ⊢; omega)]
-      simp only [show (k + 1 - (cardB0 S + cardB1 S + cardB2 S)) / 6 = r / 6 by omega,
-        show (k + 1 - (cardB0 S + cardB1 S + cardB2 S)) % 6 = 1 by omega]; rfl
-    have hud : (uL_ev S.g (2 * m) : ℝ) + 2 / 1000 ≤ (uL_od S.g (2 * m + 1) : ℝ) ∧
-        (uL_od S.g (2 * m + 1) : ℝ) ≤ (uR_ev S.g (2 * m) : ℝ) - 2 / 1000 := by
-      have hdu := slabU_step_le hS (2 * m); have hdu' := abs_le.mp hdu
-      unfold uL_ev uR_ev uL_od; push_cast; constructor <;> linarith only [hdu'.1, hdu'.2]
-    apply edgeHasInwardDisk_of_gChamferRect_axis hg hw_ev hh_ev hU_ev hx
-    right; left
-    refine ⟨by rw [hv1, gCoordVLin_gPt hg], by rw [hv2, gCoordVLin_gPt hg], ?_⟩
-    exact seg_lin_Icc (gCoordULin S.g) hx
-      (by rw [hv1, gCoordULin_gPt hg]; exact hud.1) (by rw [hv1, gCoordULin_gPt hg]; exact hud.2)
-      (by rw [hv2, gCoordULin_gPt hg]; try (push_cast; linarith)) (by rw [hv2, gCoordULin_gPt hg]; push_cast; linarith only [hw_ev])
-  · -- `rem = 1`: TL chamfer of even slab `m`
-    have hv1 : cardVertP S k = c2p (gPt S.g (uL_ev S.g (2 * m) + 2 / 1000) (vTopEv S.g (2 * m))).toComplex := by
-      unfold cardVertP; rw [cardVertQ_b3 hk0 hk1]; simp only [show k - (cardB0 S + cardB1 S + cardB2 S) = r by rfl, hrem_eq]; rfl
-    have hv2 : cardVertP S (k + 1) = c2p (gPt S.g (uL_ev S.g (2 * m)) (vTopEv S.g (2 * m) - 2 / 1000)).toComplex := by
-      unfold cardVertP; rw [cardVertQ_b3 (by omega) (by unfold cardB3 at hk1 ⊢; omega)]
-      simp only [show (k + 1 - (cardB0 S + cardB1 S + cardB2 S)) / 6 = r / 6 by omega,
-        show (k + 1 - (cardB0 S + cardB1 S + cardB2 S)) % 6 = 2 by omega]; rfl
-    apply edgeHasInwardDisk_of_gChamferRect_chamfer hg hw_ev hh_ev hU_ev hx
-    right; right; left
-    refine ⟨by rw [hv1, gCoordULin_gPt hg, gCoordVLin_gPt hg]; push_cast; ring,
-           by rw [hv2, gCoordULin_gPt hg, gCoordVLin_gPt hg]; push_cast; ring, ?_⟩
-    exact seg_lin_Icc (gCoordULin S.g) hx
-      (by rw [hv1, gCoordULin_gPt hg]; push_cast; linarith) (by rw [hv1, gCoordULin_gPt hg]; push_cast; linarith)
-      (by rw [hv2, gCoordULin_gPt hg]; try linarith) (by rw [hv2, gCoordULin_gPt hg]; try linarith)
-  · -- `rem = 2`: left vertical of even slab `m`
-    have hv1 : cardVertP S k = c2p (gPt S.g (uL_ev S.g (2 * m)) (vTopEv S.g (2 * m) - 2 / 1000)).toComplex := by
-      unfold cardVertP; rw [cardVertQ_b3 hk0 hk1]; simp only [show k - (cardB0 S + cardB1 S + cardB2 S) = r by rfl, hrem_eq]; rfl
-    have hv2 : cardVertP S (k + 1) = c2p (gPt S.g (uL_ev S.g (2 * m)) (vBotEv S.g (2 * m) + 2 / 1000)).toComplex := by
-      unfold cardVertP; rw [cardVertQ_b3 (by omega) (by unfold cardB3 at hk1 ⊢; omega)]
-      simp only [show (k + 1 - (cardB0 S + cardB1 S + cardB2 S)) / 6 = r / 6 by omega,
-        show (k + 1 - (cardB0 S + cardB1 S + cardB2 S)) % 6 = 3 by omega]; rfl
-    apply edgeHasInwardDisk_of_gChamferRect_axis hg hw_ev hh_ev hU_ev hx
-    right; right; left
-    refine ⟨by rw [hv1, gCoordULin_gPt hg], by rw [hv2, gCoordULin_gPt hg], ?_⟩
-    exact seg_lin_Icc (gCoordVLin S.g) hx
-      (by rw [hv1, gCoordVLin_gPt hg]; push_cast; linarith only [hh_ev]) (by rw [hv1, gCoordVLin_gPt hg]; push_cast; linarith)
-      (by rw [hv2, gCoordVLin_gPt hg]; push_cast; linarith) (by rw [hv2, gCoordVLin_gPt hg]; push_cast; linarith only [hh_ev])
-  · -- `rem = 3`: BL chamfer of even slab `m`
-    have hv1 : cardVertP S k = c2p (gPt S.g (uL_ev S.g (2 * m)) (vBotEv S.g (2 * m) + 2 / 1000)).toComplex := by
-      unfold cardVertP; rw [cardVertQ_b3 hk0 hk1]; simp only [show k - (cardB0 S + cardB1 S + cardB2 S) = r by rfl, hrem_eq]; rfl
-    have hv2 : cardVertP S (k + 1) = c2p (gPt S.g (uL_ev S.g (2 * m) + 2 / 1000) (vBotEv S.g (2 * m))).toComplex := by
-      unfold cardVertP; rw [cardVertQ_b3 (by omega) (by unfold cardB3 at hk1 ⊢; omega)]
-      simp only [show (k + 1 - (cardB0 S + cardB1 S + cardB2 S)) / 6 = r / 6 by omega,
-        show (k + 1 - (cardB0 S + cardB1 S + cardB2 S)) % 6 = 4 by omega]; rfl
-    apply edgeHasInwardDisk_of_gChamferRect_chamfer hg hw_ev hh_ev hU_ev hx
+      simp only [show k + 1 - (cardB0 S + cardB1 S + cardB2 S) = 1 by omega]
+    apply edgeHasInwardDisk_of_gChamferRect_chamfer hg hw_top hh_top hU_top hx
     left
     refine ⟨by rw [hv1, gCoordULin_gPt hg, gCoordVLin_gPt hg]; push_cast; ring,
            by rw [hv2, gCoordULin_gPt hg, gCoordVLin_gPt hg]; push_cast; ring, ?_⟩
     exact seg_lin_Icc (gCoordULin S.g) hx
       (by rw [hv1, gCoordULin_gPt hg]; try linarith) (by rw [hv1, gCoordULin_gPt hg]; try linarith)
       (by rw [hv2, gCoordULin_gPt hg]; push_cast; linarith) (by rw [hv2, gCoordULin_gPt hg]; push_cast; linarith)
-  · -- `rem = 4`: bottom horizontal of even slab `m`
-    have hv1 : cardVertP S k = c2p (gPt S.g (uL_ev S.g (2 * m) + 2 / 1000) (vBotEv S.g (2 * m))).toComplex := by
-      unfold cardVertP; rw [cardVertQ_b3 hk0 hk1]; simp only [show k - (cardB0 S + cardB1 S + cardB2 S) = r by rfl, hrem_eq]; rfl
-    have hv2 : cardVertP S (k + 1) = c2p (gPt S.g (uL_od S.g (2 * m - 1)) (vBotEv S.g (2 * m))).toComplex := by
+  · -- `1 → 2`: `(uL_ev (2*M-1) + 2/1000, vBotTop) → spineTL` (top collar bottom horizontal)
+    have hv1 : cardVertP S k = c2p (gPt S.g (uL_ev S.g (2 * S.M - 1) + 2 / 1000) (vBotTop S)).toComplex := by
+      unfold cardVertP; rw [cardVertQ_b3 hk0 hk1]; simp only [hr_eq]
+    have hv2 : cardVertP S (k + 1) = c2p (spineTL S).toComplex := by
       unfold cardVertP; rw [cardVertQ_b3 (by omega) (by unfold cardB3 at hk1 ⊢; omega)]
-      simp only [show (k + 1 - (cardB0 S + cardB1 S + cardB2 S)) / 6 = r / 6 by omega,
-        show (k + 1 - (cardB0 S + cardB1 S + cardB2 S)) % 6 = 5 by omega]; rfl
-    have hud : (uL_ev S.g (2 * m) : ℝ) + 2 / 1000 ≤ (uL_od S.g (2 * m - 1) : ℝ) ∧
-        (uL_od S.g (2 * m - 1) : ℝ) ≤ (uR_ev S.g (2 * m) : ℝ) - 2 / 1000 := by
-      have hdu := slabU_step_le hS (2 * m - 1); rw [show 2 * m - 1 + 1 = 2 * m by omega] at hdu
-      have hdu' := abs_le.mp hdu; unfold uL_ev uR_ev uL_od; push_cast; constructor <;> linarith only [hdu'.1, hdu'.2]
-    apply edgeHasInwardDisk_of_gChamferRect_axis hg hw_ev hh_ev hU_ev hx
+      simp only [show k + 1 - (cardB0 S + cardB1 S + cardB2 S) = 2 by omega]
+    have hud := (spine_gCoordU_in_collar hS).2.2.2
+    apply edgeHasInwardDisk_of_gChamferRect_axis hg hw_top hh_top hU_top hx
     left
-    refine ⟨by rw [hv1, gCoordVLin_gPt hg], by rw [hv2, gCoordVLin_gPt hg], ?_⟩
+    refine ⟨by rw [hv1, gCoordVLin_gPt hg], by rw [hv2, gCoordVLin_toComplex, gCoordV_spineTL (validCardSpec_g_re_ne_zero hS) hS.M_ge], ?_⟩
     exact seg_lin_Icc (gCoordULin S.g) hx
-      (by rw [hv1, gCoordULin_gPt hg]; push_cast; linarith) (by rw [hv1, gCoordULin_gPt hg]; push_cast; linarith only [hw_ev])
-      (by rw [hv2, gCoordULin_gPt hg]; exact hud.1) (by rw [hv2, gCoordULin_gPt hg]; exact hud.2)
-  · -- `rem = 5`: left vertical of odd slab `m - 1`
-    have hv1 : cardVertP S k = c2p (gPt S.g (uL_od S.g (2 * (m - 1) + 1)) (vBotEv S.g (2 * (m - 1) + 2))).toComplex := by
-      unfold cardVertP; rw [cardVertQ_b3 hk0 hk1]
-      simp only [show k - (cardB0 S + cardB1 S + cardB2 S) = r by rfl, hrem_eq,
-        show 2 * (S.M - 1 - r / 6) = 2 * (m - 1) + 2 by omega, show 2 * (m - 1) + 2 - 1 = 2 * (m - 1) + 1 by omega]
-    have hU_od := cardPoly_oddSlab_subset_interior hS (m := m - 1) (by omega)
-    rw [if_pos (show m - 1 + 1 < S.M by omega)] at hU_od
-    have hw_od : (1 : ℝ) ≤ (uR_od S.g (2 * (m - 1) + 1) : ℝ) - (uL_od S.g (2 * (m - 1) + 1) : ℝ) := by unfold uR_od uL_od; push_cast; norm_num
-    have hvstep := slabV_mono_real hS (show 2 * (m - 1) ≤ 2 * (m - 1) + 2 by omega); rw [show 2 * (m - 1) + 2 - 2 * (m - 1) = 2 by omega] at hvstep
-    have hv_gap : (vTopEv S.g (2 * (m - 1)) : ℝ) + 3900 ≤ (vBotEv S.g (2 * (m - 1) + 2) : ℝ) := by
-      unfold vBotEv vTopEv; push_cast at hvstep ⊢; linarith only [hvstep]
-    have hh_od : (1 : ℝ) ≤ ((vBotEv S.g (2 * (m - 1) + 2) : ℝ) + 1) - ((vTopEv S.g (2 * (m - 1)) : ℝ) - 1) := by linarith only [hv_gap]
-    have hv2 : cardVertP S (k + 1) = c2p (gPt S.g (uL_od S.g (2 * (m - 1) + 1)) (vTopEv S.g (2 * (m - 1)))).toComplex := by
-      unfold cardVertP
-      by_cases hm2 : 2 ≤ m
-      · rw [cardVertQ_b3 (by omega) (by unfold cardB3 at hk1 ⊢; omega)]
-        simp only [show (k + 1 - (cardB0 S + cardB1 S + cardB2 S)) / 6 = r / 6 + 1 by omega,
-          show (k + 1 - (cardB0 S + cardB1 S + cardB2 S)) % 6 = 0 by omega,
-          show S.M - 1 - (r / 6 + 1) = m - 1 by omega]
-      · have hm1 : m = 1 := by omega
-        rw [cardVertQ_b4 (by unfold cardB3 at hk1 ⊢; omega) (by unfold cardB3 at hk1 ⊢; unfold cardB4; omega)]
-        dsimp only; rw [dif_pos (by unfold cardB3 at hk1 ⊢; omega), hm1]
-    apply edgeHasInwardDisk_of_gChamferRect_axis hg hw_od hh_od hU_od hx
-    right; right; left
-    refine ⟨by rw [hv1, gCoordULin_gPt hg], by rw [hv2, gCoordULin_gPt hg], ?_⟩
-    exact seg_lin_Icc (gCoordVLin S.g) hx
-      (by rw [hv1, gCoordVLin_gPt hg]; linarith only [hv_gap]) (by rw [hv1, gCoordVLin_gPt hg]; linarith)
-      (by rw [hv2, gCoordVLin_gPt hg]; linarith) (by rw [hv2, gCoordVLin_gPt hg]; linarith only [hv_gap])
+      (by rw [hv1, gCoordULin_gPt hg]; push_cast; linarith) (by rw [hv1, gCoordULin_gPt hg]; push_cast; linarith only [hw_top])
+      (by rw [hv2]; exact hud.1) (by rw [hv2]; exact hud.2)
+  · -- `2 → b03`: left spine edge `spineTL → spineBL`
+    have hv1 : cardVertP S k = c2p (spineTL S).toComplex := by
+      unfold cardVertP; rw [cardVertQ_b3 hk0 hk1]; simp only [hr_eq]
+    have hv2 : cardVertP S (k + 1) = c2p (spineBL S.g).toComplex := by
+      unfold cardVertP; rw [cardVertQ_b4 (by unfold cardB3 at hk1 ⊢; omega) (by unfold cardB3 cardB4; omega)]
+      dsimp only; rw [dif_pos (by unfold cardB3 at hk1 ⊢; omega)]
+    have him_sp := spine_im_bounds hS
+    have hM2 : (2 : ℝ) ≤ (S.M : ℝ) := by exact_mod_cast hS.M_ge2
+    exact edgeHasInwardDisk_of_spine hS hx (-3001) (Or.inr rfl)
+      (by rw [hv1]; simp [spineTL, c2p_zero_coord, GaussianRat.toComplex])
+      (by rw [hv2]; simp [spineBL, c2p_zero_coord, GaussianRat.toComplex])
+      (by rw [hv1]; simp only [c2p_one_coord, GaussianRat.toComplex]; exact ⟨by linarith only [him_sp.2.2.2.2.2.2.1, hM2], by linarith only [him_sp.2.2.2.2.2.2.2]⟩)
+      (by rw [hv2]; simp only [c2p_one_coord, GaussianRat.toComplex]; exact ⟨by linarith only [him_sp.2.2.1], by linarith only [him_sp.2.2.2.1, hM2]⟩)
 
 private lemma cardPoly_edge_inward_b4 {S : CardSpec} (hS : ValidCardSpec S)
     {k : ℕ} (hk0 : cardB0 S + cardB1 S + cardB2 S + cardB3 S ≤ k)
@@ -11185,8 +10778,7 @@ private lemma cardPoly_edge_inward_b4 {S : CardSpec} (hS : ValidCardSpec S)
   have hng : (-S.g).normSq = 1 := by unfold GaussianRat.normSq at hg ⊢; simp; linarith only [hg]
   have hvBot0 := vBot0_bounds hS
   have hvTop0 := vTopEv0_bounds hS
-  have hU_ev0 := cardPoly_evenSlab_subset_interior hS (m := 0) (by have := hS.M_ge; omega)
-  simp only [Nat.mul_zero, ite_true] at hU_ev0
+  have hU_ev0 := cardPoly_botCollar_subset_interior hS
   have hw_ev0 : (1 : ℝ) ≤ (uR_ev S.g 0 : ℝ) - (uL_ev S.g 0 : ℝ) := by unfold uR_ev uL_ev; push_cast; norm_num
   have hh_ev0 : (1 : ℝ) ≤ (vTopEv S.g 0 : ℝ) - (vBot0 S.g : ℝ) := by linarith only [hvBot0.2, hvTop0.1]
   set r := k - (cardB0 S + cardB1 S + cardB2 S + cardB3 S)
@@ -11208,19 +10800,17 @@ private lemma cardPoly_edge_inward_b4 {S : CardSpec} (hS : ValidCardSpec S)
   have hgV_neg : ∀ p : Plane, gCoordVLin (-S.g) p = -gCoordVLin S.g p := fun p => by
     simp [gCoordVLin]; ring
   by_cases hr0 : r = 0
-  · have hv1 : cardVertP S k = c2p (gPt S.g (uL_od S.g 1) (vTopEv S.g 0)).toComplex := by
+  · have hv1 : cardVertP S k = c2p (spineBL S.g).toComplex := by
       unfold cardVertP; rw [cardVertQ_b4 hk0 hk1]; dsimp only; rw [dif_pos (show k - (cardB0 S + cardB1 S + cardB2 S + cardB3 S) = 0 by omega)]
     have hv2 : cardVertP S (k + 1) = c2p (gPt S.g (uL_ev S.g 0 + 2 / 1000) (vTopEv S.g 0)).toComplex := by
       unfold cardVertP; rw [cardVertQ_b4 (by omega) (by unfold cardB4; omega)]
       dsimp only; rw [dif_neg (show k + 1 - (cardB0 S + cardB1 S + cardB2 S + cardB3 S) ≠ 0 by omega), dif_pos (show k + 1 - (cardB0 S + cardB1 S + cardB2 S + cardB3 S) = 1 by omega)]
-    have hud : (uL_ev S.g 0 : ℝ) + 2 / 1000 ≤ (uL_od S.g 1 : ℝ) ∧ (uL_od S.g 1 : ℝ) ≤ (uR_ev S.g 0 : ℝ) - 2 / 1000 := by
-      have hdu := slabU_step_le hS (0); rw [Nat.zero_add] at hdu; have hdu' := abs_le.mp hdu
-      unfold uL_ev uR_ev uL_od; push_cast; constructor <;> linarith only [hdu'.1, hdu'.2]
+    have hud := (spine_gCoordU_in_collar hS).2.1
     apply edgeHasInwardDisk_of_gChamferRect_axis hg hw_ev0 hh_ev0 hU_ev0 hx
     right; left
-    refine ⟨by rw [hv1, gCoordVLin_gPt hg], by rw [hv2, gCoordVLin_gPt hg], ?_⟩
+    refine ⟨by rw [hv1, gCoordVLin_toComplex, gCoordV_spineBL (validCardSpec_g_re_ne_zero hS)], by rw [hv2, gCoordVLin_gPt hg], ?_⟩
     exact seg_lin_Icc (gCoordULin S.g) hx
-      (by rw [hv1, gCoordULin_gPt hg]; exact hud.1) (by rw [hv1, gCoordULin_gPt hg]; exact hud.2)
+      (by rw [hv1]; exact hud.1) (by rw [hv1]; exact hud.2)
       (by rw [hv2, gCoordULin_gPt hg]; try (push_cast; linarith)) (by rw [hv2, gCoordULin_gPt hg]; push_cast; linarith only [hw_ev0])
   by_cases hr1 : r = 1
   · have hv1 : cardVertP S k = c2p (gPt S.g (uL_ev S.g 0 + 2 / 1000) (vTopEv S.g 0)).toComplex := by
@@ -11392,8 +10982,7 @@ private lemma cardPoly_edge_inward_b5 {S : CardSpec} (hS : ValidCardSpec S)
   have hg := hS.g_unit
   have hvBot0 := vBot0_bounds hS
   have hvTop0 := vTopEv0_bounds hS
-  have hU_ev0 := cardPoly_evenSlab_subset_interior hS (m := 0) (by have := hS.M_ge; omega)
-  simp only [Nat.mul_zero, ite_true] at hU_ev0
+  have hU_ev0 := cardPoly_botCollar_subset_interior hS
   have hw_ev0 : (1 : ℝ) ≤ (uR_ev S.g 0 : ℝ) - (uL_ev S.g 0 : ℝ) := by unfold uR_ev uL_ev; push_cast; norm_num
   have hh_ev0 : (1 : ℝ) ≤ (vTopEv S.g 0 : ℝ) - (vBot0 S.g : ℝ) := by linarith only [hvBot0.2, hvTop0.1]
   set r := k - (cardB0 S + cardB1 S + cardB2 S + cardB3 S + cardB4 S)
@@ -12040,55 +11629,23 @@ private lemma card_core_in_chamber (W : PairedReturnWord) (hW : PairedDataSettin
            by linarith only [hy1, h1a], by linarith only [hy2, h1b]⟩
   refine ⟨hcore_open, ?_⟩
   intro x hx1 hx2
-  have hg := hS.g_unit
-  have ⟨hre_lo, hre_hi, him_le⟩ := validCardSpec_g_bounds hS
-  have him' := abs_le.mp him_le
-  have h_even_pt : ∀ (m : ℕ) (hm : m < S.M) (y : ℝ),
-      y = 8000 * (m : ℝ) + 2000 → M.apply (c2p ⟨x, y⟩) ∈ frameClosedChamber W := by
-    intro m hm y hy
+  have h_spine_pt : ∀ y : ℝ, 71 < y → y < (heightNat W : ℝ) - 26 → M.apply (c2p ⟨x, y⟩) ∈ frameClosedChamber W := by
+    intro y hy1 hy2
     apply hball_in
     intro z hz
-    apply cardPoly_evenSlab_subset_interior hS hm
-    have ⟨hdu, hdv, hadd, hsub'⟩ := gCoord_ball_bounds hg (by norm_num : (0 : ℝ) < 1) hz
-    have hs2_lt : Real.sqrt 2 < 142 / 100 := by
-      have : (2 : ℝ) < (142 / 100 : ℝ) ^ 2 := by norm_num
-      nlinarith only [this, Real.sq_sqrt (show (0 : ℝ) ≤ 2 by norm_num), Real.sqrt_nonneg 2]
-    have hcu : gCoordULin S.g (c2p ⟨x, y⟩) = (S.g.re : ℝ) * x + (S.g.im : ℝ) * y := by
-      simp [gCoordULin, c2p]
-    have hcv : gCoordVLin S.g (c2p ⟨x, y⟩) = (S.g.re : ℝ) * y - (S.g.im : ℝ) * x := by
-      simp [gCoordVLin, c2p]; ring
-    have hu_slab : (slabU S.g (2 * m) : ℝ) = (S.g.im : ℝ) * y := by
-      rw [slabU_cast_eq]; push_cast; rw [hy]; ring
-    have hv_slab : (slabV S.g (2 * m) : ℝ) = (S.g.re : ℝ) * y := by
-      rw [slabV_cast_eq]; push_cast; rw [hy]; ring
-    have hdu_diff : |gCoordULin S.g (c2p ⟨x, y⟩) - (slabU S.g (2 * m) : ℝ)| ≤ 3000 := by
-      rw [hcu, hu_slab, show (S.g.re : ℝ) * x + (S.g.im : ℝ) * y - (S.g.im : ℝ) * y = (S.g.re : ℝ) * x by ring]
-      rw [abs_le]; constructor <;> nlinarith only [hx1, hx2, hre_lo, hre_hi]
-    have hdv_diff : |gCoordVLin S.g (c2p ⟨x, y⟩) - (slabV S.g (2 * m) : ℝ)| ≤ 1 := by
-      rw [hcv, hv_slab, show (S.g.re : ℝ) * y - (S.g.im : ℝ) * x - (S.g.re : ℝ) * y = -((S.g.im : ℝ) * x) by ring, abs_neg]
-      rw [abs_le]; constructor <;> nlinarith only [hx1, hx2, him'.1, him'.2]
-    have hu_abs := abs_le.mp hdu_diff; have hv_abs := abs_le.mp hdv_diff
-    rcases abs_lt.mp hdu with ⟨hdu1, hdu2⟩; rcases abs_lt.mp hdv with ⟨hdv1, hdv2⟩
-    rcases abs_lt.mp hadd with ⟨hadd1, hadd2⟩; rcases abs_lt.mp hsub' with ⟨hsub1, hsub2⟩
-    have hvB_le : (if m = 0 then (vBot0 S.g : ℝ) else (vBotEv S.g (2 * m) : ℝ)) ≤ (slabV S.g (2 * m) : ℝ) - 1900 := by
-      split_ifs with hm0
-      · subst hm0; have hvb := vBot0_bounds hS
-        have hvs : (1999 : ℝ) ≤ (slabV S.g 0 : ℝ) := by
-          rw [slabV_cast_eq]; push_cast; nlinarith only [hre_lo]
-        linarith only [hvb.2, hvs]
-      · unfold vBotEv; push_cast; linarith
-    have hvT_ge : (slabV S.g (2 * m) : ℝ) + 2000 ≤ (vTopEv S.g (2 * m) : ℝ) := by unfold vTopEv; push_cast; linarith
-    have huL_eq : (uL_ev S.g (2 * m) : ℝ) = (slabU S.g (2 * m) : ℝ) - 300198 / 100 := by unfold uL_ev; push_cast; ring
-    have huR_eq : (uR_ev S.g (2 * m) : ℝ) = (slabU S.g (2 * m) : ℝ) + 300198 / 100 := by unfold uR_ev; push_cast; ring
-    refine ⟨by linarith only [hdu1, hu_abs.1, huL_eq], by linarith only [hdu2, hu_abs.2, huR_eq],
-      by linarith only [hdv1, hv_abs.1, hvB_le], by linarith only [hdv2, hv_abs.2, hvT_ge],
-      by linarith only [hadd1, hu_abs.1, hv_abs.1, huL_eq, hvB_le, hs2_lt],
-      by linarith only [hadd2, hu_abs.2, hv_abs.2, huR_eq, hvT_ge, hs2_lt],
-      by linarith only [hsub1, hu_abs.1, hv_abs.2, huL_eq, hvT_ge, hs2_lt],
-      by linarith only [hsub2, hu_abs.2, hv_abs.1, huR_eq, hvB_le, hs2_lt]⟩
-  refine ⟨h_even_pt 0 (by omega) 2000 (by norm_num), ?_⟩
-  apply h_even_pt (S.M - 1) (by omega) ((heightNat W : ℝ) - 6000)
-  rw [Nat.cast_sub (by omega : 1 ≤ S.M), Nat.cast_one, ← hM_eq]; ring
+    apply cardPoly_spine_subset_interior hS
+    rw [Metric.mem_ball, dist_eq_norm] at hz
+    have h0 := lt_of_le_of_lt (PiLp.norm_apply_le (z - c2p ⟨x, y⟩) 0) hz
+    have h1 := lt_of_le_of_lt (PiLp.norm_apply_le (z - c2p ⟨x, y⟩) 1) hz
+    rw [PiLp.sub_apply, Real.norm_eq_abs] at h0 h1
+    change |z 0 - x| < 1 at h0; change |z 1 - y| < 1 at h1
+    rcases abs_lt.mp h0 with ⟨h0a, h0b⟩; rcases abs_lt.mp h1 with ⟨h1a, h1b⟩
+    rw [hM_eq]
+    exact ⟨by linarith only [hx1, h0a], by linarith only [hx2, h0b],
+           by linarith only [hy1, h1a], by linarith only [hy2, h1b]⟩
+  have hM2 : (2 : ℝ) ≤ (S.M : ℝ) := by exact_mod_cast hS.M_ge2
+  exact ⟨h_spine_pt 2000 (by norm_num) (by linarith only [hM_eq, hM2]),
+         h_spine_pt ((heightNat W : ℝ) - 6000) (by linarith only [hM_eq, hM2]) (by linarith only [hM_eq, hM2])⟩
 
 /-- Helper: Extract core-normalized placement parameters `(cls, X, Y, θ)` for any movable piece
 `p ≠ .frame` confined to `frameClosedChamber W ∪ frameClosedSlit`, proving:
@@ -13147,7 +12704,10 @@ private lemma cardPoly_edge_classify {S : CardSpec} (hS : ValidCardSpec S)
         v₂ = c2p (pt.apex + VPort.tunedVert VPort.protoInUpper pt.a S.g (0 : Fin 7)).toComplex) ∨
       (EdgeParallel v₁ v₂ (Complex.arg pt.a.toComplex + baseDir 1) ∧
         v₁ = c2p (pt.apex + VPort.tunedVert VPort.protoInLower pt.a S.g (0 : Fin 7)).toComplex ∧
-        v₂ = c2p (pt.apex + VPort.tunedVert VPort.protoInLower pt.a S.g (1 : Fin 7)).toComplex)) := by
+        v₂ = c2p (pt.apex + VPort.tunedVert VPort.protoInLower pt.a S.g (1 : Fin 7)).toComplex)) ∨
+    (EdgeParallel v₁ v₂ (baseDir 3) ∧
+      ((v₁ = c2p (spineBR S.g).toComplex ∧ v₂ = c2p (spineTR S).toComplex) ∨
+       (v₁ = c2p (spineTL S).toComplex ∧ v₂ = c2p (spineBL S.g).toComplex))) := by
   have hg := hS.g_unit
   let N := cardVertCount S
   have hM3 : cardPolyM S + 3 = N := cardPolyM_add_three S
@@ -13181,21 +12741,30 @@ private lemma cardPoly_edge_classify {S : CardSpec} (hS : ValidCardSpec S)
   have hG5 : ∀ {a b : Plane}, gCoordULin S.g a + gCoordVLin S.g a = gCoordULin S.g b + gCoordVLin S.g b →
       ∃ d : Fin 6, EdgeParallel a b (Complex.arg S.g.toComplex + baseDir d) :=
     fun h => ⟨5, (edgeParallel_of_gCoord hg).2.2.2.2.2 h⟩
-  -- Block 0 (`k < cardB0 S`): all body edges!
+  have hVert : ∀ {a b : Plane}, a 0 = b 0 → EdgeParallel a b (baseDir 3) := by
+    intro a b hab
+    have h1_unit : (1 : GaussianRat).normSq = 1 := by unfold GaussianRat.normSq; norm_num
+    have h1_arg : Complex.arg (1 : GaussianRat).toComplex = 0 := by
+      have : (1 : GaussianRat).toComplex = 1 := by apply Complex.ext <;> simp [GaussianRat.toComplex]
+      rw [this]; exact Complex.arg_one
+    have h := (edgeParallel_of_gCoord h1_unit (v₁ := a) (v₂ := b)).2.2.2.1
+    rw [h1_arg, zero_add] at h
+    apply h; simp [gCoordULin, hab]
+  -- Block 0 (`k < cardB0 S`): body edges + right spine edge!
   by_cases h0 : k < cardB0 S
-  · left; rw [Nat.mod_eq_of_lt (by dsimp [N]; unfold cardVertCount cardB2; omega)]
+  · rw [Nat.mod_eq_of_lt (by dsimp [N]; unfold cardVertCount cardB2; omega)]
     by_cases hk0 : k = 0
-    · rw [hk0]; apply hG1; unfold cardVertP
+    · left; rw [hk0]; apply hG1; unfold cardVertP
       rw [cardVertQ_b0 (by omega), dif_pos rfl, cardVertQ_b0 (by unfold cardB0; omega), dif_neg (by omega), dif_pos rfl]
       simp only [gCoordULin_gPt hg, gCoordVLin_gPt hg]; push_cast; ring
     by_cases hk1 : k = 1
-    · rw [hk1]; apply hG3; unfold cardVertP
+    · left; rw [hk1]; apply hG3; unfold cardVertP
       rw [cardVertQ_b0 (by omega), dif_neg (by omega), dif_pos rfl, cardVertQ_b0 (by unfold cardB0; omega), dif_neg (by omega), dif_neg (by omega)]
       by_cases hpr : 2 < 2 + 5 * S.rightProbes.length
       · rw [dif_pos hpr]; simp only [Nat.sub_self, Nat.zero_div, Nat.zero_mod, rightProbeVertQ, gCoordULin_gPt hg]
       · rw [dif_neg hpr, if_pos (by omega), gCoordULin_gPt hg, gCoordULin_gPt hg]
     by_cases hpr : k < 2 + 5 * S.rightProbes.length
-    · set r := k - 2; set j := r / 5
+    · left; set r := k - 2; set j := r / 5
       by_cases h4 : r % 5 = 4
       · apply hG3; unfold cardVertP
         rw [cardVertQ_b0 h0, dif_neg hk0, dif_neg hk1, dif_pos hpr, cardVertQ_b0 (by unfold cardB0; omega), dif_neg (by omega), dif_neg (by omega)]
@@ -13217,54 +12786,35 @@ private lemma cardPoly_edge_classify {S : CardSpec} (hS : ValidCardSpec S)
         · apply hG4; rw [hv1, hv2]; unfold rightProbeVertQ; simp only [gCoordULin_gPt hg, gCoordVLin_gPt hg, gCoordULin_c2p, gCoordVLin_c2p]; push_cast; ring
         · apply hG0; rw [hv1, hv2]; unfold rightProbeVertQ; simp only [gCoordVLin_gPt hg]
     by_cases hk2 : k = 2 + 5 * S.rightProbes.length
-    · apply hG5; unfold cardVertP
+    · left; apply hG5; unfold cardVertP
       rw [cardVertQ_b0 h0, dif_neg hk0, dif_neg hk1, dif_neg hpr, if_pos hk2,
           cardVertQ_b0 (by unfold cardB0; omega), dif_neg (by omega), dif_neg (by omega), dif_neg (by omega), if_neg (by omega), if_pos (by omega)]
       simp only [gCoordULin_gPt hg, gCoordVLin_gPt hg]; push_cast; ring
     by_cases hk3 : k = 3 + 5 * S.rightProbes.length
-    · apply hG0; unfold cardVertP
+    · left; apply hG0; unfold cardVertP
       rw [cardVertQ_b0 h0, dif_neg hk0, dif_neg hk1, dif_neg hpr, if_neg hk2, if_pos hk3,
           cardVertQ_b0 (by unfold cardB0; omega), dif_neg (by omega), dif_neg (by omega), dif_neg (by omega), if_neg (by omega), if_neg (by omega)]
-      simp only [gCoordVLin_gPt hg]
-    · apply hG3; unfold cardVertP
-      rw [cardVertQ_b0 h0, dif_neg hk0, dif_neg hk1, dif_neg hpr, if_neg hk2, if_neg hk3]
-      by_cases hM1 : 1 < S.M
-      · rw [cardVertQ_b1 (by unfold cardB0 at h0 ⊢; omega) (by unfold cardB0 at h0 ⊢; unfold cardB1; omega)]
-        simp only [show k + 1 - cardB0 S = 0 by unfold cardB0 at h0 ⊢; omega, Nat.zero_div, Nat.zero_mod, gCoordULin_gPt hg]
-      · have hM_eq : S.M = 1 := by have := hS.M_ge; omega
-        rw [cardVertQ_b2 (by unfold cardB0 at h0 ⊢; unfold cardB1; omega) (by unfold cardB0 at h0 ⊢; unfold cardB1 cardB2; omega)]
-        dsimp only; rw [dif_pos (by unfold cardB0 at h0 ⊢; unfold cardB1; omega), hM_eq]; simp only [gCoordULin_gPt hg]
-  -- Block 1 (`cardB0 S ≤ k < cardB0 S + cardB1 S`): all body edges!
+      rw [gCoordVLin_gPt hg, gCoordVLin_toComplex, gCoordV_spineBR (validCardSpec_g_re_ne_zero hS)]
+    · right; right; right
+      have hv1 : cardVertP S k = c2p (spineBR S.g).toComplex := by
+        unfold cardVertP; rw [cardVertQ_b0 h0, dif_neg hk0, dif_neg hk1, dif_neg hpr, if_neg hk2, if_neg hk3]
+      have hv2 : cardVertP S (k + 1) = c2p (spineTR S).toComplex := by
+        unfold cardVertP; rw [cardVertQ_b1 (by unfold cardB0 at h0 ⊢; omega) (by unfold cardB0 at h0 ⊢; unfold cardB1; omega)]
+        simp only [show k + 1 - cardB0 S = 0 by unfold cardB0 at h0 ⊢; omega]
+      rw [hv1, hv2]
+      exact ⟨hVert (by simp [spineBR, spineTR, c2p, GaussianRat.toComplex]), Or.inl ⟨rfl, rfl⟩⟩
+  -- Block 1 (`cardB0 S ≤ k < cardB0 S + cardB1 S`, 3 vertices): all body edges!
   by_cases h1 : k < cardB0 S + cardB1 S
   · left; rw [Nat.mod_eq_of_lt (by dsimp [N]; unfold cardVertCount cardB2; omega)]
-    set r := k - cardB0 S; set m := 1 + r / 6
-    have hrem : r % 6 < 6 := Nat.mod_lt _ (by omega)
-    generalize hrem_eq : r % 6 = rem at hrem
-    interval_cases rem
+    have hr_lt : k - cardB0 S < 3 := by unfold cardB1 at h1; omega
+    generalize hr_eq : k - cardB0 S = r at hr_lt
+    interval_cases r
     · apply hG0; unfold cardVertP; rw [cardVertQ_b1 (by omega) h1, cardVertQ_b1 (by omega) (by unfold cardB1 at h1 ⊢; omega)]
-      simp only [show k - cardB0 S = r by rfl, hrem_eq, show (k + 1 - cardB0 S) / 6 = r / 6 by omega,
-        show (k + 1 - cardB0 S) % 6 = 1 by omega, gCoordVLin_gPt hg]
+      simp only [hr_eq, show k + 1 - cardB0 S = 1 by omega, gCoordVLin_toComplex, gCoordV_spineTR (validCardSpec_g_re_ne_zero hS) hS.M_ge, gCoordVLin_gPt hg]
     · apply hG1; unfold cardVertP; rw [cardVertQ_b1 (by omega) h1, cardVertQ_b1 (by omega) (by unfold cardB1 at h1 ⊢; omega)]
-      simp only [show k - cardB0 S = r by rfl, hrem_eq, show (k + 1 - cardB0 S) / 6 = r / 6 by omega,
-        show (k + 1 - cardB0 S) % 6 = 2 by omega, gCoordULin_gPt hg, gCoordVLin_gPt hg]; push_cast; ring
-    · apply hG3; unfold cardVertP; rw [cardVertQ_b1 (by omega) h1, cardVertQ_b1 (by omega) (by unfold cardB1 at h1 ⊢; omega)]
-      simp only [show k - cardB0 S = r by rfl, hrem_eq, show (k + 1 - cardB0 S) / 6 = r / 6 by omega,
-        show (k + 1 - cardB0 S) % 6 = 3 by omega, gCoordULin_gPt hg]
-    · apply hG5; unfold cardVertP; rw [cardVertQ_b1 (by omega) h1, cardVertQ_b1 (by omega) (by unfold cardB1 at h1 ⊢; omega)]
-      simp only [show k - cardB0 S = r by rfl, hrem_eq, show (k + 1 - cardB0 S) / 6 = r / 6 by omega,
-        show (k + 1 - cardB0 S) % 6 = 4 by omega, gCoordULin_gPt hg, gCoordVLin_gPt hg]; push_cast; ring
-    · apply hG0; unfold cardVertP; rw [cardVertQ_b1 (by omega) h1, cardVertQ_b1 (by omega) (by unfold cardB1 at h1 ⊢; omega)]
-      simp only [show k - cardB0 S = r by rfl, hrem_eq, show (k + 1 - cardB0 S) / 6 = r / 6 by omega,
-        show (k + 1 - cardB0 S) % 6 = 5 by omega, gCoordVLin_gPt hg]
-    · apply hG3; unfold cardVertP; rw [cardVertQ_b1 (by omega) h1]
-      simp only [show k - cardB0 S = r by rfl, hrem_eq, gCoordULin_gPt hg]
-      by_cases hm1 : m + 1 < S.M
-      · rw [cardVertQ_b1 (by omega) (by unfold cardB1; omega)]
-        simp only [show (k + 1 - cardB0 S) / 6 = r / 6 + 1 by omega, show (k + 1 - cardB0 S) % 6 = 0 by omega,
-          show 2 * (1 + (r / 6 + 1)) - 1 = 2 * (1 + r / 6) + 1 by omega, gCoordULin_gPt hg]
-      · rw [cardVertQ_b2 (by unfold cardB1 at h1 ⊢; omega) (by unfold cardB1 at h1 ⊢; unfold cardB2; omega)]
-        dsimp only; rw [dif_pos (by unfold cardB1 at h1 ⊢; omega), show 2 * S.M - 1 = 2 * (1 + r / 6) + 1 by unfold cardB1 at h1; omega]
-        simp only [gCoordULin_gPt hg]
+      simp only [hr_eq, show k + 1 - cardB0 S = 2 by omega, gCoordULin_gPt hg, gCoordVLin_gPt hg]; push_cast; ring
+    · apply hG3; unfold cardVertP; rw [cardVertQ_b1 (by omega) h1, cardVertQ_b2 (by unfold cardB1 at h1 ⊢; omega) (by unfold cardB1 at h1 ⊢; unfold cardB2; omega)]
+      simp only [hr_eq, show k + 1 - (cardB0 S + cardB1 S) = 0 by unfold cardB1 at h1 ⊢; omega, ↓reduceDIte, gCoordULin_gPt hg]
   -- Block 2 (`cardB0 S + cardB1 S ≤ k < cardB0 S + cardB1 S + cardB2 S`): body edges + outPorts!
   by_cases h2 : k < cardB0 S + cardB1 S + cardB2 S
   · rw [Nat.mod_eq_of_lt (by dsimp [N]; unfold cardVertCount cardB4; omega)]
@@ -13310,58 +12860,33 @@ private lemma cardPoly_edge_classify {S : CardSpec} (hS : ValidCardSpec S)
       simp only [gCoordULin_gPt hg, gCoordVLin_gPt hg]; push_cast; ring
     · left; apply hG3; unfold cardVertP; rw [cardVertQ_b2 (by omega) h2]
       dsimp only; rw [dif_neg hr0, dif_neg hr1, dif_neg hpo, if_neg hr2]
-      by_cases hM1 : 1 < S.M
-      · rw [cardVertQ_b3 (by unfold cardB2 at h2 ⊢; omega) (by unfold cardB2 at h2 ⊢; unfold cardB3; omega)]
-        simp only [show k + 1 - (cardB0 S + cardB1 S + cardB2 S) = 0 by unfold cardB2 at h2 ⊢; omega,
-          Nat.zero_div, Nat.zero_mod, Nat.sub_zero, show 2 * (S.M - 1) + 1 = 2 * S.M - 1 by omega, gCoordULin_gPt hg]
-      · have hM_eq : S.M = 1 := by have := hS.M_ge; omega
-        rw [cardVertQ_b4 (by unfold cardB2 at h2 ⊢; unfold cardB3; omega) (by unfold cardB2 at h2 ⊢; unfold cardB3 cardB4; omega)]
-        dsimp only; rw [dif_pos (by unfold cardB2 at h2 ⊢; unfold cardB3; omega), hM_eq]; simp only [gCoordULin_gPt hg]
-  -- Block 3 (`b02 ≤ k < b03`): all body edges!
+      rw [cardVertQ_b3 (by unfold cardB2 at h2 ⊢; omega) (by unfold cardB2 at h2 ⊢; unfold cardB3; omega)]
+      simp only [show k + 1 - (cardB0 S + cardB1 S + cardB2 S) = 0 by unfold cardB2 at h2 ⊢; omega, gCoordULin_gPt hg]
+  -- Block 3 (`b02 ≤ k < b03`, 3 vertices): 2 body edges + left spine edge!
   by_cases h3 : k < cardB0 S + cardB1 S + cardB2 S + cardB3 S
-  · left; rw [Nat.mod_eq_of_lt (by dsimp [N]; unfold cardVertCount cardB4; omega)]
-    set r := k - (cardB0 S + cardB1 S + cardB2 S); set m := S.M - 1 - r / 6
-    have hrem : r % 6 < 6 := Nat.mod_lt _ (by omega)
-    generalize hrem_eq : r % 6 = rem at hrem
-    interval_cases rem
-    · apply hG0; unfold cardVertP; rw [cardVertQ_b3 (by omega) h3, cardVertQ_b3 (by omega) (by unfold cardB3 at h3 ⊢; omega)]
-      simp only [show k - (cardB0 S + cardB1 S + cardB2 S) = r by rfl, hrem_eq,
-        show (k + 1 - (cardB0 S + cardB1 S + cardB2 S)) / 6 = r / 6 by omega,
-        show (k + 1 - (cardB0 S + cardB1 S + cardB2 S)) % 6 = 1 by omega, gCoordVLin_gPt hg]
-    · apply hG1; unfold cardVertP; rw [cardVertQ_b3 (by omega) h3, cardVertQ_b3 (by omega) (by unfold cardB3 at h3 ⊢; omega)]
-      simp only [show k - (cardB0 S + cardB1 S + cardB2 S) = r by rfl, hrem_eq,
-        show (k + 1 - (cardB0 S + cardB1 S + cardB2 S)) / 6 = r / 6 by omega,
-        show (k + 1 - (cardB0 S + cardB1 S + cardB2 S)) % 6 = 2 by omega, gCoordULin_gPt hg, gCoordVLin_gPt hg]; push_cast; ring
-    · apply hG3; unfold cardVertP; rw [cardVertQ_b3 (by omega) h3, cardVertQ_b3 (by omega) (by unfold cardB3 at h3 ⊢; omega)]
-      simp only [show k - (cardB0 S + cardB1 S + cardB2 S) = r by rfl, hrem_eq,
-        show (k + 1 - (cardB0 S + cardB1 S + cardB2 S)) / 6 = r / 6 by omega,
-        show (k + 1 - (cardB0 S + cardB1 S + cardB2 S)) % 6 = 3 by omega, gCoordULin_gPt hg]
-    · apply hG5; unfold cardVertP; rw [cardVertQ_b3 (by omega) h3, cardVertQ_b3 (by omega) (by unfold cardB3 at h3 ⊢; omega)]
-      simp only [show k - (cardB0 S + cardB1 S + cardB2 S) = r by rfl, hrem_eq,
-        show (k + 1 - (cardB0 S + cardB1 S + cardB2 S)) / 6 = r / 6 by omega,
-        show (k + 1 - (cardB0 S + cardB1 S + cardB2 S)) % 6 = 4 by omega, gCoordULin_gPt hg, gCoordVLin_gPt hg]; push_cast; ring
-    · apply hG0; unfold cardVertP; rw [cardVertQ_b3 (by omega) h3, cardVertQ_b3 (by omega) (by unfold cardB3 at h3 ⊢; omega)]
-      simp only [show k - (cardB0 S + cardB1 S + cardB2 S) = r by rfl, hrem_eq,
-        show (k + 1 - (cardB0 S + cardB1 S + cardB2 S)) / 6 = r / 6 by omega,
-        show (k + 1 - (cardB0 S + cardB1 S + cardB2 S)) % 6 = 5 by omega, gCoordVLin_gPt hg]
-    · apply hG3; unfold cardVertP; rw [cardVertQ_b3 (by omega) h3]
-      simp only [show k - (cardB0 S + cardB1 S + cardB2 S) = r by rfl, hrem_eq, gCoordULin_gPt hg]
-      by_cases hm2 : 2 ≤ m
-      · rw [cardVertQ_b3 (by omega) (by unfold cardB3 at h3 ⊢; omega)]
-        simp only [show (k + 1 - (cardB0 S + cardB1 S + cardB2 S)) / 6 = r / 6 + 1 by omega,
-          show (k + 1 - (cardB0 S + cardB1 S + cardB2 S)) % 6 = 0 by omega,
-          show 2 * (S.M - 1 - (r / 6 + 1)) + 1 = 2 * (S.M - 1 - r / 6) - 1 by omega, gCoordULin_gPt hg]
-      · rw [cardVertQ_b4 (by unfold cardB3 at h3 ⊢; omega) (by unfold cardB3 at h3 ⊢; unfold cardB4; omega)]
-        dsimp only; rw [dif_pos (by unfold cardB3 at h3 ⊢; omega),
-          show 2 * (S.M - 1 - r / 6) - 1 = 1 by unfold cardB3 at h3; omega]
-        simp only [gCoordULin_gPt hg]
+  · rw [Nat.mod_eq_of_lt (by dsimp [N]; unfold cardVertCount cardB4; omega)]
+    have hr_lt : k - (cardB0 S + cardB1 S + cardB2 S) < 3 := by unfold cardB3 at h3; omega
+    generalize hr_eq : k - (cardB0 S + cardB1 S + cardB2 S) = r at hr_lt
+    interval_cases r
+    · left; apply hG5; unfold cardVertP; rw [cardVertQ_b3 (by omega) h3, cardVertQ_b3 (by omega) (by unfold cardB3 at h3 ⊢; omega)]
+      simp only [hr_eq, show k + 1 - (cardB0 S + cardB1 S + cardB2 S) = 1 by omega, gCoordULin_gPt hg, gCoordVLin_gPt hg]; push_cast; ring
+    · left; apply hG0; unfold cardVertP; rw [cardVertQ_b3 (by omega) h3, cardVertQ_b3 (by omega) (by unfold cardB3 at h3 ⊢; omega)]
+      simp only [hr_eq, show k + 1 - (cardB0 S + cardB1 S + cardB2 S) = 2 by omega, gCoordVLin_gPt hg, gCoordVLin_toComplex, gCoordV_spineTL (validCardSpec_g_re_ne_zero hS) hS.M_ge]
+    · right; right; right
+      have hv1 : cardVertP S k = c2p (spineTL S).toComplex := by
+        unfold cardVertP; rw [cardVertQ_b3 (by omega) h3]; simp only [hr_eq]
+      have hv2 : cardVertP S (k + 1) = c2p (spineBL S.g).toComplex := by
+        unfold cardVertP; rw [cardVertQ_b4 (by unfold cardB3 at h3 ⊢; omega) (by unfold cardB3 at h3 ⊢; unfold cardB4; omega)]
+        dsimp only; rw [dif_pos (by unfold cardB3 at h3 ⊢; omega)]
+      rw [hv1, hv2]
+      exact ⟨hVert (by simp [spineTL, spineBL, c2p, GaussianRat.toComplex]), Or.inr ⟨rfl, rfl⟩⟩
   -- Block 4 (`b03 ≤ k < b04`): all body edges!
   by_cases h4 : k < cardB0 S + cardB1 S + cardB2 S + cardB3 S + cardB4 S
   · left; rw [Nat.mod_eq_of_lt (by have := hS.inPorts_len.1; dsimp [N]; unfold cardVertCount cardB5; omega)]
     set r := k - (cardB0 S + cardB1 S + cardB2 S + cardB3 S)
     by_cases hr0 : r = 0
     · apply hG0; unfold cardVertP; rw [cardVertQ_b4 (by omega) h4, cardVertQ_b4 (by omega) (by unfold cardB4; omega)]
-      dsimp only; rw [dif_pos (by omega), dif_neg (by omega), dif_pos (by omega)]; simp only [gCoordVLin_gPt hg]
+      dsimp only; rw [dif_pos (by omega), dif_neg (by omega), dif_pos (by omega), gCoordVLin_toComplex, gCoordV_spineBL (validCardSpec_g_re_ne_zero hS), gCoordVLin_gPt hg]
     by_cases hr1 : r = 1
     · apply hG1; unfold cardVertP; rw [cardVertQ_b4 (by omega) h4, cardVertQ_b4 (by omega) (by unfold cardB4; omega)]
       dsimp only; rw [dif_neg (by omega), dif_pos (by omega), dif_neg (by omega), dif_neg (by omega), dif_pos (by omega)]
@@ -13431,8 +12956,8 @@ private lemma cardPoly_edge_classify {S : CardSpec} (hS : ValidCardSpec S)
       dsimp only at hcl
       rcases hcl with ⟨d, hd⟩ | ⟨_, hd, h1', h2'⟩ | ⟨_, hd, h1', h2'⟩
       · exact Or.inl ⟨d, hd⟩
-      · exact Or.inr (Or.inr ⟨j, hj, Or.inl ⟨hd, h1', h2'⟩⟩)
-      · exact Or.inr (Or.inr ⟨j, hj, Or.inr ⟨hd, h1', h2'⟩⟩)
+      · exact Or.inr (Or.inr (Or.inl ⟨j, hj, Or.inl ⟨hd, h1', h2'⟩⟩))
+      · exact Or.inr (Or.inr (Or.inl ⟨j, hj, Or.inr ⟨hd, h1', h2'⟩⟩))
 
 /-! ### Block 7.3c: V-Port Contact Classification (`classify_contact_vport`) -/
 
@@ -13901,6 +13426,332 @@ private def IsVPortJoint (W : PairedReturnWord)
       ((m u).t + (m u).r * (outPortApexQ W u lbl).toComplex) =
       ((m u).r * VPort.unitFrame (outPortRotQ W u lbl * tagRotQ W (portTagIdx W lbl))) * δ
 
+set_option maxHeartbeats 400000 in
+private lemma spine_pt_mem_frameOpenVoid (W : PairedReturnWord) (hW : PairedDataSetting W)
+    {m : Forcing.PieceId W → Forcing.RigidMotion}
+    (hinside : ∀ p : Forcing.PieceId W, p ≠ .frame →
+      ((m p).toPlaneRigid.mapSimplePolygon (pieceSimplePoly W hW p)).polyRegion ⊆
+        frameClosedChamber W ∪ frameClosedSlit)
+    {cp : Forcing.PieceId W → Forcing.CoreNormalizedPlacement}
+    (hcp_map : ∀ p, p ≠ .frame → ∀ x y : ℝ,
+      ((m p).toPlaneRigid.apply (c2p ⟨x, y⟩)) 0 = ((cp p).mapLocal W.height x y).1 ∧
+      ((m p).toPlaneRigid.apply (c2p ⟨x, y⟩)) 1 = ((cp p).mapLocal W.height x y).2)
+    (hcp_θ : ∀ p, |(cp p).θ| < 422 / W.height)
+    (r : Forcing.PieceId W) (hrf : r ≠ .frame) {x_loc y_loc : ℝ}
+    (hx_loc : x_loc = 3001 ∨ x_loc = -3001) (hy_lo : 4049 ≤ y_loc) (hy_hi : y_loc ≤ W.height - 4049) :
+    (m r).toPlaneRigid.apply (c2p ⟨x_loc, y_loc⟩) ∈ frameOpenVoid W := by
+  have hH_eq : (heightNat W : ℝ) = W.height := heightNat_cast W
+  have hH_big : 4 * 10 ^ 15 ≤ W.height := by
+    have h1 := heightNat_eq_8000_mul_halfSlabCount W
+    have h2 : 25 * 10 ^ 10 * 2 ≤ halfSlabCount W := by unfold halfSlabCount; have := W.hn; omega
+    have h3 : 4 * 10 ^ 15 ≤ heightNat W := by omega
+    rw [← hH_eq]; exact_mod_cast h3
+  have hS := validCardSpec_ofPiece W hW r hrf
+  set S := cardSpecOfPiece W r
+  have hpoly : pieceSimplePoly W hW r = cardPolySimple S hS := by unfold pieceSimplePoly; rw [dif_neg hrf]
+  have hM_eq : (8000 * (S.M : ℝ)) = W.height := by
+    have h1 : S.M = halfSlabCount W := by
+      dsimp [S, cardSpecOfPiece]; cases r with
+      | frame => exact absurd rfl hrf
+      | card _ _ => rfl
+      | turn => rfl
+      | terminal => rfl
+    rw [h1, ← hH_eq, heightNat_eq_8000_mul_halfSlabCount W]; push_cast; ring
+  have ⟨hre_lo, hre_hi, him_le⟩ := validCardSpec_g_bounds hS
+  have him' := abs_le.mp him_le
+  have hθ_small : |(cp r).θ| < 1 / 10 ^ 12 := by
+    have : 422 / W.height < 1 / 10 ^ 12 := by rw [div_lt_iff₀ (by linarith only [hH_big])]; linarith only [hH_big]
+    linarith only [hcp_θ r, this]
+  have hsin_b := abs_lt.mp (lt_of_le_of_lt Real.abs_sin_le_abs hθ_small)
+  have hcos_gt : 99 / 100 < Real.cos (cp r).θ := by
+    have hsq : (cp r).θ ^ 2 < 1 / 10 ^ 20 := by
+      rw [← sq_abs (cp r).θ]; exact lt_trans (pow_lt_pow_left₀ hθ_small (abs_nonneg _) (by norm_num)) (by norm_num)
+    linarith [Forcing.one_sub_cos_le_half_sq (cp r).θ, hsq]
+  have hcos_le : Real.cos (cp r).θ ≤ 1 := Real.cos_le_one _
+  have hpt_in : ∀ q : Plane, q ∈ (cardPolySimple S hS).polyInt →
+      (m r).toPlaneRigid.apply q ∈ frameClosedChamber W ∪ frameClosedSlit := fun q hq => by
+    apply hinside r hrf
+    apply SimplePolygon.polyInt_subset_polyRegion
+    rw [hpoly, PlaneRigidMotion.polyInt_mapSimplePolygon]
+    exact ⟨q, hq, rfl⟩
+  have hpt_y_ge : ∀ q : Plane, q ∈ (cardPolySimple S hS).polyInt → -21 ≤ ((m r).toPlaneRigid.apply q) 1 := by
+    intro q hq
+    rcases hpt_in q hq with hch | hsl
+    · exact hch.2.2.1
+    · have hws : (wSlitHalfQ : ℝ) < 1 / 2 := by unfold wSlitHalfQ; norm_num
+      linarith only [hsl.2.1, hws]
+  have hY_lo : -122 ≤ (cp r).Y := by
+    cases hcls : (cp r).cls
+    · have hc : c2p ⟨0, 100⟩ ∈ (cardPolySimple S hS).polyInt := by
+        apply cardPoly_core_subset_interior hS
+        dsimp only [Set.mem_setOf_eq]
+        simp only [c2p_zero_coord, c2p_one_coord, hM_eq]
+        exact ⟨by norm_num, by norm_num, by norm_num, by linarith only [hH_big]⟩
+      have hy := hpt_y_ge _ hc
+      have hm := (hcp_map r hrf 0 100).2
+      simp only [Forcing.CoreNormalizedPlacement.mapLocal, hcls, Forcing.CoreNormalizedPlacement.mapCore, zero_mul, add_zero] at hm
+      nlinarith only [hy, hm, hcos_gt, hcos_le]
+    · have hc : c2p ⟨0, W.height - 100⟩ ∈ (cardPolySimple S hS).polyInt := by
+        apply cardPoly_core_subset_interior hS
+        dsimp only [Set.mem_setOf_eq]
+        simp only [c2p_zero_coord, c2p_one_coord, hM_eq]
+        exact ⟨by norm_num, by norm_num, by linarith only [hH_big], by linarith only [hH_big]⟩
+      have hy := hpt_y_ge _ hc
+      have hm := (hcp_map r hrf 0 (W.height - 100)).2
+      simp only [Forcing.CoreNormalizedPlacement.mapLocal, hcls, Forcing.CoreNormalizedPlacement.mapCore,
+        neg_zero, zero_mul, add_zero, sub_sub_cancel] at hm
+      nlinarith only [hy, hm, hcos_gt, hcos_le]
+  have hbot_in : ∀ sx : ℝ, sx = -3001.5 ∨ sx = 3001.5 → c2p ⟨sx, 4040⟩ ∈ (cardPolySimple S hS).polyInt := by
+    intro sx hsx
+    apply cardPoly_botCollar_subset_interior hS
+    have hcu : gCoordULin S.g (c2p ⟨sx, 4040⟩) = (S.g.re : ℝ) * sx + (S.g.im : ℝ) * 4040 := by simp [gCoordULin, c2p]
+    have hcv : gCoordVLin S.g (c2p ⟨sx, 4040⟩) = -(S.g.im : ℝ) * sx + (S.g.re : ℝ) * 4040 := by simp [gCoordVLin, c2p]
+    have huL : (uL_ev S.g 0 : ℝ) = (S.g.im : ℝ) * 2000 - 300198 / 100 := by unfold uL_ev; push_cast; rw [slabU_cast_eq]; ring
+    have huR : (uR_ev S.g 0 : ℝ) = (S.g.im : ℝ) * 2000 + 300198 / 100 := by unfold uR_ev; push_cast; rw [slabU_cast_eq]; ring
+    have hvB : (vBot0 S.g : ℝ) = (S.g.re : ℝ) * 2000 - 193198 / 100 := by unfold vBot0; push_cast; rw [slabV_cast_eq]; ring
+    have hvT : (vTopEv S.g 0 : ℝ) = (S.g.re : ℝ) * 2000 + 2050 := by unfold vTopEv; push_cast; rw [slabV_cast_eq]; ring
+    rcases hsx with rfl | rfl <;>
+      exact ⟨by nlinarith only [hcu, huL, hre_lo, hre_hi, him'.1, him'.2],
+             by nlinarith only [hcu, huR, hre_lo, hre_hi, him'.1, him'.2],
+             by nlinarith only [hcv, hvB, hre_lo, hre_hi, him'.1, him'.2],
+             by nlinarith only [hcv, hvT, hre_lo, hre_hi, him'.1, him'.2],
+             by nlinarith only [hcu, hcv, huL, hvB, hre_lo, hre_hi, him'.1, him'.2],
+             by nlinarith only [hcu, hcv, huR, hvT, hre_lo, hre_hi, him'.1, him'.2],
+             by nlinarith only [hcu, hcv, huL, hvT, hre_lo, hre_hi, him'.1, him'.2],
+             by nlinarith only [hcu, hcv, huR, hvB, hre_lo, hre_hi, him'.1, him'.2]⟩
+  have htop_in : ∀ sx : ℝ, sx = -3001.5 ∨ sx = 3001.5 → c2p ⟨sx, W.height - 4040⟩ ∈ (cardPolySimple S hS).polyInt := by
+    intro sx hsx
+    apply cardPoly_topCollar_subset_interior hS
+    have hcu : gCoordULin S.g (c2p ⟨sx, W.height - 4040⟩) = (S.g.re : ℝ) * sx + (S.g.im : ℝ) * (W.height - 4040) := by simp [gCoordULin, c2p]
+    have hcv : gCoordVLin S.g (c2p ⟨sx, W.height - 4040⟩) = -(S.g.im : ℝ) * sx + (S.g.re : ℝ) * (W.height - 4040) := by simp [gCoordVLin, c2p]
+    have h2M : ((2 * S.M - 1 : ℕ) : ℝ) = 2 * (S.M : ℝ) - 1 := by rw [Nat.cast_sub (by have := hS.M_ge; omega)]; push_cast; ring
+    have hslU : (slabU S.g (2 * S.M - 1) : ℝ) = (S.g.im : ℝ) * (W.height - 2000) := by
+      rw [slabU_cast_eq, h2M, ← hM_eq]; ring
+    have hslV : (slabV S.g (2 * S.M - 1) : ℝ) = (S.g.re : ℝ) * (W.height - 2000) := by
+      rw [slabV_cast_eq, h2M, ← hM_eq]; ring
+    have huL : (uL_ev S.g (2 * S.M - 1) : ℝ) = (slabU S.g (2 * S.M - 1) : ℝ) - 300198 / 100 := by unfold uL_ev; push_cast; rfl
+    have huR : (uR_ev S.g (2 * S.M - 1) : ℝ) = (slabU S.g (2 * S.M - 1) : ℝ) + 300198 / 100 := by unfold uR_ev; push_cast; rfl
+    have hvB : (vBotTop S : ℝ) = (slabV S.g (2 * S.M - 1) : ℝ) - 2050 := by unfold vBotTop; push_cast; rfl
+    have hvT : (slabV S.g (2 * S.M - 1) : ℝ) + 1900 ≤ (vTopLast S : ℝ) := by unfold vTopLast; split_ifs <;> (push_cast; linarith)
+    have hcu_d : gCoordULin S.g (c2p ⟨sx, W.height - 4040⟩) - (slabU S.g (2 * S.M - 1) : ℝ) =
+        (S.g.re : ℝ) * sx - 2040 * (S.g.im : ℝ) := by rw [hcu, hslU]; ring
+    have hcv_d : gCoordVLin S.g (c2p ⟨sx, W.height - 4040⟩) - (slabV S.g (2 * S.M - 1) : ℝ) =
+        -(S.g.im : ℝ) * sx - 2040 * (S.g.re : ℝ) := by rw [hcv, hslV]; ring
+    rcases hsx with rfl | rfl <;>
+      exact ⟨by nlinarith only [hcu_d, huL, hre_lo, hre_hi, him'.1, him'.2],
+             by nlinarith only [hcu_d, huR, hre_lo, hre_hi, him'.1, him'.2],
+             by nlinarith only [hcv_d, hvB, hre_lo, hre_hi, him'.1, him'.2],
+             by nlinarith only [hcv_d, hvT, hre_lo, hre_hi, him'.1, him'.2],
+             by nlinarith only [hcu_d, hcv_d, huL, hvB, hre_lo, hre_hi, him'.1, him'.2],
+             by nlinarith only [hcu_d, hcv_d, huR, hvT, hre_lo, hre_hi, him'.1, him'.2],
+             by nlinarith only [hcu_d, hcv_d, huL, hvT, hre_lo, hre_hi, him'.1, him'.2],
+             by nlinarith only [hcu_d, hcv_d, huR, hvB, hre_lo, hre_hi, him'.1, him'.2]⟩
+  have hcorner_ch : ∀ sx' sy' : ℝ, (sx' = -3001.5 ∨ sx' = 3001.5) → (sy' = 4040 ∨ sy' = W.height - 4040) →
+      -3210 ≤ ((cp r).mapCore sx' sy').1 ∧ ((cp r).mapCore sx' sy').1 ≤ 3210 ∧
+      ((cp r).mapCore sx' sy').2 ≤ ((2 * W.n + 2 : ℕ) : ℝ) * (heightNat W : ℝ) + 21 := by
+    intro sx' sy' hsx' hsy'
+    have hloc_in : ∃ sx sy : ℝ, c2p ⟨sx, sy⟩ ∈ (cardPolySimple S hS).polyInt ∧
+        ((m r).toPlaneRigid.apply (c2p ⟨sx, sy⟩)) 0 = ((cp r).mapCore sx' sy').1 ∧
+        ((m r).toPlaneRigid.apply (c2p ⟨sx, sy⟩)) 1 = ((cp r).mapCore sx' sy').2 := by
+      cases hcls : (cp r).cls
+      · refine ⟨sx', sy', ?_, ?_, ?_⟩
+        · rcases hsy' with rfl | rfl
+          · exact hbot_in sx' hsx'
+          · exact htop_in sx' hsx'
+        · have h := (hcp_map r hrf sx' sy').1; simp only [Forcing.CoreNormalizedPlacement.mapLocal, hcls] at h; exact h
+        · have h := (hcp_map r hrf sx' sy').2; simp only [Forcing.CoreNormalizedPlacement.mapLocal, hcls] at h; exact h
+      · refine ⟨-sx', W.height - sy', ?_, ?_, ?_⟩
+        · have hsx_neg : -sx' = -3001.5 ∨ -sx' = 3001.5 := by rcases hsx' with rfl | rfl <;> [right; left] <;> norm_num
+          rcases hsy' with rfl | rfl
+          · exact htop_in (-sx') hsx_neg
+          · rw [sub_sub_cancel]; exact hbot_in (-sx') hsx_neg
+        · have h := (hcp_map r hrf (-sx') (W.height - sy')).1
+          simp only [Forcing.CoreNormalizedPlacement.mapLocal, hcls, neg_neg, sub_sub_cancel] at h; exact h
+        · have h := (hcp_map r hrf (-sx') (W.height - sy')).2
+          simp only [Forcing.CoreNormalizedPlacement.mapLocal, hcls, neg_neg, sub_sub_cancel] at h; exact h
+    obtain ⟨sx, sy, hmem, hm0, hm1⟩ := hloc_in
+    have hy_pos : 0 < ((cp r).mapCore sx' sy').2 := by
+      simp only [Forcing.CoreNormalizedPlacement.mapCore]
+      have hsx_b : -3001.5 ≤ sx' ∧ sx' ≤ 3001.5 := by rcases hsx' with rfl | rfl <;> constructor <;> norm_num
+      have hsy_lo : 4040 ≤ sy' := by rcases hsy' with rfl | rfl <;> linarith only [hH_big]
+      nlinarith only [hY_lo, hsx_b.1, hsx_b.2, hsy_lo, hsin_b.1, hsin_b.2, hcos_gt]
+    have hch : (m r).toPlaneRigid.apply (c2p ⟨sx, sy⟩) ∈ frameClosedChamber W := by
+      rcases hpt_in _ hmem with hch | hsl
+      · exact hch
+      · exfalso; have hws : (wSlitHalfQ : ℝ) < 1 / 2 := by unfold wSlitHalfQ; norm_num
+        linarith only [hsl.2.2, hws, hm1, hy_pos]
+    rw [← hm0, ← hm1]; exact ⟨hch.1, hch.2.1, hch.2.2.2⟩
+  have hLL := hcorner_ch (-3001.5) 4040 (Or.inl rfl) (Or.inl rfl)
+  have hLR := hcorner_ch 3001.5 4040 (Or.inr rfl) (Or.inl rfl)
+  have hUL := hcorner_ch (-3001.5) (W.height - 4040) (Or.inl rfl) (Or.inr rfl)
+  have hUR := hcorner_ch 3001.5 (W.height - 4040) (Or.inr rfl) (Or.inr rfl)
+  let x' : ℝ := if (cp r).cls = .upright then x_loc else -x_loc
+  let y' : ℝ := if (cp r).cls = .upright then y_loc else W.height - y_loc
+  have hm_a : ((m r).toPlaneRigid.apply (c2p ⟨x_loc, y_loc⟩)) 0 = ((cp r).mapCore x' y').1 ∧
+      ((m r).toPlaneRigid.apply (c2p ⟨x_loc, y_loc⟩)) 1 = ((cp r).mapCore x' y').2 := by
+    have h := hcp_map r hrf x_loc y_loc
+    cases hcls : (cp r).cls <;> simp only [Forcing.CoreNormalizedPlacement.mapLocal, hcls, x', y', ↓reduceIte,
+      show Forcing.OrientationClass.halfTurned ≠ .upright by decide] at h ⊢ <;> exact h
+  have hx'_b : -3001 ≤ x' ∧ x' ≤ 3001 := by
+    dsimp [x']; split_ifs <;> rcases hx_loc with rfl | rfl <;> constructor <;> norm_num
+  have hy'_b : 4049 ≤ y' ∧ y' ≤ W.height - 4049 := by
+    dsimp [y']; split_ifs <;> constructor <;> linarith only [hy_lo, hy_hi]
+  let α : ℝ := (x' + 3001.5) / 6003
+  let β : ℝ := (y' - 4040) / (W.height - 8080)
+  have hα0 : 0 < α := by dsimp [α]; linarith only [hx'_b.1]
+  have hα1 : α < 1 := by dsimp [α]; linarith only [hx'_b.2]
+  have hβ0 : 0 < β := by dsimp [β]; exact div_pos (by linarith only [hy'_b.1]) (by linarith only [hH_big])
+  have hβ1 : β < 1 := by dsimp [β]; rw [div_lt_one (by linarith only [hH_big])]; linarith only [hy'_b.2]
+  have hx'_comb : x' = (1 - α) * (-3001.5) + α * 3001.5 := by dsimp [α]; ring
+  have hy'_comb : y' = (1 - β) * 4040 + β * (W.height - 4040) := by
+    dsimp [β]; have hne : W.height - 8080 ≠ 0 := by linarith only [hH_big]
+    field_simp [hne]; ring
+  have ha0_comb : ((cp r).mapCore x' y').1 =
+      (1 - β) * ((1 - α) * ((cp r).mapCore (-3001.5) 4040).1 + α * ((cp r).mapCore 3001.5 4040).1) +
+      β * ((1 - α) * ((cp r).mapCore (-3001.5) (W.height - 4040)).1 + α * ((cp r).mapCore 3001.5 (W.height - 4040)).1) := by
+    simp only [Forcing.CoreNormalizedPlacement.mapCore]; rw [hx'_comb, hy'_comb]; ring
+  have ha1_comb : ((cp r).mapCore x' y').2 =
+      (1 - α) * ((1 - β) * ((cp r).mapCore (-3001.5) 4040).2 + β * ((cp r).mapCore (-3001.5) (W.height - 4040)).2) +
+      α * ((1 - β) * ((cp r).mapCore 3001.5 4040).2 + β * ((cp r).mapCore 3001.5 (W.height - 4040)).2) := by
+    simp only [Forcing.CoreNormalizedPlacement.mapCore]; rw [hx'_comb, hy'_comb]; ring
+  have hdx_lo : ((cp r).mapCore (-3001.5) 4040).1 < ((cp r).mapCore 3001.5 4040).1 := by
+    simp only [Forcing.CoreNormalizedPlacement.mapCore]; nlinarith only [hcos_gt]
+  have hdx_hi : ((cp r).mapCore (-3001.5) (W.height - 4040)).1 < ((cp r).mapCore 3001.5 (W.height - 4040)).1 := by
+    simp only [Forcing.CoreNormalizedPlacement.mapCore]; nlinarith only [hcos_gt]
+  have hdy_L : ((cp r).mapCore (-3001.5) 4040).2 < ((cp r).mapCore (-3001.5) (W.height - 4040)).2 := by
+    simp only [Forcing.CoreNormalizedPlacement.mapCore]; nlinarith only [hcos_gt, hH_big]
+  have hdy_R : ((cp r).mapCore 3001.5 4040).2 < ((cp r).mapCore 3001.5 (W.height - 4040)).2 := by
+    simp only [Forcing.CoreNormalizedPlacement.mapCore]; nlinarith only [hcos_gt, hH_big]
+  have ha0_lo : -3210 < ((cp r).mapCore x' y').1 := by
+    rw [ha0_comb]
+    have h1 : -3210 < (1 - α) * ((cp r).mapCore (-3001.5) 4040).1 + α * ((cp r).mapCore 3001.5 4040).1 := by
+      nlinarith only [hLL.1, hdx_lo, hα0, hα1]
+    have h2 : -3210 < (1 - α) * ((cp r).mapCore (-3001.5) (W.height - 4040)).1 + α * ((cp r).mapCore 3001.5 (W.height - 4040)).1 := by
+      nlinarith only [hUL.1, hdx_hi, hα0, hα1]
+    nlinarith only [h1, h2, hβ0, hβ1]
+  have ha0_hi : ((cp r).mapCore x' y').1 < 3210 := by
+    rw [ha0_comb]
+    have h1 : (1 - α) * ((cp r).mapCore (-3001.5) 4040).1 + α * ((cp r).mapCore 3001.5 4040).1 < 3210 := by
+      nlinarith only [hLR.2.1, hdx_lo, hα0, hα1]
+    have h2 : (1 - α) * ((cp r).mapCore (-3001.5) (W.height - 4040)).1 + α * ((cp r).mapCore 3001.5 (W.height - 4040)).1 < 3210 := by
+      nlinarith only [hUR.2.1, hdx_hi, hα0, hα1]
+    nlinarith only [h1, h2, hβ0, hβ1]
+  have ha1_hi : ((cp r).mapCore x' y').2 < ((2 * W.n + 2 : ℕ) : ℝ) * (heightNat W : ℝ) + 21 := by
+    rw [ha1_comb]
+    have h1 : (1 - β) * ((cp r).mapCore (-3001.5) 4040).2 + β * ((cp r).mapCore (-3001.5) (W.height - 4040)).2 <
+        ((2 * W.n + 2 : ℕ) : ℝ) * (heightNat W : ℝ) + 21 := by
+      nlinarith only [hUL.2.2, hdy_L, hβ0, hβ1]
+    have h2 : (1 - β) * ((cp r).mapCore 3001.5 4040).2 + β * ((cp r).mapCore 3001.5 (W.height - 4040)).2 <
+        ((2 * W.n + 2 : ℕ) : ℝ) * (heightNat W : ℝ) + 21 := by
+      nlinarith only [hUR.2.2, hdy_R, hβ0, hβ1]
+    nlinarith only [h1, h2, hα0, hα1]
+  have ha1_lo : 18.5 < ((cp r).mapCore x' y').2 := by
+    simp only [Forcing.CoreNormalizedPlacement.mapCore]
+    nlinarith only [hY_lo, hx'_b.1, hx'_b.2, hy'_b.1, hsin_b.1, hsin_b.2, hcos_gt]
+  left; left; left
+  dsimp only [Set.mem_setOf_eq]
+  rw [hm_a.1, hm_a.2]
+  exact ⟨ha0_lo, ha0_hi, ha1_lo, ha1_hi⟩
+
+private lemma spine_center_mem_polyInt (W : PairedReturnWord) (hW : PairedDataSetting W)
+    {m : Forcing.PieceId W → Forcing.RigidMotion}
+    {cp : Forcing.PieceId W → Forcing.CoreNormalizedPlacement}
+    (hcp_map : ∀ p, p ≠ .frame → ∀ x y : ℝ,
+      ((m p).toPlaneRigid.apply (c2p ⟨x, y⟩)) 0 = ((cp p).mapLocal W.height x y).1 ∧
+      ((m p).toPlaneRigid.apply (c2p ⟨x, y⟩)) 1 = ((cp p).mapLocal W.height x y).2)
+    (hcp_θ : ∀ p, |(cp p).θ| < 422 / W.height)
+    (hcp_shift : ∀ p, p ≠ .frame → ∀ h : ℝ, 0 ≤ h → h ≤ W.height → |(cp p).X - h * Real.sin (cp p).θ| < 212)
+    (r : Forcing.PieceId W) (hrf : r ≠ .frame) {a : Plane} {x_loc y_loc : ℝ}
+    (hx_loc : x_loc = 3001 ∨ x_loc = -3001) (hy_lo : 4049 ≤ y_loc) (hy_hi : y_loc ≤ W.height - 4049)
+    (ha_eq : a = (m r).toPlaneRigid.apply (c2p ⟨x_loc, y_loc⟩)) :
+    c2p ⟨0, a 1⟩ ∈ ((m r).toPlaneRigid.mapSimplePolygon (pieceSimplePoly W hW r)).polyInt := by
+  have hH_eq : (heightNat W : ℝ) = W.height := heightNat_cast W
+  have hH_big : 4 * 10 ^ 15 ≤ W.height := by
+    have h1 := heightNat_eq_8000_mul_halfSlabCount W
+    have h2 : 25 * 10 ^ 10 * 2 ≤ halfSlabCount W := by unfold halfSlabCount; have := W.hn; omega
+    have h3 : 4 * 10 ^ 15 ≤ heightNat W := by omega
+    rw [← hH_eq]; exact_mod_cast h3
+  have hS := validCardSpec_ofPiece W hW r hrf
+  set S := cardSpecOfPiece W r
+  have hpoly : pieceSimplePoly W hW r = cardPolySimple S hS := by unfold pieceSimplePoly; rw [dif_neg hrf]
+  have hM_eq : (8000 * (S.M : ℝ)) = W.height := by
+    have h1 : S.M = halfSlabCount W := by
+      dsimp [S, cardSpecOfPiece]; cases r with
+      | frame => exact absurd rfl hrf
+      | card _ _ => rfl
+      | turn => rfl
+      | terminal => rfl
+    rw [h1, ← hH_eq, heightNat_eq_8000_mul_halfSlabCount W]; push_cast; ring
+  have hθ_small : |(cp r).θ| < 1 / 10 ^ 12 := by
+    have : 422 / W.height < 1 / 10 ^ 12 := by rw [div_lt_iff₀ (by linarith only [hH_big])]; linarith only [hH_big]
+    linarith only [hcp_θ r, this]
+  have hsin_b := abs_lt.mp (lt_of_le_of_lt Real.abs_sin_le_abs hθ_small)
+  have hcos_gt : 99 / 100 < Real.cos (cp r).θ := by
+    have hsq : (cp r).θ ^ 2 < 1 / 10 ^ 20 := by
+      rw [← sq_abs (cp r).θ]; exact lt_trans (pow_lt_pow_left₀ hθ_small (abs_nonneg _) (by norm_num)) (by norm_num)
+    linarith [Forcing.one_sub_cos_le_half_sq (cp r).θ, hsq]
+  have hcos_le : Real.cos (cp r).θ ≤ 1 := Real.cos_le_one _
+  have hcs : Real.cos (cp r).θ ^ 2 + Real.sin (cp r).θ ^ 2 = 1 := Real.cos_sq_add_sin_sq _
+  let x' : ℝ := if (cp r).cls = .upright then x_loc else -x_loc
+  let y' : ℝ := if (cp r).cls = .upright then y_loc else W.height - y_loc
+  have hx'_b : -3001 ≤ x' ∧ x' ≤ 3001 := by
+    dsimp [x']; split_ifs <;> rcases hx_loc with rfl | rfl <;> constructor <;> norm_num
+  have hy'_b : 4049 ≤ y' ∧ y' ≤ W.height - 4049 := by
+    dsimp [y']; split_ifs <;> constructor <;> linarith only [hy_lo, hy_hi]
+  have ha1_eq : a 1 = (cp r).Y + x' * Real.sin (cp r).θ + y' * Real.cos (cp r).θ := by
+    rw [ha_eq]; have h := (hcp_map r hrf x_loc y_loc).2
+    cases hcls : (cp r).cls <;> simp only [Forcing.CoreNormalizedPlacement.mapLocal, Forcing.CoreNormalizedPlacement.mapCore,
+      hcls, x', y', ↓reduceIte, show Forcing.OrientationClass.halfTurned ≠ .upright by decide] at h ⊢ <;> exact h
+  have hsh' := abs_lt.mp (hcp_shift r hrf y' (by linarith only [hy'_b.1]) (by linarith only [hy'_b.2]))
+  let x0' : ℝ := -(cp r).X * Real.cos (cp r).θ + (a 1 - (cp r).Y) * Real.sin (cp r).θ
+  let y0' : ℝ := (cp r).X * Real.sin (cp r).θ + (a 1 - (cp r).Y) * Real.cos (cp r).θ
+  have hmap0 : ((cp r).mapCore x0' y0').1 = 0 ∧ ((cp r).mapCore x0' y0').2 = a 1 := by
+    simp only [Forcing.CoreNormalizedPlacement.mapCore, x0', y0']
+    exact ⟨by linear_combination -(cp r).X * hcs, by linear_combination (a 1 - (cp r).Y) * hcs⟩
+  have hx0'_eq : x0' = -((cp r).X - y' * Real.sin (cp r).θ) * Real.cos (cp r).θ + x' * Real.sin (cp r).θ ^ 2 := by
+    dsimp [x0']; rw [ha1_eq]; ring
+  have hy0'_eq : y0' - y' = ((cp r).X - y' * Real.sin (cp r).θ) * Real.sin (cp r).θ +
+      x' * Real.sin (cp r).θ * Real.cos (cp r).θ := by
+    dsimp [y0']; rw [ha1_eq]; linear_combination y' * hcs
+  have hx0'_b : -2999 < x0' ∧ x0' < 2999 := by
+    have hsq : Real.sin (cp r).θ ^ 2 < 1 / 10 ^ 20 := by nlinarith only [hsin_b.1, hsin_b.2]
+    constructor <;> nlinarith only [hx0'_eq, hsh'.1, hsh'.2, hcos_gt, hcos_le, hx'_b.1, hx'_b.2, hsq, sq_nonneg (Real.sin (cp r).θ)]
+  have hy0'_b : 4048 < y0' ∧ y0' < W.height - 4048 := by
+    have hxs : |x' * Real.sin (cp r).θ| ≤ 3001 / 10 ^ 12 := by
+      rw [abs_mul]
+      have hx'a : |x'| ≤ 3001 := abs_le.mpr hx'_b
+      have hsb : |Real.sin (cp r).θ| ≤ 1 / 10 ^ 12 := abs_le.mpr ⟨le_of_lt hsin_b.1, le_of_lt hsin_b.2⟩
+      nlinarith only [hx'a, hsb, abs_nonneg x', abs_nonneg (Real.sin (cp r).θ)]
+    have hxs' := abs_le.mp hxs
+    constructor <;> nlinarith only [hy0'_eq, hy'_b.1, hy'_b.2, hsh'.1, hsh'.2, hsin_b.1, hsin_b.2, hxs'.1, hxs'.2, hcos_gt, hcos_le]
+  let x0 : ℝ := if (cp r).cls = .upright then x0' else -x0'
+  let y0 : ℝ := if (cp r).cls = .upright then y0' else W.height - y0'
+  have hmem_core : c2p ⟨x0, y0⟩ ∈ (cardPolySimple S hS).polyInt := by
+    apply cardPoly_core_subset_interior hS
+    dsimp only [Set.mem_setOf_eq]
+    simp only [c2p_zero_coord, c2p_one_coord, hM_eq, x0, y0]
+    split_ifs <;> exact ⟨by linarith only [hx0'_b.1, hx0'_b.2], by linarith only [hx0'_b.1, hx0'_b.2],
+      by linarith only [hy0'_b.1, hy0'_b.2], by linarith only [hy0'_b.1, hy0'_b.2]⟩
+  have hm0 : (m r).toPlaneRigid.apply (c2p ⟨x0, y0⟩) = c2p ⟨0, a 1⟩ := by
+    ext l; fin_cases l
+    · have h := (hcp_map r hrf x0 y0).1
+      change ((m r).toPlaneRigid.apply (c2p ⟨x0, y0⟩)) 0 = (c2p ⟨0, a 1⟩) 0
+      cases hcls : (cp r).cls <;>
+        simp only [Forcing.CoreNormalizedPlacement.mapLocal, hcls, x0, y0,
+          ↓reduceIte, show Forcing.OrientationClass.halfTurned ≠ .upright by decide, neg_neg, sub_sub_cancel] at h ⊢
+      · rw [h, hmap0.1, c2p_zero_coord]
+      · rw [h, hmap0.1, c2p_zero_coord]
+    · have h := (hcp_map r hrf x0 y0).2
+      change ((m r).toPlaneRigid.apply (c2p ⟨x0, y0⟩)) 1 = (c2p ⟨0, a 1⟩) 1
+      cases hcls : (cp r).cls <;>
+        simp only [Forcing.CoreNormalizedPlacement.mapLocal, hcls, x0, y0,
+          ↓reduceIte, show Forcing.OrientationClass.halfTurned ≠ .upright by decide, neg_neg, sub_sub_cancel] at h ⊢
+      · rw [h, hmap0.2, c2p_one_coord]
+      · rw [h, hmap0.2, c2p_one_coord]
+  rw [hpoly, PlaneRigidMotion.polyInt_mapSimplePolygon]
+  exact ⟨c2p ⟨x0, y0⟩, hmem_core, hm0⟩
+
+set_option maxHeartbeats 400000 in
 /-- **Lemma 6.1 Steps 2–3 (V-Port Contact Classification)**:
 In any frame-normalized feasible assembly where every movable piece lies inside
 `frameClosedChamber W ∪ frameClosedSlit` with core-normalized placements `cp`:
@@ -13914,6 +13765,9 @@ private lemma classify_contact_vport (W : PairedReturnWord) (hW : PairedDataSett
     (hdisj : ∀ p q : Forcing.PieceId W, p ≠ q →
       Disjoint ((m p).toPlaneRigid.mapSimplePolygon (pieceSimplePoly W hW p)).polyInt
                ((m q).toPlaneRigid.mapSimplePolygon (pieceSimplePoly W hW q)).polyInt)
+    (hinside : ∀ p : Forcing.PieceId W, p ≠ .frame →
+      ((m p).toPlaneRigid.mapSimplePolygon (pieceSimplePoly W hW p)).polyRegion ⊆
+        frameClosedChamber W ∪ frameClosedSlit)
     (cp : Forcing.PieceId W → Forcing.CoreNormalizedPlacement)
     (hcp_frame : cp .frame = ⟨.upright, 0, -W.height, 0⟩)
     (hcp_map : ∀ p, p ≠ .frame → ∀ x y : ℝ,
@@ -13989,7 +13843,13 @@ private lemma classify_contact_vport (W : PairedReturnWord) (hW : PairedDataSett
             v₂ = (m r).toPlaneRigid.apply (c2p (inPortApexQ W r lbl + VPort.tunedVert VPort.protoInUpper (tagRotQ W (portTagIdx W lbl)) g (0 : Fin 7)).toComplex)) ∧
           (isUpper = false →
             v₁ = (m r).toPlaneRigid.apply (c2p (inPortApexQ W r lbl + VPort.tunedVert VPort.protoInLower (tagRotQ W (portTagIdx W lbl)) g (0 : Fin 7)).toComplex) ∧
-            v₂ = (m r).toPlaneRigid.apply (c2p (inPortApexQ W r lbl + VPort.tunedVert VPort.protoInLower (tagRotQ W (portTagIdx W lbl)) g (1 : Fin 7)).toComplex)))) := by
+            v₂ = (m r).toPlaneRigid.apply (c2p (inPortApexQ W r lbl + VPort.tunedVert VPort.protoInLower (tagRotQ W (portTagIdx W lbl)) g (1 : Fin 7)).toComplex)))) ∨
+      (r ≠ .frame ∧
+        EdgeParallel v₁ v₂ (Forcing.tagAngle W 0 + baseDir 3 + (cp r).θ) ∧
+        ∀ z ∈ segment ℝ v₁ v₂,
+          ∃ x_loc y_loc : ℝ, (x_loc = 3001 ∨ x_loc = -3001) ∧
+            4049 ≤ y_loc ∧ y_loc ≤ W.height - 4049 ∧
+            z = (m r).toPlaneRigid.apply (c2p ⟨x_loc, y_loc⟩)) := by
     intro r s hrs ir is_ hsub_rs
     have hr_cases : (m r).r = Complex.exp (↑(cp r).θ * Complex.I) ∨ (m r).r = -Complex.exp (↑(cp r).θ * Complex.I) := by
       have h := hcp_r r; split_ifs at h
@@ -14083,7 +13943,13 @@ private lemma classify_contact_vport (W : PairedReturnWord) (hW : PairedDataSett
                 v₂ = (m r).toPlaneRigid.apply (c2p (inPortApexQ W r lbl + VPort.tunedVert VPort.protoInUpper (tagRotQ W (portTagIdx W lbl)) g (0 : Fin 7)).toComplex)) ∧
               (isUpper = false →
                 v₁ = (m r).toPlaneRigid.apply (c2p (inPortApexQ W r lbl + VPort.tunedVert VPort.protoInLower (tagRotQ W (portTagIdx W lbl)) g (0 : Fin 7)).toComplex) ∧
-                v₂ = (m r).toPlaneRigid.apply (c2p (inPortApexQ W r lbl + VPort.tunedVert VPort.protoInLower (tagRotQ W (portTagIdx W lbl)) g (1 : Fin 7)).toComplex)))) by
+                v₂ = (m r).toPlaneRigid.apply (c2p (inPortApexQ W r lbl + VPort.tunedVert VPort.protoInLower (tagRotQ W (portTagIdx W lbl)) g (1 : Fin 7)).toComplex)))) ∨
+          (r ≠ .frame ∧
+            EdgeParallel v₁ v₂ (Forcing.tagAngle W 0 + baseDir 3 + (cp r).θ) ∧
+            ∀ z ∈ segment ℝ v₁ v₂,
+              ∃ x_loc y_loc : ℝ, (x_loc = 3001 ∨ x_loc = -3001) ∧
+                4049 ≤ y_loc ∧ y_loc ≤ W.height - 4049 ∧
+                z = (m r).toPlaneRigid.apply (c2p ⟨x_loc, y_loc⟩)) by
         exact hmain (pieceSimplePoly W hW r) hpoly ir
       intro P hP ir; subst hP
       let Q := cardPolySimple S hS
@@ -14101,7 +13967,7 @@ private lemma classify_contact_vport (W : PairedReturnWord) (hW : PairedDataSett
         | terminal => rfl
       have hSg_arg : Complex.arg S.g.toComplex = Forcing.tagAngle W (pieceTagIdx W r) := by
         rw [hSg]; exact arg_tagRotQ W (pieceTagIdx_le W r)
-      rcases hcl with ⟨d, hd⟩ | ⟨j, hj, hcl_o⟩ | ⟨j, hj, hcl_i⟩
+      rcases hcl with ⟨d, hd⟩ | ⟨j, hj, hcl_o⟩ | ⟨j, hj, hcl_i⟩ | ⟨hpar_sp, hsp_verts⟩
       · left; refine ⟨d, ?_⟩
         rw [← hSg_arg]; exact edgeParallel_map (m r) hr_cases hd
       · right; left
@@ -14137,7 +14003,7 @@ private lemma classify_contact_vport (W : PairedReturnWord) (hW : PairedDataSett
             rwa [show Complex.arg (outPortRotQ W r lbl).toComplex + Forcing.tagAngle W (portTagIdx W lbl) + baseDir 5 + (cp r).θ =
                 Forcing.tagAngle W (portTagIdx W lbl) + baseDir 5 + (Complex.arg (outPortRotQ W r lbl).toComplex + (cp r).θ) by ring] at hm
           · rw [← hapex_eq, ← ha_eq]; exact ⟨congrArg _ h1, congrArg _ h2⟩
-      · right; right
+      · right; right; left
         obtain ⟨lbl, hhas, ha_eq, hapex_eq⟩ := cardSpec_inPort_info W hrf hj
         have hpt_adm := (hS.inPorts_props _ (List.getElem_mem hj)).2.2
         have hcaps := cardPoly_inCap_subset_interior hS hj
@@ -14158,6 +14024,36 @@ private lemma classify_contact_vport (W : PairedReturnWord) (hW : PairedDataSett
         · refine ⟨lbl, false, hhas, ?_, S.g, by rwa [← ha_eq], hcaps_img, fun h => Bool.noConfusion h, fun _ => ?_⟩
           · have hm := edgeParallel_map (m r) hr_cases hd; rwa [ha_arg] at hm
           · rw [← hapex_eq, ← ha_eq]; exact ⟨congrArg _ h1, congrArg _ h2⟩
+      · right; right; right
+        refine ⟨hrf, ?_, ?_⟩
+        · rw [Forcing.tagAngle_zero, zero_add]; exact edgeParallel_map (m r) hr_cases hpar_sp
+        · intro z hz
+          have hM_eq : (8000 * (S.M : ℝ)) = W.height := by
+            have h1 : S.M = halfSlabCount W := by
+              dsimp [S, cardSpecOfPiece]; cases r with
+              | frame => exact absurd rfl hrf
+              | card _ _ => rfl
+              | turn => rfl
+              | terminal => rfl
+            rw [h1, ← hH_eq, heightNat_eq_8000_mul_halfSlabCount W]; push_cast; ring
+          have him_sp := spine_im_bounds hS
+          rw [segment_eq_image] at hz
+          rcases hz with ⟨t, ⟨ht0, ht1⟩, rfl⟩
+          have haff : ∀ u v : Plane, (1 - t) • (m r).toPlaneRigid.apply u + t • (m r).toPlaneRigid.apply v =
+              (m r).toPlaneRigid.apply ((1 - t) • u + t • v) := fun u v => by
+            simp only [PlaneRigidMotion.apply, PlaneRigidMotion.rotApply]
+            ext l; fin_cases l <;> simp <;> ring
+          rcases hsp_verts with ⟨h1, h2⟩ | ⟨h1, h2⟩
+          · rw [h1, h2]
+            refine ⟨3001, (1 - t) * ((spineBR S.g).im : ℝ) + t * ((spineTR S).im : ℝ), Or.inl rfl, ?_, ?_, ?_⟩
+            · nlinarith only [ht0, ht1, him_sp.1, him_sp.2.2.2.2.1, hM_eq, hH_big]
+            · nlinarith only [ht0, ht1, him_sp.2.1, him_sp.2.2.2.2.2.1, hM_eq, hH_big]
+            · dsimp only; rw [haff]; congr 1; ext l; fin_cases l <;> (simp [spineBR, spineTR, c2p, GaussianRat.toComplex]; try ring)
+          · rw [h1, h2]
+            refine ⟨-3001, (1 - t) * ((spineTL S).im : ℝ) + t * ((spineBL S.g).im : ℝ), Or.inr rfl, ?_, ?_, ?_⟩
+            · nlinarith only [ht0, ht1, him_sp.2.2.1, him_sp.2.2.2.2.2.2.1, hM_eq, hH_big]
+            · nlinarith only [ht0, ht1, him_sp.2.2.2.1, him_sp.2.2.2.2.2.2.2, hM_eq, hH_big]
+            · dsimp only; rw [haff]; congr 1; ext l; fin_cases l <;> (simp [spineTL, spineBL, c2p, GaussianRat.toComplex]; try ring)
   -- Helper: Tag separation for any two edges sharing `[a, b]`:
   have hsep : ∀ {m₁ m₂ : ℕ} {d₁ d₂ : Fin 6} {δ₁ δ₂ : ℝ},
       m₁ ≤ 2 * W.pieceCount → m₂ ≤ 2 * W.pieceCount →
@@ -14401,10 +14297,76 @@ private lemma classify_contact_vport (W : PairedReturnWord) (hW : PairedDataSett
   -- Helper: Normalize `if isUpper then baseDir 5 else baseDir 1` into `baseDir (if isUpper then 5 else 1)`:
   have hbase_ite : ∀ b : Bool, (if b = true then baseDir 5 else baseDir 1) = baseDir (if b then 5 else 1) := by
     intro b; cases b <;> rfl
+  -- Helper: Spine-edge contact elimination (3-part argument: vs frame, vs tagged edge, vs spine):
+  have hnot_spine_p : ¬ (p ≠ .frame ∧
+      EdgeParallel ((placed p).poly.vertex i) ((placed p).poly.vertex (i + 1)) (Forcing.tagAngle W 0 + baseDir 3 + (cp p).θ) ∧
+      ∀ z ∈ segment ℝ ((placed p).poly.vertex i) ((placed p).poly.vertex (i + 1)),
+        ∃ x_loc y_loc : ℝ, (x_loc = 3001 ∨ x_loc = -3001) ∧
+          4049 ≤ y_loc ∧ y_loc ≤ W.height - 4049 ∧ z = (m p).toPlaneRigid.apply (c2p ⟨x_loc, y_loc⟩)) := by
+    rintro ⟨hpf, hparp, hsp_p⟩
+    obtain ⟨xp, yp, hxp, hyp1, hyp2, hap_eq⟩ := hsp_p a ha_p
+    rcases hdesc_q with ⟨dq, hdq⟩ | ⟨lq, uq, _, hparq, _⟩ | ⟨lq, uq, _, hparq, _⟩ | ⟨hqf, _, hsp_q⟩
+    · by_cases hqf : q = .frame
+      · subst hqf
+        have ha_void : a ∈ frameOpenVoid W := by rw [hap_eq]; exact spine_pt_mem_frameOpenVoid W hW hinside hcp_map hcp_θ p hpf hxp hyp1 hyp2
+        have ha_out : a ∈ Schoenflies.outside (framePoly W hW).poly.carrier := frameOpenVoid_subset_outside W hW ha_void
+        have ha_car : a ∈ (framePoly W hW).poly.carrier := by
+          have h1 : a ∈ (placed .frame).poly.carrier := Set.mem_iUnion.mpr ⟨j, ha_q⟩
+          rwa [hplaced_frame] at h1
+        have hcc := (framePoly W hW).poly.isSeparating_carrier.connectedComponentIn_eq_outside ha_out
+        have hmem_cc : a ∈ connectedComponentIn (framePoly W hW).poly.carrierᶜ a := by rw [hcc]; exact ha_out
+        exact (connectedComponentIn_subset _ _ hmem_cc) ha_car
+      · have ⟨hm, _, _⟩ := hsep (Nat.zero_le _) (pieceTagIdx_le W q) (hθ_le p) (hθ_le q) hparp hdq
+        have h0f : pieceTagIdx W .frame = 0 := rfl
+        rw [← h0f] at hm
+        exact hqf (pieceTagIdx_injective W hm).symm
+    · rw [hbase_ite] at hparq
+      have hmq : portTagIdx W lq ≤ 2 * W.pieceCount := by have := (portTagIdx_bounds W lq).2; omega
+      have ⟨hm, _, _⟩ := hsep (Nat.zero_le _) hmq (hθ_le p) (hout_δ_le q lq) hparp hparq
+      have hpos := (portTagIdx_bounds W lq).1; omega
+    · rw [hbase_ite] at hparq
+      have hmq : portTagIdx W lq ≤ 2 * W.pieceCount := by have := (portTagIdx_bounds W lq).2; omega
+      have ⟨hm, _, _⟩ := hsep (Nat.zero_le _) hmq (hθ_le p) (hθ_le q) hparp hparq
+      have hpos := (portTagIdx_bounds W lq).1; omega
+    · obtain ⟨xq, yq, hxq, hyq1, hyq2, haq_eq⟩ := hsp_q a ha_q
+      exact Set.disjoint_left.mp (hdisj p q hpq)
+        (spine_center_mem_polyInt W hW hcp_map hcp_θ hcp_shift p hpf hxp hyp1 hyp2 hap_eq)
+        (spine_center_mem_polyInt W hW hcp_map hcp_θ hcp_shift q hqf hxq hyq1 hyq2 haq_eq)
+  have hnot_spine_q : ¬ (q ≠ .frame ∧
+      EdgeParallel ((placed q).poly.vertex j) ((placed q).poly.vertex (j + 1)) (Forcing.tagAngle W 0 + baseDir 3 + (cp q).θ) ∧
+      ∀ z ∈ segment ℝ ((placed q).poly.vertex j) ((placed q).poly.vertex (j + 1)),
+        ∃ x_loc y_loc : ℝ, (x_loc = 3001 ∨ x_loc = -3001) ∧
+          4049 ≤ y_loc ∧ y_loc ≤ W.height - 4049 ∧ z = (m q).toPlaneRigid.apply (c2p ⟨x_loc, y_loc⟩)) := by
+    rintro ⟨hqf, hparq, hsp_q⟩
+    obtain ⟨xq, yq, hxq, hyq1, hyq2, haq_eq⟩ := hsp_q a ha_q
+    rcases hdesc_p with ⟨dp, hdp⟩ | ⟨lp, up, _, hparp, _⟩ | ⟨lp, up, _, hparp, _⟩ | hsp_p
+    · by_cases hpf : p = .frame
+      · subst hpf
+        have ha_void : a ∈ frameOpenVoid W := by rw [haq_eq]; exact spine_pt_mem_frameOpenVoid W hW hinside hcp_map hcp_θ q hqf hxq hyq1 hyq2
+        have ha_out : a ∈ Schoenflies.outside (framePoly W hW).poly.carrier := frameOpenVoid_subset_outside W hW ha_void
+        have ha_car : a ∈ (framePoly W hW).poly.carrier := by
+          have h1 : a ∈ (placed .frame).poly.carrier := Set.mem_iUnion.mpr ⟨i, ha_p⟩
+          rwa [hplaced_frame] at h1
+        have hcc := (framePoly W hW).poly.isSeparating_carrier.connectedComponentIn_eq_outside ha_out
+        have hmem_cc : a ∈ connectedComponentIn (framePoly W hW).poly.carrierᶜ a := by rw [hcc]; exact ha_out
+        exact (connectedComponentIn_subset _ _ hmem_cc) ha_car
+      · have ⟨hm, _, _⟩ := hsep (pieceTagIdx_le W p) (Nat.zero_le _) (hθ_le p) (hθ_le q) hdp hparq
+        have h0f : pieceTagIdx W .frame = 0 := rfl
+        rw [← h0f] at hm
+        exact hpf (pieceTagIdx_injective W hm)
+    · rw [hbase_ite] at hparp
+      have hmp : portTagIdx W lp ≤ 2 * W.pieceCount := by have := (portTagIdx_bounds W lp).2; omega
+      have ⟨hm, _, _⟩ := hsep hmp (Nat.zero_le _) (hout_δ_le p lp) (hθ_le q) hparp hparq
+      have hpos := (portTagIdx_bounds W lp).1; omega
+    · rw [hbase_ite] at hparp
+      have hmp : portTagIdx W lp ≤ 2 * W.pieceCount := by have := (portTagIdx_bounds W lp).2; omega
+      have ⟨hm, _, _⟩ := hsep hmp (Nat.zero_le _) (hθ_le p) (hθ_le q) hparp hparq
+      have hpos := (portTagIdx_bounds W lp).1; omega
+    · exact hnot_spine_p hsp_p
   -- Case split on the 3 × 3 combinations of edge types:
-  rcases hdesc_p with ⟨dp, hdp⟩ | ⟨lp, up, hhasp, hparp, gp, hpp, hcapsp, hup_p, hlo_p⟩ | ⟨lp, up, hhasp, hparp, gp, hpp, hcapsp, hup_p, hlo_p⟩
+  rcases hdesc_p with ⟨dp, hdp⟩ | ⟨lp, up, hhasp, hparp, gp, hpp, hcapsp, hup_p, hlo_p⟩ | ⟨lp, up, hhasp, hparp, gp, hpp, hcapsp, hup_p, hlo_p⟩ | hsp_p
   · -- `p` is a body edge: impossible against body, outPort, or inPort of `q ≠ p`!
-    rcases hdesc_q with ⟨dq, hdq⟩ | ⟨lq, uq, _, hparq, _⟩ | ⟨lq, uq, _, hparq, _⟩
+    rcases hdesc_q with ⟨dq, hdq⟩ | ⟨lq, uq, _, hparq, _⟩ | ⟨lq, uq, _, hparq, _⟩ | hsp_q
     · have ⟨hm, _, _⟩ := hsep (pieceTagIdx_le W p) (pieceTagIdx_le W q) (hθ_le p) (hθ_le q) hdp hdq
       exact absurd (pieceTagIdx_injective W hm) hpq
     · rw [hbase_ite] at hparq
@@ -14415,10 +14377,11 @@ private lemma classify_contact_vport (W : PairedReturnWord) (hW : PairedDataSett
       have hmq : portTagIdx W lq ≤ 2 * W.pieceCount := by have := (portTagIdx_bounds W lq).2; omega
       have ⟨hm, _, _⟩ := hsep (pieceTagIdx_le W p) hmq (hθ_le p) (hθ_le q) hdp hparq
       exact absurd hm (pieceTagIdx_ne_portTagIdx W p lq)
+    · exact absurd hsp_q hnot_spine_q
   · -- `p` is an output port `(lp, up)`:
     rw [hbase_ite] at hparp
     have hmp : portTagIdx W lp ≤ 2 * W.pieceCount := by have := (portTagIdx_bounds W lp).2; omega
-    rcases hdesc_q with ⟨dq, hdq⟩ | ⟨lq, uq, hhasq, hparq, gq, hpq_a, hcapsq, hup_q, hlo_q⟩ | ⟨lq, uq, hhasq, hparq, gq, hpq_a, hcapsq, hup_q, hlo_q⟩
+    rcases hdesc_q with ⟨dq, hdq⟩ | ⟨lq, uq, hhasq, hparq, gq, hpq_a, hcapsq, hup_q, hlo_q⟩ | ⟨lq, uq, hhasq, hparq, gq, hpq_a, hcapsq, hup_q, hlo_q⟩ | hsp_q
     · have ⟨hm, _, _⟩ := hsep hmp (pieceTagIdx_le W q) (hout_δ_le p lp) (hθ_le q) hparp hdq
       exact absurd hm.symm (pieceTagIdx_ne_portTagIdx W q lp)
     · -- Both output ports: same label, same flank, same cls, same global frame → contradiction!
@@ -14525,10 +14488,11 @@ private lemma classify_contact_vport (W : PairedReturnWord) (hW : PairedDataSett
       refine ⟨hcls, Or.inl ⟨lp, starRingEnd ℂ F * (((m q).t + (m q).r * (inPortApexQ W q lp).toComplex) -
           ((m p).t + (m p).r * (outPortApexQ W p lp).toComplex)), hhasp, hhasq, hr_eq, hsc.1, hsc.2, ?_⟩⟩
       rw [← mul_assoc, Complex.mul_conj, Complex.normSq_eq_norm_sq, hF_norm]; norm_num
+    · exact absurd hsp_q hnot_spine_q
   · -- `p` is an input port `(lp, up)`:
     rw [hbase_ite] at hparp
     have hmp : portTagIdx W lp ≤ 2 * W.pieceCount := by have := (portTagIdx_bounds W lp).2; omega
-    rcases hdesc_q with ⟨dq, hdq⟩ | ⟨lq, uq, hhasq, hparq, gq, hpq_a, hcapsq, hup_q, hlo_q⟩ | ⟨lq, uq, hhasq, hparq, gq, hpq_a, hcapsq, hup_q, hlo_q⟩
+    rcases hdesc_q with ⟨dq, hdq⟩ | ⟨lq, uq, hhasq, hparq, gq, hpq_a, hcapsq, hup_q, hlo_q⟩ | ⟨lq, uq, hhasq, hparq, gq, hpq_a, hcapsq, hup_q, hlo_q⟩ | hsp_q
     · have ⟨hm, _, _⟩ := hsep hmp (pieceTagIdx_le W q) (hθ_le p) (hθ_le q) hparp hdq
       exact absurd hm.symm (pieceTagIdx_ne_portTagIdx W q lp)
     · -- `p` is input port, `q` is output port → `IsVPortJoint W m q p`!
@@ -14634,6 +14598,8 @@ private lemma classify_contact_vport (W : PairedReturnWord) (hW : PairedDataSett
       · obtain ⟨h1p, h2p⟩ := hup_p rfl; obtain ⟨h1q, h2q⟩ := hup_q rfl
         exact same_polarity_cap_disjoint_absurd VPort.protoInUpper hpp hpq_a (hdisj p q hpq)
           hcapsp.1 hcapsq.1 hfr (x := a) (by rw [h1p, h2p] at ha_p; exact ha_p) (by rw [h1q, h2q] at ha_q; exact ha_q)
+    · exact absurd hsp_q hnot_spine_q
+  · exact absurd hsp_p hnot_spine_p
 
 /-! ### Block 7.4: Chain Assembly, Terminal Uprightness, and Final Soundness (`pairedWordToConn_iff`) -/
 
@@ -14927,7 +14893,7 @@ theorem pairedWordToConn_sound (W : PairedReturnWord) (hW : PairedDataSetting W)
     induction hconn p with
     | refl => exact Relation.ReflTransGen.refl
     | tail _ hstep ih =>
-      have hcl := classify_contact_vport W hW m hm_frame_id hdisj cp hcp_frame hcp_map hcp_r hcp_θ hcp_shift hstep.1 hstep.2
+      have hcl := classify_contact_vport W hW m hm_frame_id hdisj hinside cp hcp_frame hcp_map hcp_r hcp_θ hcp_shift hstep.1 hstep.2
       exact Relation.ReflTransGen.tail ih hcl.2
   -- All pieces are upright by induction along `hconn`:
   have hall_up : ∀ p : Forcing.PieceId W, (cp p).cls = .upright := by
@@ -14935,7 +14901,7 @@ theorem pairedWordToConn_sound (W : PairedReturnWord) (hW : PairedDataSetting W)
     induction hconn p with
     | refl => rw [hcp_frame]
     | tail _ hstep ih =>
-      have hcl := classify_contact_vport W hW m hm_frame_id hdisj cp hcp_frame hcp_map hcp_r hcp_θ hcp_shift hstep.1 hstep.2
+      have hcl := classify_contact_vport W hW m hm_frame_id hdisj hinside cp hcp_frame hcp_map hcp_r hcp_θ hcp_shift hstep.1 hstep.2
       rw [← hcl.1, ih]
   have hY_step : ∀ u v, E u v → |(cp v).Y - ((cp u).Y + W.height)| < 50 := fun u v huv =>
     isVPortJoint_height_step W hW hm_frame hcp_frame hcp_map hcp_r hcp_θ (hall_up u) (hall_up v) huv

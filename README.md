@@ -17,10 +17,12 @@ To audit the statements of the main theorems, a third party only needs to read f
    - `ConnLean.conn_le_plletr_tm : PolyTimeTMReduction encodeConn encodePLLETRStd CONN.Accepted PLLETR.Accepted` (upper bound)
    - `ConnLean.plletr_le_conn_tm : PolyTimeTMReduction encodePLLETRStd encodeConn PLLETR.Accepted CONN.Accepted` (lower bound)
    - `ConnLean.theorem_1_5_tm : PolyTimeTMEquiv encodeConn encodePLLETRStd CONN.Accepted PLLETR.Accepted` (main equivalence $\mathrm{CONN} \equiv_m \mathrm{PLL\text{-}ETR}$, unconditional over all instances)
+   - `ConnLean.theorem_1_5_tm_moreover`: vertex-count & piece-count bounds of Theorem 3 (`plletr_le_conn_tm` outputs one frame with $O(P^2)$ vertices and $P$ non-frame polygons of at most `560` vertices each—in fact at most `104`—with $P$ polynomial in `(encodePLLETRStd X).length`)
 4. [`ConnLean/Main.lean`](ConnLean/Main.lean): computable polynomial-size versions of the main theorem and consequences (zero `noncomputable`)
    - `ConnLean.conn_le_plletr : PolyManyOne CONN.Accepted PLLETR.Accepted`
    - `ConnLean.plletr_le_conn : PolyManyOne PLLETR.Accepted CONN.Accepted`
    - `ConnLean.theorem_1_5 : PolyManyOneEquiv CONN.Accepted PLLETR.Accepted`
+   - `ConnLean.theorem_3_moreover` (`plletrToConn_frame_vertex_count`, `plletrToConn_nonframe_vertex_count`, `plletrToConn_piece_count_poly`)
    - `ConnLean.planarSqrtSum_le_conn : PolyManyOne PlanarSqrtSum.Accepted CONN.Accepted`
    - `ConnLean.sat_le_conn : PolyManyOne CNF.Satisfiable CONN.Accepted`
 
@@ -36,6 +38,8 @@ Axiom audit:
 lake env lean --stdin <<'EOF'
 import ConnLean
 #print axioms ConnLean.theorem_1_5_tm
+#print axioms ConnLean.theorem_1_5_tm_moreover
+#print axioms ConnLean.theorem_3_moreover
 #print axioms ConnLean.conn_le_plletr_tm
 #print axioms ConnLean.plletr_le_conn_tm
 #print axioms ConnLean.theorem_1_5
@@ -46,7 +50,7 @@ import ConnLean
 EOF
 ```
 
-## Module Overview (37 files, 111,555 lines)
+## Module Overview (38 files, 111,471 lines)
 
 | Module | Lines | Role | Key definitions / theorems |
 |---|---:|---|---|
@@ -65,10 +69,11 @@ EOF
 | [`ConnLean/VPort.lean`](ConnLean/VPort.lean) | 2,581 | Local V-port prototype and sliding cone | 7-gon V-port prototype, rational support tuning, `inward_disk_property` |
 | [`ConnLean/Toolkit.lean`](ConnLean/Toolkit.lean) | 913 | Tagged octagons, collars, confinement, clearances | Tagged octagons, slab certificates, component contract, radial confinement, canonical clearances |
 | [`ConnLean/Forcing.lean`](ConnLean/Forcing.lean) | 2,021 | Chain, cut, terminal forcing, soundness/completeness | `Forcing.lemma_6_1_one_chain`, `lemma_6_2_cut_count`, `lemma_6_3_terminal_upright`, `lemma_6_4_soundness`, `lemma_6_4_completeness` |
-| [`ConnLean/LowerPolygons.lean`](ConnLean/LowerPolygons.lean) | 12,262 | Concrete rational simple polygon construction | `framePoly`, `cardPoly`, `pairedWordToConn`, `pairedWordToConn_size_bound` |
-| [`ConnLean/LowerAssembly.lean`](ConnLean/LowerAssembly.lean) | 15,311 | Lower-bound completeness and soundness glue | `pairedWordToConn_complete`, `pairedWordToConn_sound`, `pairedWordToConn_iff` |
+| [`ConnLean/FramePoly.lean`](ConnLean/FramePoly.lean) | 4,701 | Toothed frame polygon ($O(P^2)$ vertices) | `framePoly`, `framePoly_bitSize`, `framePoly_vertex_count_le`, `frameOpenVoid_subset_outside` |
+| [`ConnLean/LowerPolygons.lean`](ConnLean/LowerPolygons.lean) | 7,390 | Collar–spine–collar non-frame polygons ($\le 104 \le 560$ vertices) | `cardPoly`, `cardVertCount_le_104`, `cardPoly_vertex_count_le_560`, `pairedWordToConn`, `pairedWordToConn_size_bound` |
+| [`ConnLean/LowerAssembly.lean`](ConnLean/LowerAssembly.lean) | 15,282 | Lower-bound completeness and soundness glue (incl. spine contact exclusion) | `pairedWordToConn_complete`, `pairedWordToConn_sound`, `pairedWordToConn_iff` |
 | [`ConnLean/Consequences.lean`](ConnLean/Consequences.lean) | 4,600 | Complexity consequences and restricted settings | `cor_planarSqrtSum_le_PLLETR`, `lem_signed_posslp`, `thm_translations_three_partition`, `thm_convex_pieces` |
-| [`ConnLean/Main.lean`](ConnLean/Main.lean) | 134 | Main theorem integration (polynomial-size) | `conn_le_plletr`, `plletr_le_conn`, `theorem_1_5`, `planarSqrtSum_le_conn`, `sat_le_conn` |
+| [`ConnLean/Main.lean`](ConnLean/Main.lean) | 182 | Main theorem integration (polynomial-size + Theorem 3 bounds) | `conn_le_plletr`, `plletr_le_conn`, `theorem_1_5`, `theorem_3_moreover`, `planarSqrtSum_le_conn`, `sat_le_conn` |
 | [`ConnLean/Encoding.lean`](ConnLean/Encoding.lean) | 226 | `TM2` encodings and TCB reduction types | `encodeConn`, `encodePLLETR`, `PolyTimeTMReduction`, `PolyTimeTMEquiv` |
 | [`ConnLean/TM2Core.lean`](ConnLean/TM2Core.lean) | 3,520 | FP closure infrastructure on Mathlib `FinTM2` | `PolyTM`, `HasPolySplitter`, `PolyTM.comp`, `PolyTM.ite`, `PolyTM.iter` |
 | [`ConnLean/TM2Std.lean`](ConnLean/TM2Std.lean) | 2,761 | `PolyTM` standard library | `Nat`/`Int`/`Rat`/`GaussianRat`/`List` operations, `natLoop_on`, `listFoldl_on` |
@@ -84,6 +89,6 @@ EOF
 | [`ConnLean/TM2Upper.lean`](ConnLean/TM2Upper.lean) | 531 | Upper-bound `PolyTM` integration | `connToRowSystemPoly_polyTM`, `connToPLLETRPoly_normalize_polyTM` |
 | [`ConnLean/TM2NormalForm.lean`](ConnLean/TM2NormalForm.lean) | 11,162 | Lower-bound algebraic `PolyTM` | `compileWeakRowSystem_polyTM_of_bound`, RPN/polynomial/exact-zero circuits |
 | [`ConnLean/TM2LowerAlg.lean`](ConnLean/TM2LowerAlg.lean) | 3,676 | Lower-bound algebraic `PolyTM` integration | `encodePLLETRStd`, `toWeakRowSystem_polyTM_std`, `plletrToPairedWord_polyTM_std` |
-| [`ConnLean/TM2LowerGeom.lean`](ConnLean/TM2LowerGeom.lean) | 1,972 | Lower-bound geometric `PolyTM` | `pairedWordToConn_polyTM` |
-| [`ConnLean/TM2Main.lean`](ConnLean/TM2Main.lean) | 247 | Main theorem integration (`TM2ComputableInPolyTime`) | `conn_le_plletr_tm`, `plletr_le_conn_tm`, `theorem_1_5_tm` |
+| [`ConnLean/TM2LowerGeom.lean`](ConnLean/TM2LowerGeom.lean) | 1,965 | Lower-bound geometric `PolyTM` (collar–spine) | `pairedWordToConn_polyTM` |
+| [`ConnLean/TM2Main.lean`](ConnLean/TM2Main.lean) | 337 | Main theorem integration (`TM2ComputableInPolyTime` + Theorem 3 bounds) | `conn_le_plletr_tm`, `plletr_le_conn_tm`, `theorem_1_5_tm`, `theorem_1_5_tm_moreover` |
 | [`ConnLean.lean`](ConnLean.lean) | 2 | Root module | `import ConnLean.Main`, `import ConnLean.TM2Main` |

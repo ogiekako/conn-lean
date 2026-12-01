@@ -891,27 +891,15 @@ private lemma polyTM_uR_ev :
     PolyTM (encProd encGaussianRat encNat) encRat (fun p => uR_ev p.1 p.2) :=
   PolyTM.of_eq (fun _ => rfl) (PolyTM.comp polyTM_slabU (polyTM_ratAddC (300198 / 100)))
 
-private lemma polyTM_uR_od :
-    PolyTM (encProd encGaussianRat encNat) encRat (fun p => uR_od p.1 p.2) :=
-  PolyTM.of_eq (fun _ => rfl) (PolyTM.comp polyTM_slabU (polyTM_ratAddC (300098 / 100)))
-
 private lemma polyTM_uL_ev :
     PolyTM (encProd encGaussianRat encNat) encRat (fun p => uL_ev p.1 p.2) :=
   PolyTM.of_eq (fun _ => rfl) (PolyTM.comp polyTM_slabU (polyTM_ratSubC (300198 / 100)))
-
-private lemma polyTM_uL_od :
-    PolyTM (encProd encGaussianRat encNat) encRat (fun p => uL_od p.1 p.2) :=
-  PolyTM.of_eq (fun _ => rfl) (PolyTM.comp polyTM_slabU (polyTM_ratSubC (300098 / 100)))
 
 private lemma polyTM_vBot0 : PolyTM encGaussianRat encRat vBot0 :=
   PolyTM.of_eq (fun _ => rfl)
     (PolyTM.comp
       (PolyTM.comp₂ (PolyTM.id encGaussianRat) (PolyTM.const _ encNat 0) polyTM_slabV)
       (polyTM_ratSubC (193198 / 100)))
-
-private lemma polyTM_vBotEv :
-    PolyTM (encProd encGaussianRat encNat) encRat (fun p => vBotEv p.1 p.2) :=
-  PolyTM.of_eq (fun _ => rfl) (PolyTM.comp polyTM_slabV (polyTM_ratSubC 2000))
 
 private lemma polyTM_vTopEv :
     PolyTM (encProd encGaussianRat encNat) encRat (fun p => vTopEv p.1 p.2) :=
@@ -927,6 +915,56 @@ private lemma polyTM_vTopLast : PolyTM encCardSpec encRat vTopLast :=
         (PolyTM.const encCardSpec encRat (201798 / 100))
         (PolyTM.const encCardSpec encRat (197798 / 100)))
       PolyTM.ratAdd)
+
+private lemma polyTM_vBotTop : PolyTM encCardSpec encRat vBotTop :=
+  PolyTM.of_eq (fun _ => rfl)
+    (PolyTM.comp
+      (PolyTM.comp₂ polyTM_cardG
+        (PolyTM.comp (PolyTM.comp polyTM_cardM (polyTM_natMulC 2)) (polyTM_natSubC 1))
+        polyTM_slabV)
+      (polyTM_ratSubC 2050))
+
+private lemma polyTM_spineBR : PolyTM encGaussianRat encGaussianRat spineBR := by
+  have hnum := PolyTM.comp₂ (PolyTM.const encGaussianRat encRat 2050)
+    (PolyTM.comp polyTM_gRatIm (polyTM_ratMulC 3001)) PolyTM.ratAdd
+  have hdiv := PolyTM.comp₂ hnum polyTM_gRatRe PolyTM.ratDiv
+  have hy := PolyTM.comp₂ (PolyTM.const encGaussianRat encRat 2000) hdiv PolyTM.ratAdd
+  exact PolyTM.of_eq (fun _ => rfl)
+    (PolyTM.comp₂ (PolyTM.const encGaussianRat encRat 3001) hy polyTM_gRatMk)
+
+private lemma polyTM_spineBL : PolyTM encGaussianRat encGaussianRat spineBL := by
+  have hnum := PolyTM.comp₂ (PolyTM.const encGaussianRat encRat 2050)
+    (PolyTM.comp polyTM_gRatIm (polyTM_ratMulC 3001)) PolyTM.ratSub
+  have hdiv := PolyTM.comp₂ hnum polyTM_gRatRe PolyTM.ratDiv
+  have hy := PolyTM.comp₂ (PolyTM.const encGaussianRat encRat 2000) hdiv PolyTM.ratAdd
+  exact PolyTM.of_eq (fun _ => rfl)
+    (PolyTM.comp₂ (PolyTM.const encGaussianRat encRat (-3001)) hy polyTM_gRatMk)
+
+private lemma polyTM_spineTR : PolyTM encCardSpec encGaussianRat spineTR := by
+  have hMq := PolyTM.comp polyTM_cardM polyTM_ratOfNat
+  have h2Mm1 := PolyTM.comp (PolyTM.comp hMq (polyTM_ratMulC 2)) (polyTM_ratSubC 1)
+  have hbase := PolyTM.comp (PolyTM.comp h2Mm1 (polyTM_ratMulC 4000)) (polyTM_ratAddC 2000)
+  have hre := PolyTM.comp polyTM_cardG polyTM_gRatRe
+  have him := PolyTM.comp polyTM_cardG polyTM_gRatIm
+  have hnum := PolyTM.comp₂ (PolyTM.const encCardSpec encRat (-2050))
+    (PolyTM.comp him (polyTM_ratMulC 3001)) PolyTM.ratAdd
+  have hdiv := PolyTM.comp₂ hnum hre PolyTM.ratDiv
+  have hy := PolyTM.comp₂ hbase hdiv PolyTM.ratAdd
+  exact PolyTM.of_eq (fun _ => rfl)
+    (PolyTM.comp₂ (PolyTM.const encCardSpec encRat 3001) hy polyTM_gRatMk)
+
+private lemma polyTM_spineTL : PolyTM encCardSpec encGaussianRat spineTL := by
+  have hMq := PolyTM.comp polyTM_cardM polyTM_ratOfNat
+  have h2Mm1 := PolyTM.comp (PolyTM.comp hMq (polyTM_ratMulC 2)) (polyTM_ratSubC 1)
+  have hbase := PolyTM.comp (PolyTM.comp h2Mm1 (polyTM_ratMulC 4000)) (polyTM_ratAddC 2000)
+  have hre := PolyTM.comp polyTM_cardG polyTM_gRatRe
+  have him := PolyTM.comp polyTM_cardG polyTM_gRatIm
+  have hnum := PolyTM.comp₂ (PolyTM.const encCardSpec encRat (-2050))
+    (PolyTM.comp him (polyTM_ratMulC 3001)) PolyTM.ratSub
+  have hdiv := PolyTM.comp₂ hnum hre PolyTM.ratDiv
+  have hy := PolyTM.comp₂ hbase hdiv PolyTM.ratAdd
+  exact PolyTM.of_eq (fun _ => rfl)
+    (PolyTM.comp₂ (PolyTM.const encCardSpec encRat (-3001)) hy polyTM_gRatMk)
 
 private def rightProbeVertList (g : GaussianRat) (tipX h : ℚ) : List GaussianRat :=
   let uTip := gCoordU g ⟨tipX, h⟩
@@ -1105,74 +1143,14 @@ private lemma polyTM_inPortVertList :
     polyTM_listCons_of (polyTM_gPt_of hg huR (PolyTM.comp hvp (polyTM_ratSubC (19978 / 1000)))) <|
     polyTM_listSing_of (polyTM_gPt_of hg huR hvBot)
 
-private def block1VertList (g : GaussianRat) (m : ℕ) : List GaussianRat :=
-  [gPt g (uR_od g (2 * m - 1)) (vBotEv g (2 * m)),
-   gPt g (uR_ev g (2 * m) - 2 / 1000) (vBotEv g (2 * m)),
-   gPt g (uR_ev g (2 * m)) (vBotEv g (2 * m) + 2 / 1000),
-   gPt g (uR_ev g (2 * m)) (vTopEv g (2 * m) - 2 / 1000),
-   gPt g (uR_ev g (2 * m) - 2 / 1000) (vTopEv g (2 * m)),
-   gPt g (uR_od g (2 * m + 1)) (vTopEv g (2 * m))]
-
-private lemma polyTM_block1VertList :
-    PolyTM (encProd encGaussianRat encNat) (encList encGaussianRat)
-      (fun p => block1VertList p.1 p.2) := by
-  have hg : PolyTM (encProd encGaussianRat encNat) encGaussianRat Prod.fst := PolyTM.fst
-  have h2m : PolyTM (encProd encGaussianRat encNat) encNat (fun p => 2 * p.2) :=
-    PolyTM.comp PolyTM.snd (polyTM_natMulC 2)
-  have h2mM1 := PolyTM.comp h2m (polyTM_natSubC 1)
-  have h2mP1 := PolyTM.comp h2m (polyTM_natAddC 1)
-  have huOdM := PolyTM.comp₂ hg h2mM1 polyTM_uR_od
-  have huOdP := PolyTM.comp₂ hg h2mP1 polyTM_uR_od
-  have huEv := PolyTM.comp₂ hg h2m polyTM_uR_ev
-  have hvBot := PolyTM.comp₂ hg h2m polyTM_vBotEv
-  have hvTop := PolyTM.comp₂ hg h2m polyTM_vTopEv
-  exact PolyTM.of_eq (fun _ => rfl) <|
-    polyTM_listCons_of (polyTM_gPt_of hg huOdM hvBot) <|
-    polyTM_listCons_of (polyTM_gPt_of hg (PolyTM.comp huEv (polyTM_ratSubC (2 / 1000))) hvBot) <|
-    polyTM_listCons_of (polyTM_gPt_of hg huEv (PolyTM.comp hvBot (polyTM_ratAddC (2 / 1000)))) <|
-    polyTM_listCons_of (polyTM_gPt_of hg huEv (PolyTM.comp hvTop (polyTM_ratSubC (2 / 1000)))) <|
-    polyTM_listCons_of (polyTM_gPt_of hg (PolyTM.comp huEv (polyTM_ratSubC (2 / 1000))) hvTop) <|
-    polyTM_listSing_of (polyTM_gPt_of hg huOdP hvTop)
-
-private def block3VertList (g : GaussianRat) (m : ℕ) : List GaussianRat :=
-  [gPt g (uL_od g (2 * m + 1)) (vTopEv g (2 * m)),
-   gPt g (uL_ev g (2 * m) + 2 / 1000) (vTopEv g (2 * m)),
-   gPt g (uL_ev g (2 * m)) (vTopEv g (2 * m) - 2 / 1000),
-   gPt g (uL_ev g (2 * m)) (vBotEv g (2 * m) + 2 / 1000),
-   gPt g (uL_ev g (2 * m) + 2 / 1000) (vBotEv g (2 * m)),
-   gPt g (uL_od g (2 * m - 1)) (vBotEv g (2 * m))]
-
-private lemma polyTM_block3VertList :
-    PolyTM (encProd encGaussianRat encNat) (encList encGaussianRat)
-      (fun p => block3VertList p.1 p.2) := by
-  have hg : PolyTM (encProd encGaussianRat encNat) encGaussianRat Prod.fst := PolyTM.fst
-  have h2m : PolyTM (encProd encGaussianRat encNat) encNat (fun p => 2 * p.2) :=
-    PolyTM.comp PolyTM.snd (polyTM_natMulC 2)
-  have h2mM1 := PolyTM.comp h2m (polyTM_natSubC 1)
-  have h2mP1 := PolyTM.comp h2m (polyTM_natAddC 1)
-  have huOdM := PolyTM.comp₂ hg h2mM1 polyTM_uL_od
-  have huOdP := PolyTM.comp₂ hg h2mP1 polyTM_uL_od
-  have huEv := PolyTM.comp₂ hg h2m polyTM_uL_ev
-  have hvBot := PolyTM.comp₂ hg h2m polyTM_vBotEv
-  have hvTop := PolyTM.comp₂ hg h2m polyTM_vTopEv
-  exact PolyTM.of_eq (fun _ => rfl) <|
-    polyTM_listCons_of (polyTM_gPt_of hg huOdP hvTop) <|
-    polyTM_listCons_of (polyTM_gPt_of hg (PolyTM.comp huEv (polyTM_ratAddC (2 / 1000))) hvTop) <|
-    polyTM_listCons_of (polyTM_gPt_of hg huEv (PolyTM.comp hvTop (polyTM_ratSubC (2 / 1000)))) <|
-    polyTM_listCons_of (polyTM_gPt_of hg huEv (PolyTM.comp hvBot (polyTM_ratAddC (2 / 1000)))) <|
-    polyTM_listCons_of (polyTM_gPt_of hg (PolyTM.comp huEv (polyTM_ratAddC (2 / 1000))) hvBot) <|
-    polyTM_listSing_of (polyTM_gPt_of hg huOdM hvBot)
-
 private lemma polyTM_cardB0 : PolyTM encCardSpec encNat cardB0 := by
   have hlen := polyTM_comp polyTM_cardRightProbes (PolyTM.listLen splitEncRat)
   have h5 := PolyTM.comp₂ (PolyTM.const _ encNat 5) hlen PolyTM.natMul
   exact PolyTM.of_eq (fun S => by rw [cardB0])
     (PolyTM.comp₂ (PolyTM.const _ encNat 5) h5 PolyTM.natAdd)
 
-private lemma polyTM_cardB1 : PolyTM encCardSpec encNat cardB1 := by
-  have hm := PolyTM.comp₂ polyTM_cardM (PolyTM.const _ encNat 1) PolyTM.natSub
-  exact PolyTM.of_eq (fun S => by rw [cardB1])
-    (PolyTM.comp₂ (PolyTM.const _ encNat 6) hm PolyTM.natMul)
+private lemma polyTM_cardB1 : PolyTM encCardSpec encNat cardB1 :=
+  PolyTM.of_eq (fun _ => rfl) (PolyTM.const encCardSpec encNat 3)
 
 private lemma polyTM_cardB2 : PolyTM encCardSpec encNat cardB2 := by
   have hlen := polyTM_comp polyTM_cardOutPorts (PolyTM.listLen splitEncCardPortSpec)
@@ -1180,10 +1158,8 @@ private lemma polyTM_cardB2 : PolyTM encCardSpec encNat cardB2 := by
   exact PolyTM.of_eq (fun S => by rw [cardB2])
     (PolyTM.comp₂ (PolyTM.const _ encNat 4) h16 PolyTM.natAdd)
 
-private lemma polyTM_cardB3 : PolyTM encCardSpec encNat cardB3 := by
-  have hm := PolyTM.comp₂ polyTM_cardM (PolyTM.const _ encNat 1) PolyTM.natSub
-  exact PolyTM.of_eq (fun S => by rw [cardB3])
-    (PolyTM.comp₂ (PolyTM.const _ encNat 6) hm PolyTM.natMul)
+private lemma polyTM_cardB3 : PolyTM encCardSpec encNat cardB3 :=
+  PolyTM.of_eq (fun _ => rfl) (PolyTM.const encCardSpec encNat 3)
 
 private lemma polyTM_cardB4 : PolyTM encCardSpec encNat cardB4 := by
   have hlen := polyTM_comp polyTM_cardLeftProbes (PolyTM.listLen splitEncRat)
@@ -1220,29 +1196,35 @@ private def cardVertBlock0 (S : CardSpec) (idx : ℕ) : GaussianRat :=
     (rightProbeVertList g S.rightProbeX h).getD (k % 5) 0
   else if idx = 2 + 5 * S.rightProbes.length then gPt g (uR_ev g 0) (vTopEv g 0 - 2 / 1000)
   else if idx = 3 + 5 * S.rightProbes.length then gPt g (uR_ev g 0 - 2 / 1000) (vTopEv g 0)
-  else gPt g (uR_od g 1) (vTopEv g 0)
+  else spineBR g
 
 private def cardVertBlock1 (S : CardSpec) (k : ℕ) : GaussianRat :=
-  (block1VertList S.g (1 + k / 6)).getD (k % 6) 0
+  let g := S.g
+  if k = 0 then spineTR S
+  else if k = 1 then gPt g (uR_ev g (2 * S.M - 1) - 2 / 1000) (vBotTop S)
+  else gPt g (uR_ev g (2 * S.M - 1)) (vBotTop S + 2 / 1000)
 
 private def cardVertBlock2 (S : CardSpec) (k : ℕ) : GaussianRat :=
   let g := S.g
   let vt := vTopLast S
-  if k = 0 then gPt g (uR_od g (2 * S.M - 1)) (vt - 2 / 1000)
-  else if k = 1 then gPt g (uR_od g (2 * S.M - 1) - 2 / 1000) vt
+  if k = 0 then gPt g (uR_ev g (2 * S.M - 1)) (vt - 2 / 1000)
+  else if k = 1 then gPt g (uR_ev g (2 * S.M - 1) - 2 / 1000) vt
   else if k < 2 + 16 * S.outPorts.length then
     let j := k - 2
     let pt := S.outPorts.getD (j / 16) dummyPort
     (outPortVertList g vt pt).getD (j % 16) 0
-  else if k = 2 + 16 * S.outPorts.length then gPt g (uL_od g (2 * S.M - 1) + 2 / 1000) vt
-  else gPt g (uL_od g (2 * S.M - 1)) (vt - 2 / 1000)
+  else if k = 2 + 16 * S.outPorts.length then gPt g (uL_ev g (2 * S.M - 1) + 2 / 1000) vt
+  else gPt g (uL_ev g (2 * S.M - 1)) (vt - 2 / 1000)
 
 private def cardVertBlock3 (S : CardSpec) (k : ℕ) : GaussianRat :=
-  (block3VertList S.g (S.M - 1 - k / 6)).getD (k % 6) 0
+  let g := S.g
+  if k = 0 then gPt g (uL_ev g (2 * S.M - 1)) (vBotTop S + 2 / 1000)
+  else if k = 1 then gPt g (uL_ev g (2 * S.M - 1) + 2 / 1000) (vBotTop S)
+  else spineTL S
 
 private def cardVertBlock4 (S : CardSpec) (k : ℕ) : GaussianRat :=
   let g := S.g
-  if k = 0 then gPt g (uL_od g 1) (vTopEv g 0)
+  if k = 0 then spineBL g
   else if k = 1 then gPt g (uL_ev g 0 + 2 / 1000) (vTopEv g 0)
   else if k = 2 then gPt g (uL_ev g 0) (vTopEv g 0 - 2 / 1000)
   else if k < 3 + 5 * S.leftProbes.length then
@@ -1275,7 +1257,6 @@ private lemma polyTM_cardVertBlock0 :
   have hidx : PolyTM (encProd encCardSpec encNat) encNat Prod.snd := PolyTM.snd
   have hg := polyTM_comp hS polyTM_cardG
   have huR0 := PolyTM.comp₂ hg (PolyTM.const _ encNat 0) polyTM_uR_ev
-  have huR1 := PolyTM.comp₂ hg (PolyTM.const _ encNat 1) polyTM_uR_od
   have hvB0 := polyTM_comp hg polyTM_vBot0
   have hvT0 := PolyTM.comp₂ hg (PolyTM.const _ encNat 0) polyTM_vTopEv
   have hrp := polyTM_comp hS polyTM_cardRightProbes
@@ -1299,7 +1280,7 @@ private lemma polyTM_cardVertBlock0 :
     (PolyTM.listGetD splitEncGaussianRat 0)
   have hb3 := polyTM_gPt_of hg huR0 (polyTM_comp hvT0 (polyTM_ratSubC (2 / 1000)))
   have hb4 := polyTM_gPt_of hg (polyTM_comp huR0 (polyTM_ratSubC (2 / 1000))) hvT0
-  have hb5 := polyTM_gPt_of hg huR1 hvT0
+  have hb5 := polyTM_comp hg polyTM_spineBR
   refine PolyTM.of_eq (fun p => ?_)
     (PolyTM.ite hc0 hb0 (PolyTM.ite hc1 hb1 (PolyTM.ite hc2 hb2 (PolyTM.ite hc3 hb3 (PolyTM.ite hc4 hb4 hb5)))))
   rw [cardVertBlock0]
@@ -1317,13 +1298,26 @@ private lemma polyTM_cardVertBlock0 :
 
 private lemma polyTM_cardVertBlock1 :
     PolyTM (encProd encCardSpec encNat) encGaussianRat (fun p => cardVertBlock1 p.1 p.2) := by
-  have hg := polyTM_comp (PolyTM.fst (eb := encCardSpec) (ec := encNat)) polyTM_cardG
+  have hS : PolyTM (encProd encCardSpec encNat) encCardSpec Prod.fst := PolyTM.fst
   have hk : PolyTM (encProd encCardSpec encNat) encNat Prod.snd := PolyTM.snd
-  have hm := PolyTM.comp₂ (PolyTM.const _ encNat 1) (polyTM_comp hk (polyTM_natDivC 6)) PolyTM.natAdd
-  exact PolyTM.of_eq (fun p => by rw [cardVertBlock1])
-    (PolyTM.comp₂ (PolyTM.comp₂ hg hm polyTM_block1VertList)
-      (polyTM_comp hk (polyTM_natModC 6))
-      (PolyTM.listGetD splitEncGaussianRat 0))
+  have hg := polyTM_comp hS polyTM_cardG
+  have hM := polyTM_comp hS polyTM_cardM
+  have h2Mm1 := PolyTM.comp₂ (PolyTM.comp₂ (PolyTM.const _ encNat 2) hM PolyTM.natMul)
+    (PolyTM.const _ encNat 1) PolyTM.natSub
+  have huR := PolyTM.comp₂ hg h2Mm1 polyTM_uR_ev
+  have hvB := polyTM_comp hS polyTM_vBotTop
+  have hc0 := PolyTM.comp₂ hk (PolyTM.const _ encNat 0) PolyTM.natBeq
+  have hc1 := PolyTM.comp₂ hk (PolyTM.const _ encNat 1) PolyTM.natBeq
+  have hb0 := polyTM_comp hS polyTM_spineTR
+  have hb1 := polyTM_gPt_of hg (polyTM_comp huR (polyTM_ratSubC (2 / 1000))) hvB
+  have hb2 := polyTM_gPt_of hg huR (polyTM_comp hvB (polyTM_ratAddC (2 / 1000)))
+  refine PolyTM.of_eq (fun p => ?_) (PolyTM.ite hc0 hb0 (PolyTM.ite hc1 hb1 hb2))
+  rw [cardVertBlock1]
+  by_cases h0 : p.2 = 0
+  · simp [h0]
+  · by_cases h1 : p.2 = 1
+    · simp [h1]
+    · simp [h0, h1]
 
 private lemma polyTM_cardVertBlock2 :
     PolyTM (encProd encCardSpec encNat) encGaussianRat (fun p => cardVertBlock2 p.1 p.2) := by
@@ -1334,8 +1328,8 @@ private lemma polyTM_cardVertBlock2 :
   have h2Mm1 := PolyTM.comp₂ (PolyTM.comp₂ (PolyTM.const _ encNat 2) hM PolyTM.natMul)
     (PolyTM.const _ encNat 1) PolyTM.natSub
   have hvt := polyTM_comp hS polyTM_vTopLast
-  have huR := PolyTM.comp₂ hg h2Mm1 polyTM_uR_od
-  have huL := PolyTM.comp₂ hg h2Mm1 polyTM_uL_od
+  have huR := PolyTM.comp₂ hg h2Mm1 polyTM_uR_ev
+  have huL := PolyTM.comp₂ hg h2Mm1 polyTM_uL_ev
   have hop := polyTM_comp hS polyTM_cardOutPorts
   have hopLen := polyTM_comp hop (PolyTM.listLen splitEncCardPortSpec)
   have h2_16op := PolyTM.comp₂ (PolyTM.const _ encNat 2)
@@ -1374,19 +1368,28 @@ private lemma polyTM_cardVertBlock3 :
   have hk : PolyTM (encProd encCardSpec encNat) encNat Prod.snd := PolyTM.snd
   have hg := polyTM_comp hS polyTM_cardG
   have hM := polyTM_comp hS polyTM_cardM
-  have hm := PolyTM.comp₂ (PolyTM.comp₂ hM (PolyTM.const _ encNat 1) PolyTM.natSub)
-    (polyTM_comp hk (polyTM_natDivC 6)) PolyTM.natSub
-  exact PolyTM.of_eq (fun p => by rw [cardVertBlock3])
-    (PolyTM.comp₂ (PolyTM.comp₂ hg hm polyTM_block3VertList)
-      (polyTM_comp hk (polyTM_natModC 6))
-      (PolyTM.listGetD splitEncGaussianRat 0))
+  have h2Mm1 := PolyTM.comp₂ (PolyTM.comp₂ (PolyTM.const _ encNat 2) hM PolyTM.natMul)
+    (PolyTM.const _ encNat 1) PolyTM.natSub
+  have huL := PolyTM.comp₂ hg h2Mm1 polyTM_uL_ev
+  have hvB := polyTM_comp hS polyTM_vBotTop
+  have hc0 := PolyTM.comp₂ hk (PolyTM.const _ encNat 0) PolyTM.natBeq
+  have hc1 := PolyTM.comp₂ hk (PolyTM.const _ encNat 1) PolyTM.natBeq
+  have hb0 := polyTM_gPt_of hg huL (polyTM_comp hvB (polyTM_ratAddC (2 / 1000)))
+  have hb1 := polyTM_gPt_of hg (polyTM_comp huL (polyTM_ratAddC (2 / 1000))) hvB
+  have hb2 := polyTM_comp hS polyTM_spineTL
+  refine PolyTM.of_eq (fun p => ?_) (PolyTM.ite hc0 hb0 (PolyTM.ite hc1 hb1 hb2))
+  rw [cardVertBlock3]
+  by_cases h0 : p.2 = 0
+  · simp [h0]
+  · by_cases h1 : p.2 = 1
+    · simp [h1]
+    · simp [h0, h1]
 
 private lemma polyTM_cardVertBlock4 :
     PolyTM (encProd encCardSpec encNat) encGaussianRat (fun p => cardVertBlock4 p.1 p.2) := by
   have hS : PolyTM (encProd encCardSpec encNat) encCardSpec Prod.fst := PolyTM.fst
   have hk : PolyTM (encProd encCardSpec encNat) encNat Prod.snd := PolyTM.snd
   have hg := polyTM_comp hS polyTM_cardG
-  have huL1 := PolyTM.comp₂ hg (PolyTM.const _ encNat 1) polyTM_uL_od
   have huL0 := PolyTM.comp₂ hg (PolyTM.const _ encNat 0) polyTM_uL_ev
   have hvT0 := PolyTM.comp₂ hg (PolyTM.const _ encNat 0) polyTM_vTopEv
   have hvB0 := polyTM_comp hg polyTM_vBot0
@@ -1399,7 +1402,7 @@ private lemma polyTM_cardVertBlock4 :
   have hc2 := PolyTM.comp₂ hk (PolyTM.const _ encNat 2) PolyTM.natBeq
   have hc3 := PolyTM.comp₂ hk h3_5lp PolyTM.natBlt
   have hc4 := PolyTM.comp₂ hk h3_5lp PolyTM.natBeq
-  have hb0 := polyTM_gPt_of hg huL1 hvT0
+  have hb0 := polyTM_comp hg polyTM_spineBL
   have hb1 := polyTM_gPt_of hg (polyTM_comp huL0 (polyTM_ratAddC (2 / 1000))) hvT0
   have hb2 := polyTM_gPt_of hg huL0 (polyTM_comp hvT0 (polyTM_ratSubC (2 / 1000)))
   have hj := PolyTM.comp₂ hk (PolyTM.const _ encNat 3) PolyTM.natSub
@@ -1512,8 +1515,7 @@ private lemma cardVertAt_eq (S : CardSpec) (idx : ℕ) (hidx : idx < cardVertCou
     by_cases a1 : idx < cardB0 S + cardB1 S
     · rw [if_pos a1, dif_pos (by rw [hval]; exact a1), cardVertBlock1, hval]
       set k := idx - cardB0 S
-      have hmod : k % 6 = 0 ∨ k % 6 = 1 ∨ k % 6 = 2 ∨ k % 6 = 3 ∨ k % 6 = 4 ∨ k % 6 = 5 := by omega
-      rcases hmod with hm | hm | hm | hm | hm | hm <;> simp [block1VertList, hm]
+      rcases k with _ | _ | k <;> rfl
     · rw [if_neg a1, dif_neg (by rw [hval]; exact a1)]
       by_cases a2 : idx < cardB0 S + cardB1 S + cardB2 S
       · rw [if_pos a2, dif_pos (by rw [hval]; exact a2), cardVertBlock2]
@@ -1545,8 +1547,7 @@ private lemma cardVertAt_eq (S : CardSpec) (idx : ℕ) (hidx : idx < cardVertCou
         by_cases a3 : idx < cardB0 S + cardB1 S + cardB2 S + cardB3 S
         · rw [if_pos a3, dif_pos (by rw [hval]; exact a3), cardVertBlock3, hval]
           set k := idx - (cardB0 S + cardB1 S + cardB2 S)
-          have hmod : k % 6 = 0 ∨ k % 6 = 1 ∨ k % 6 = 2 ∨ k % 6 = 3 ∨ k % 6 = 4 ∨ k % 6 = 5 := by omega
-          rcases hmod with hm | hm | hm | hm | hm | hm <;> simp [block3VertList, hm]
+          rcases k with _ | _ | k <;> rfl
         · rw [if_neg a3, dif_neg (by rw [hval]; exact a3)]
           by_cases a4 : idx < cardB0 S + cardB1 S + cardB2 S + cardB3 S + cardB4 S
           · rw [if_pos a4, dif_pos (by rw [hval]; exact a4), cardVertBlock4]
@@ -1810,9 +1811,7 @@ private lemma cardSpecOfPieceIdx_eq (W : PairedReturnWord) (k : ℕ) (hk : k < 2
       rfl
 
 private lemma cardVertCount_ofPieceIdx_le (W : PairedReturnWord) (k : ℕ) :
-    cardVertCount (cardSpecOfPieceIdx W k) ≤ 3 * 10 ^ 12 * (W.n + 1) + 100 := by
-  have hM : (cardSpecOfPieceIdx W k).M = halfSlabCount W := by
-    unfold cardSpecOfPieceIdx; split_ifs <;> rfl
+    cardVertCount (cardSpecOfPieceIdx W k) ≤ 104 := by
   have hrp : (cardSpecOfPieceIdx W k).rightProbes.length ≤ 2 := by
     unfold cardSpecOfPieceIdx; split_ifs
     · unfold cardSpecLevel; dsimp only; split_ifs <;> simp
@@ -1834,7 +1833,6 @@ private lemma cardVertCount_ofPieceIdx_le (W : PairedReturnWord) (k : ℕ) :
     · simp [cardSpecTurn]
     · simp [cardSpecTerminal]
   unfold cardVertCount cardB0 cardB1 cardB2 cardB3 cardB4 cardB5
-  rw [hM, halfSlabCount]
   omega
 
 private def rawCardOfPieceIdx (W : PairedReturnWord) (k : ℕ) : ℕ × List GaussianRat :=
@@ -1846,17 +1844,12 @@ private lemma polyTM_rawCardOfPieceIdx :
       (fun p => rawCardOfPieceIdx p.1 p.2) := by
   have hS := polyTM_cardSpecOfPieceIdx
   have hcnt := polyTM_comp hS polyTM_cardVertCount
-  let C : ℕ := 3 * 10 ^ 12
-  let P : Polynomial ℕ := Polynomial.C C * Polynomial.X + Polynomial.C (C + 100)
+  let P : Polynomial ℕ := Polynomial.C 104
   have hP : ∀ p : PairedReturnWord × ℕ,
       cardVertCount (cardSpecOfPieceIdx p.1 p.2) ≤
         P.eval (encProd encodePairedReturnWord encNat p).length := by
     intro p
-    have h1 := cardVertCount_ofPieceIdx_le p.1 p.2
-    have h2 : p.1.n ≤ (encProd encodePairedReturnWord encNat p).length :=
-      le_trans (wordN_le_encLen p.1) (left_le_encProd_length encodePairedReturnWord encNat p)
-    simp only [P, C, Polynomial.eval_add, Polynomial.eval_mul, Polynomial.eval_C, Polynomial.eval_X]
-    omega
+    simpa [P] using cardVertCount_ofPieceIdx_le p.1 p.2
   have hrange := PolyTM.listRange hcnt P hP
   have hverts := PolyTM.comp₂ hS hrange
     (PolyTM.listMap (f := cardVertAt) splitEncNat polyTM_cardVertAt)
