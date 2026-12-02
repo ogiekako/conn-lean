@@ -60,13 +60,14 @@ The classes `PolyManyOne`, `InNP` and `InNPOracle` used in `ConnLean/Section6.le
 - `ConnLean.planarSqrtSum_le_posSLP_tm : PolyTimeTMReduction encodePlanarSqrtSum encodeSLP PlanarSqrtSum.Accepted PosSLP.Accepted`
 - `ConnLean.conn_in_np_posSLP_tm : InNPOracleTM encodeConn encodeSLP CONN.Accepted PosSLP.Accepted`
 - `ConnLean.in_np_posSLP_of_le_conn_tm`: any problem with a polynomial-time Turing-machine reduction to `CONN` belongs to `NP^{PosSLP}`
+- `ConnLean.translations_in_np_tm : InNPTM encodeConn CONN.TranslationAccepted` ([`ConnLean/TranslationNPTM.lean`](ConnLean/TranslationNPTM.lean)): the translations-only problem is in `NP`. The witness lists a spanning contact tree, a separating side for each pair of triangles, and a rational point of the translation polytope (integer numerators with a common denominator); the verifier `transVerify` checks the defining inequalities, multiplied by the denominator, in integer arithmetic. Completeness uses a vertex of the polytope, whose numerators and denominator are bounded by Cramer's rule.
 
 The classes are defined in [`ConnLean/NPTM.lean`](ConnLean/NPTM.lean):
 
 - `InNPTM ea A`: there is a verifier `verify : α × List Bool → Bool`, computed by a polynomial-time Turing machine on the encoded pair (instance, witness), that is sound for every bit-string witness and complete with witnesses of length polynomial in `|ea x|`.
 - `InNPOracleTM ea eb A O` (positive-query `NP^O`): a polynomial-time Turing machine maps (instance, witness) to a rejection or to a list of oracle queries, and accepts iff all queries lie in `O`; soundness holds for every witness and completeness with polynomially short witnesses. Membership in this class implies membership in `NP^O` in the usual sense.
 
-**Scope.** The `NP` membership of the translations-only problem (`theorem_21_translations_in_np`) is formalized only in the size-bounded form of `ConnLean/Section6.lean`. The `3-Partition` equivalence and the convex-pieces theorem are geometric statements and do not involve a machine model.
+**Scope.** Every statement of Section 6 that involves a complexity class has a Turing-machine form above. The `3-Partition` equivalence and the convex-pieces theorem are geometric statements and do not involve a machine model.
 
 **Numbering.** The identifiers `corollary_20_*`, `theorem_21_*`, `theorem_22_*` follow an earlier draft; in the current paper these are Corollary 19, Theorem 20 and Theorem 21.
 
@@ -99,6 +100,7 @@ import ConnLean
 #print axioms ConnLean.sat_le_conn_tm
 #print axioms ConnLean.planarSqrtSum_le_posSLP_tm
 #print axioms ConnLean.conn_in_np_posSLP_tm
+#print axioms ConnLean.translations_in_np_tm
 -- Section 6 (Corollary 20, Theorem 21, Theorem 22)
 #print axioms ConnLean.corollary_20_planarSqrtSum_le_conn
 #print axioms ConnLean.corollary_20_conn_in_np_planarSqrtSum
@@ -114,7 +116,7 @@ import ConnLean
 EOF
 ```
 
-## Module Overview (47 files, 116,502 lines)
+## Module Overview (53 files, 118,151 lines)
 
 | Module | Lines | Role | Key definitions / theorems |
 |---|---:|---|---|
@@ -164,4 +166,10 @@ EOF
 | [`ConnLean/TM2WeakRowNP.lean`](ConnLean/TM2WeakRowNP.lean) | 713 | Weak row systems in `NP^{PlanarSqrtSum}` by a Turing machine | `weakRowGen_polyTM`, `inNPOracleTM_of_weakRow` |
 | [`ConnLean/TM2SqrtSumToPosSLP.lean`](ConnLean/TM2SqrtSumToPosSLP.lean) | 904 | `PlanarSqrtSum ⪯ₘ PosSLP` by a Turing machine | `planarSqrtSum_le_posSLP_tm` |
 | [`ConnLean/Section6TM.lean`](ConnLean/Section6TM.lean) | 142 | Section 6 root-sign corollary over Turing machines | `planarSqrtSum_le_conn_tm`, `conn_in_np_planarSqrtSum_tm`, `conn_in_np_iff_tm`, `sat_le_conn_tm`, `conn_in_np_posSLP_tm` |
-| [`ConnLean.lean`](ConnLean.lean) | 4 | Root module | `import ConnLean.Main`, `import ConnLean.TM2Main`, `import ConnLean.Section6`, `import ConnLean.Section6TM` |
+| [`ConnLean/TranslationCertDefs.lean`](ConnLean/TranslationCertDefs.lean) | 136 | Witness format and integer verifier for the translations-only problem | `transVerify`, `transCheckRaw`, `IntCond` |
+| [`ConnLean/TM2TranslationCheck.lean`](ConnLean/TM2TranslationCheck.lean) | 453 | The verifier runs in polynomial time | `transVerify_polyTM` |
+| [`ConnLean/TranslationCertSound.lean`](ConnLean/TranslationCertSound.lean) | 277 | Soundness of the verifier | `transCheckRaw_sound`, `intCond_accepted` |
+| [`ConnLean/TranslationCertVertex.lean`](ConnLean/TranslationCertVertex.lean) | 314 | A polytope vertex as an integer certificate of polynomial bit-size | `transAccepted_intCert` |
+| [`ConnLean/TranslationCertEncode.lean`](ConnLean/TranslationCertEncode.lean) | 409 | Bit-string witness of polynomial length | `intCert_witness` |
+| [`ConnLean/TranslationNPTM.lean`](ConnLean/TranslationNPTM.lean) | 59 | Translations-only problem in `NP` over Turing machines | `translations_in_np_tm` |
+| [`ConnLean.lean`](ConnLean.lean) | 5 | Root module | `import ConnLean.Main`, `import ConnLean.TM2Main`, `import ConnLean.Section6`, `import ConnLean.Section6TM`, `import ConnLean.TranslationNPTM` |
