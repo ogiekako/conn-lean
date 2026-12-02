@@ -28,29 +28,13 @@ To audit the statements of the main theorems, a third party only needs to read f
    - `ConnLean.planarSqrtSum_le_conn : PolyManyOne PlanarSqrtSum.Accepted CONN.Accepted`
    - `ConnLean.sat_le_conn : PolyManyOne CNF.Satisfiable CONN.Accepted`
 
-## Section 6: Consequences and Restricted Regimes (`ConnLean/Section6.lean`)
+## Section 6: Consequences and Restricted Settings
 
-In addition to the main equivalence above, [`ConnLean/Section6.lean`](ConnLean/Section6.lean) formalizes the complexity consequences and restricted regimes from Section 6 of the paper in size-bounded form (zero `sorry`, zero `noncomputable` on verifiers/reductions; see the next subsection for the Turing-machine form):
+Section 6 of the paper states Corollary 19 (planar square-root comparisons and `CH`), Theorem 20 (translations only) and Theorem 21 (convex pieces). Every statement there that involves a complexity class is proved with each reduction and verifier computed by a Mathlib `Turing.TM2ComputableInPolyTime` machine, over the binary encodings `encodeConn`, `encodePlanarSqrtSum`, `encodeCNF`, `encodeSLP`.
 
-- **Corollary 20 (Complexity consequences: `PlanarSqrtSum`, `NP`, `PosSLP`)**:
-  - `ConnLean.corollary_20_planarSqrtSum_le_conn : PolyManyOne PlanarSqrtSum.Accepted CONN.Accepted`
-  - `ConnLean.corollary_20_conn_in_np_planarSqrtSum : InNPOracle CONN.Accepted PlanarSqrtSum.Accepted`
-  - `ConnLean.corollary_20_conn_in_np_iff : InNP CONN.Accepted ↔ InNP PlanarSqrtSum.Accepted`
-  - `ConnLean.corollary_20_sat_le_conn : PolyManyOne CNF.Satisfiable CONN.Accepted` (`NP`-hardness)
-  - `ConnLean.corollary_20_planarSqrtSum_le_posSLP : PolyManyOne PlanarSqrtSum.Accepted PosSLP.Accepted`
-  - `ConnLean.corollary_20_conn_in_np_posSLP : InNPOracle CONN.Accepted PosSLP.Accepted`
-  - `ConnLean.corollary_20_not_etr_hard_unless`: any language `L` reducible to `CONN` belongs to `NP^{PosSLP}`
-- **Theorem 21 (Translations-only `CONN` is strongly `NP`-complete)**:
-  - `ConnLean.CONN.TranslationAccepted`: translations-only specification of `CONN`
-  - `ConnLean.theorem_21_translations_in_np : InNP CONN.TranslationAccepted` (membership in `NP` via computable rational LP verification over a spanning contact tree)
-  - `ConnLean.theorem_21_translations_three_partition`: exact equivalence between `3-Partition` and translations-only connected assembly of the 12-vertex frame `P₀` and rectangles `P₁, ..., P_{3k}`
-  - `ConnLean.threePartition_grid_bound`: explicit integer grid bounds polynomial in `k + B` (and `≤ 8B + 8k + 16` under `a_i ≤ 2B`)
-- **Theorem 22 (Convex pieces always connect)**:
-  - `ConnLean.theorem_22_convex_pieces`: every finite nonempty family of positive-area convex polygons admits translations and proper rotations with pairwise disjoint interiors whose union has connected interior, with each new piece meeting the preceding union in a single positive-length boundary segment
+**Identifiers.** The numbers in the Lean names are not the paper's numbers: `theorem_1_5*` is Theorem 3 (the main theorem), `corollary_20_*` is Corollary 19, `theorem_21_*` is Theorem 20, and `theorem_22_*` is Theorem 21.
 
-### Section 6 over polynomial-time Turing machines (`ConnLean/Section6TM.lean`)
-
-The classes `PolyManyOne`, `InNP` and `InNPOracle` used in `ConnLean/Section6.lean` bound only the *sizes* of reduction outputs, witnesses and oracle queries; the reduction or verifier is a Lean function with no running-time constraint. [`ConnLean/Section6TM.lean`](ConnLean/Section6TM.lean) proves the root-sign corollary with every reduction and verifier computed by a Mathlib `Turing.TM2ComputableInPolyTime` machine, over the binary encodings `encodeConn`, `encodePlanarSqrtSum`, `encodeCNF`, `encodeSLP`:
+### Corollary 19 ([`ConnLean/Section6TM.lean`](ConnLean/Section6TM.lean))
 
 - `ConnLean.planarSqrtSum_le_conn_tm : PolyTimeTMReduction encodePlanarSqrtSum encodeConn PlanarSqrtSum.Accepted CONN.Accepted`
 - `ConnLean.conn_in_np_planarSqrtSum_tm : InNPOracleTM encodeConn encodePlanarSqrtSum CONN.Accepted PlanarSqrtSum.Accepted`
@@ -60,16 +44,41 @@ The classes `PolyManyOne`, `InNP` and `InNPOracle` used in `ConnLean/Section6.le
 - `ConnLean.planarSqrtSum_le_posSLP_tm : PolyTimeTMReduction encodePlanarSqrtSum encodeSLP PlanarSqrtSum.Accepted PosSLP.Accepted`
 - `ConnLean.conn_in_np_posSLP_tm : InNPOracleTM encodeConn encodeSLP CONN.Accepted PosSLP.Accepted`
 - `ConnLean.in_np_posSLP_of_le_conn_tm`: any problem with a polynomial-time Turing-machine reduction to `CONN` belongs to `NP^{PosSLP}`
-- `ConnLean.translations_in_np_tm : InNPTM encodeConn CONN.TranslationAccepted` ([`ConnLean/TranslationNPTM.lean`](ConnLean/TranslationNPTM.lean)): the translations-only problem is in `NP`. The witness lists a spanning contact tree, a separating side for each pair of triangles, and a rational point of the translation polytope (integer numerators with a common denominator); the verifier `transVerify` checks the defining inequalities, multiplied by the denominator, in integer arithmetic. Completeness uses a vertex of the polytope, whose numerators and denominator are bounded by Cramer's rule.
 
-The classes are defined in [`ConnLean/NPTM.lean`](ConnLean/NPTM.lean):
+### Theorem 20: translations only
+
+- `ConnLean.CONN.TranslationAccepted`: translations-only specification of `CONN` ([`ConnLean/Section6.lean`](ConnLean/Section6.lean))
+- `ConnLean.translations_in_np_tm : InNPTM encodeConn CONN.TranslationAccepted` ([`ConnLean/TranslationNPTM.lean`](ConnLean/TranslationNPTM.lean)): the translations-only problem is in `NP`. The witness lists a spanning contact tree, a separating side for each pair of triangles, and a rational point of the translation polytope (integer numerators with a common denominator); the verifier `transVerify` checks the defining inequalities, multiplied by the denominator, in integer arithmetic. Completeness uses a vertex of the polytope, whose numerators and denominator are bounded by Cramer's rule.
+- `ConnLean.theorem_21_translations_three_partition`: exact equivalence between `3-Partition` and translations-only connected assembly of the 12-vertex frame `P₀` and rectangles `P₁, ..., P_{3k}`
+- `ConnLean.threePartition_grid_bound`: explicit integer grid bounds polynomial in `k + B` (and `≤ 8B + 8k + 16` under `a_i ≤ 2B`)
+
+### Theorem 21: convex pieces
+
+- `ConnLean.theorem_22_convex_pieces`: every finite nonempty family of positive-area convex polygons admits translations and proper rotations with pairwise disjoint interiors whose union has connected interior, with each new piece meeting the preceding union in a single positive-length boundary segment
+
+### `NP` and `NP^O` over Turing machines ([`ConnLean/NPTM.lean`](ConnLean/NPTM.lean))
 
 - `InNPTM ea A`: there is a verifier `verify : α × List Bool → Bool`, computed by a polynomial-time Turing machine on the encoded pair (instance, witness), that is sound for every bit-string witness and complete with witnesses of length polynomial in `|ea x|`.
 - `InNPOracleTM ea eb A O` (positive-query `NP^O`): a polynomial-time Turing machine maps (instance, witness) to a rejection or to a list of oracle queries, and accepts iff all queries lie in `O`; soundness holds for every witness and completeness with polynomially short witnesses. Membership in this class implies membership in `NP^O` in the usual sense.
 
-**Scope.** Every statement of Section 6 that involves a complexity class has a Turing-machine form above. The `3-Partition` equivalence and the convex-pieces theorem are geometric statements and do not involve a machine model.
+### What is not formalized
 
-**Numbering.** The identifiers `corollary_20_*`, `theorem_21_*`, `theorem_22_*` follow an earlier draft; in the current paper these are Corollary 19, Theorem 20 and Theorem 21.
+- The inclusion `NP^{PosSLP} ⊆ CH` of Corollary 19 is the cited result of Allender, Bürgisser, Kjeldgaard-Pedersen and Miltersen.
+- For the hardness half of Theorem 20, Lean proves that the explicit instance built from a `3-Partition` instance is a yes-instance exactly when the `3-Partition` instance is, and that its integer coordinates are bounded by a polynomial in `k + B`. The strong `NP`-hardness of `3-Partition` is the cited result of Garey and Johnson, and the instance is not routed through a Turing machine.
+- Theorem 21 is stated as: pairwise disjoint interiors, connected interior of the union, and each new piece meeting the preceding union in exactly one segment of positive length. The paper's wording that the union is a simple polygon is not a separate Lean statement.
+
+### Size-bounded forms ([`ConnLean/Section6.lean`](ConnLean/Section6.lean))
+
+`ConnLean/Section6.lean` also states the complexity results of Section 6 with the classes `PolyManyOne` ([`ConnLean/PolyTime.lean`](ConnLean/PolyTime.lean)), `InNP` and `InNPOracle`. These classes bound only the *sizes* of reduction outputs, witnesses and oracle queries; the reduction or verifier is a computable Lean function (zero `noncomputable`) with no running-time constraint.
+
+- `ConnLean.corollary_20_planarSqrtSum_le_conn : PolyManyOne PlanarSqrtSum.Accepted CONN.Accepted`
+- `ConnLean.corollary_20_conn_in_np_planarSqrtSum : InNPOracle CONN.Accepted PlanarSqrtSum.Accepted`
+- `ConnLean.corollary_20_conn_in_np_iff : InNP CONN.Accepted ↔ InNP PlanarSqrtSum.Accepted`
+- `ConnLean.corollary_20_sat_le_conn : PolyManyOne CNF.Satisfiable CONN.Accepted` (`NP`-hardness)
+- `ConnLean.corollary_20_planarSqrtSum_le_posSLP : PolyManyOne PlanarSqrtSum.Accepted PosSLP.Accepted`
+- `ConnLean.corollary_20_conn_in_np_posSLP : InNPOracle CONN.Accepted PosSLP.Accepted`
+- `ConnLean.corollary_20_not_etr_hard_unless`: any language `L` reducible to `CONN` belongs to `NP^{PosSLP}`
+- `ConnLean.theorem_21_translations_in_np : InNP CONN.TranslationAccepted` (membership in `NP` via computable rational LP verification over a spanning contact tree)
 
 ## Build and Axiom Audit
 
@@ -98,10 +107,12 @@ import ConnLean
 #print axioms ConnLean.conn_in_np_planarSqrtSum_tm
 #print axioms ConnLean.conn_in_np_iff_tm
 #print axioms ConnLean.sat_le_conn_tm
+#print axioms ConnLean.in_np_planarSqrtSum_of_le_conn_tm
 #print axioms ConnLean.planarSqrtSum_le_posSLP_tm
 #print axioms ConnLean.conn_in_np_posSLP_tm
+#print axioms ConnLean.in_np_posSLP_of_le_conn_tm
 #print axioms ConnLean.translations_in_np_tm
--- Section 6 (Corollary 20, Theorem 21, Theorem 22)
+-- Section 6, size-bounded forms and geometric statements
 #print axioms ConnLean.corollary_20_planarSqrtSum_le_conn
 #print axioms ConnLean.corollary_20_conn_in_np_planarSqrtSum
 #print axioms ConnLean.corollary_20_conn_in_np_iff
@@ -120,11 +131,11 @@ EOF
 
 | Module | Lines | Role | Key definitions / theorems |
 |---|---:|---|---|
-| [`ConnLean/Spec.lean`](ConnLean/Spec.lean) | 339 | Minimal TCB (`CONN`) | `RatSimplePolygon`, `ConnInstance`, `CONN.Accepted`, `CONN.Accepted_iff_contactConnected`, `CONN.Accepted_scale` |
+| [`ConnLean/Spec.lean`](ConnLean/Spec.lean) | 367 | Minimal TCB (`CONN`) | `RatSimplePolygon`, `ConnInstance`, `CONN.Accepted`, `CONN.Accepted_iff_contactConnected`, `CONN.Accepted_scale` |
 | [`ConnLean/Defs.lean`](ConnLean/Defs.lean) | 395 | Shared definitions | `GaussianRat`, `PlanarSqrtSum`, `PLLETR`, `BoolCircuit`, `WeakRowSystem`, `RatMotion`, `PairedReturnWord`, `PairedDataSetting` |
 | [`ConnLean/PolyTime.lean`](ConnLean/PolyTime.lean) | 163 | Polynomial-size reduction framework | `Sized`, `PolyBound`, `PolyManyOne`, `PolyManyOneEquiv` |
 | [`ConnLean/PolygonTopology.lean`](ConnLean/PolygonTopology.lean) | 2,104 | Contact graph, tree unions, gear frame geometry | `segment_contact_graph_iff`, tree unions, star-shaped exterior gear |
-| [`ConnLean/Triangulate.lean`](ConnLean/Triangulate.lean) | 4,707 | Instance normalization and ear-clipping triangulation | `normalizeConn`, `normalizeConn_accepted_iff`, `normalizeConn_size_bound` |
+| [`ConnLean/Triangulate.lean`](ConnLean/Triangulate.lean) | 4,708 | Instance normalization and ear-clipping triangulation | `normalizeConn`, `normalizeConn_accepted_iff`, `normalizeConn_size_bound` |
 | [`ConnLean/UpperBound.lean`](ConnLean/UpperBound.lean) | 4,731 | Upper-bound structural lemmas | `lemma_2_4_rotations`, `theorem_2_5_canonical_assembly`, `lemma_2_7_vertex_iff`, `corollary_2_8_sign_tests`, `ContactTree.lemma_2_9_lengths`, `lemma_2_11_rows_to_plletr` |
 | [`ConnLean/UpperPoly.lean`](ConnLean/UpperPoly.lean) | 7,605 | Computable polynomial-size upper bound | Adjugate certificate $(X, \Delta)$ circuit, `connToPLLETRPoly`, `connToPLLETRPoly_iff`, `connToPLLETRPoly_size_bound` |
 | [`ConnLean/ExactZero.lean`](ConnLean/ExactZero.lean) | 723 | Exact zero test without factorization | `sqrt_powerset_linearIndependent` (Besicovitch), `exactZeroTest_iff` |
