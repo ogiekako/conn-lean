@@ -11,7 +11,7 @@ The primary result of the repository is the unconditional polynomial-time many-o
 To audit the statements of the main theorems, a third party only needs to read four files (no custom computation model is in the TCB; polynomial-time computability directly uses Mathlib's `Turing.TM2ComputableInPolyTime`):
 
 1. [`ConnLean/Spec.lean`](ConnLean/Spec.lean): direct specification of `CONN`
-   - `RatSimplePolygon`: simple closed polygon with rational vertex coordinates (`Schoenflies.ClosedPolygon m`)
+   - `RatSimplePolygon`: simple closed polygon with rational vertex coordinates (`Schoenflies.ClosedPolygon m`, represented by its cyclic corner list with non-collinear consecutive edges)
    - `ConnInstance`: family of `n ≥ 1` instances of `RatSimplePolygon`
    - `CONN.Accepted`: existence of rigid motions `M : Fin inst.n → PlaneRigidMotion` whose placed open interiors are pairwise disjoint and whose union has connected interior `interior (⋃ i, (M i).apply '' (inst.pieces i).region)`
 2. [`ConnLean/Defs.lean`](ConnLean/Defs.lean) & [`ConnLean/Encoding.lean`](ConnLean/Encoding.lean): `PLLETRInstance`, `PLLETR.Accepted`, standard prefix-free binary encodings `encodeConn` / `encodePLLETRStd` (with unary variable count `encUnary X.n`), and `PolyTimeTMReduction` / `PolyTimeTMEquiv` directly wrapping Mathlib's `Turing.TM2ComputableInPolyTime`
@@ -48,9 +48,9 @@ In addition to the main equivalence above, [`ConnLean/Section6.lean`](ConnLean/S
 - **Theorem 22 (Convex pieces always connect)**:
   - `ConnLean.theorem_22_convex_pieces`: every finite nonempty family of positive-area convex polygons admits translations and proper rotations with pairwise disjoint interiors whose union has connected interior, with each new piece meeting the preceding union in a single positive-length boundary segment
 
-### Section 6 over polynomial-time Turing machines (`ConnLean/Section6TM.lean`)
+### Section 6 over polynomial-time Turing machines (`ConnLean/Section6TM.lean`, `ConnLean/TM2TranslationsNP.lean`)
 
-The classes `PolyManyOne`, `InNP` and `InNPOracle` used in `ConnLean/Section6.lean` bound only the *sizes* of reduction outputs, witnesses and oracle queries; the reduction or verifier is a Lean function with no running-time constraint. [`ConnLean/Section6TM.lean`](ConnLean/Section6TM.lean) proves the root-sign corollary with every reduction and verifier computed by a Mathlib `Turing.TM2ComputableInPolyTime` machine, over the binary encodings `encodeConn`, `encodePlanarSqrtSum`, `encodeCNF`, `encodeSLP`:
+The classes `PolyManyOne`, `InNP` and `InNPOracle` used in `ConnLean/Section6.lean` bound only the *sizes* of reduction outputs, witnesses and oracle queries; the reduction or verifier is a Lean function with no running-time constraint. [`ConnLean/Section6TM.lean`](ConnLean/Section6TM.lean) and [`ConnLean/TM2TranslationsNP.lean`](ConnLean/TM2TranslationsNP.lean) prove the complexity reductions and `NP` / `NP^O` memberships of Section 6 (Corollary 19, Corollary 51, and Theorem 20's `NP` membership) with every reduction and verifier computed by a Mathlib `Turing.TM2ComputableInPolyTime` machine, over the prefix-free binary encodings `encodeConn`, `encodePlanarSqrtSum`, `encodeCNF`, `encodeSLP`:
 
 - `ConnLean.planarSqrtSum_le_conn_tm : PolyTimeTMReduction encodePlanarSqrtSum encodeConn PlanarSqrtSum.Accepted CONN.Accepted`
 - `ConnLean.conn_in_np_planarSqrtSum_tm : InNPOracleTM encodeConn encodePlanarSqrtSum CONN.Accepted PlanarSqrtSum.Accepted`
@@ -60,15 +60,16 @@ The classes `PolyManyOne`, `InNP` and `InNPOracle` used in `ConnLean/Section6.le
 - `ConnLean.planarSqrtSum_le_posSLP_tm : PolyTimeTMReduction encodePlanarSqrtSum encodeSLP PlanarSqrtSum.Accepted PosSLP.Accepted`
 - `ConnLean.conn_in_np_posSLP_tm : InNPOracleTM encodeConn encodeSLP CONN.Accepted PosSLP.Accepted`
 - `ConnLean.in_np_posSLP_of_le_conn_tm`: any problem with a polynomial-time Turing-machine reduction to `CONN` belongs to `NP^{PosSLP}`
+- `ConnLean.translations_in_np_tm : InNPTM encodeConn CONN.TranslationAccepted` (translations-only `CONN ∈ NP`)
 
 The classes are defined in [`ConnLean/NPTM.lean`](ConnLean/NPTM.lean):
 
 - `InNPTM ea A`: there is a verifier `verify : α × List Bool → Bool`, computed by a polynomial-time Turing machine on the encoded pair (instance, witness), that is sound for every bit-string witness and complete with witnesses of length polynomial in `|ea x|`.
 - `InNPOracleTM ea eb A O` (positive-query `NP^O`): a polynomial-time Turing machine maps (instance, witness) to a rejection or to a list of oracle queries, and accepts iff all queries lie in `O`; soundness holds for every witness and completeness with polynomially short witnesses. Membership in this class implies membership in `NP^O` in the usual sense.
 
-**Scope.** The `NP` membership of the translations-only problem (`theorem_21_translations_in_np`) is formalized only in the size-bounded form of `ConnLean/Section6.lean`. The `3-Partition` equivalence and the convex-pieces theorem are geometric statements and do not involve a machine model.
+**Scope.** External literature citations (`NP^{PosSLP} ⊆ CH` and strong `NP`-hardness of `3-Partition`) are not defined in Lean. For Theorem 20, `translations_in_np_tm` proves `NP` membership over `Turing.TM2ComputableInPolyTime`, while `theorem_21_translations_three_partition` and `threePartition_grid_bound` formalize the exact geometric assembly equivalence with `3-Partition` on a polynomially bounded integer grid. For Theorem 21, `theorem_22_convex_pieces` formalizes pairwise interior-disjoint placement with connected union interior (`IsConnected (interior (⋃ ...))`) via single positive-length boundary-segment attachments at each inductive step (rather than simplicity of the outer union boundary).
 
-**Numbering.** The identifiers `corollary_20_*`, `theorem_21_*`, `theorem_22_*` follow an earlier draft; in the current paper these are Corollary 19, Theorem 20 and Theorem 21.
+**Numbering.** The identifiers `corollary_20_*`, `theorem_21_*`, `theorem_22_*` in `Section6.lean` follow an earlier draft; in the current paper these correspond to Corollary 19 (and Corollary 51 in Appendix E), Theorem 20, and Theorem 21.
 
 ## Build and Axiom Audit
 
@@ -99,6 +100,7 @@ import ConnLean
 #print axioms ConnLean.sat_le_conn_tm
 #print axioms ConnLean.planarSqrtSum_le_posSLP_tm
 #print axioms ConnLean.conn_in_np_posSLP_tm
+#print axioms ConnLean.translations_in_np_tm
 -- Section 6 (Corollary 20, Theorem 21, Theorem 22)
 #print axioms ConnLean.corollary_20_planarSqrtSum_le_conn
 #print axioms ConnLean.corollary_20_conn_in_np_planarSqrtSum
@@ -114,15 +116,15 @@ import ConnLean
 EOF
 ```
 
-## Module Overview (47 files, 116,502 lines)
+## Module Overview (48 files, 117,793 lines)
 
 | Module | Lines | Role | Key definitions / theorems |
 |---|---:|---|---|
-| [`ConnLean/Spec.lean`](ConnLean/Spec.lean) | 339 | Minimal TCB (`CONN`) | `RatSimplePolygon`, `ConnInstance`, `CONN.Accepted`, `CONN.Accepted_iff_contactConnected`, `CONN.Accepted_scale` |
+| [`ConnLean/Spec.lean`](ConnLean/Spec.lean) | 367 | Minimal TCB (`CONN`) | `RatSimplePolygon`, `ConnInstance`, `CONN.Accepted`, `CONN.Accepted_iff_contactConnected`, `CONN.Accepted_scale` |
 | [`ConnLean/Defs.lean`](ConnLean/Defs.lean) | 395 | Shared definitions | `GaussianRat`, `PlanarSqrtSum`, `PLLETR`, `BoolCircuit`, `WeakRowSystem`, `RatMotion`, `PairedReturnWord`, `PairedDataSetting` |
 | [`ConnLean/PolyTime.lean`](ConnLean/PolyTime.lean) | 163 | Polynomial-size reduction framework | `Sized`, `PolyBound`, `PolyManyOne`, `PolyManyOneEquiv` |
 | [`ConnLean/PolygonTopology.lean`](ConnLean/PolygonTopology.lean) | 2,104 | Contact graph, tree unions, gear frame geometry | `segment_contact_graph_iff`, tree unions, star-shaped exterior gear |
-| [`ConnLean/Triangulate.lean`](ConnLean/Triangulate.lean) | 4,707 | Instance normalization and ear-clipping triangulation | `normalizeConn`, `normalizeConn_accepted_iff`, `normalizeConn_size_bound` |
+| [`ConnLean/Triangulate.lean`](ConnLean/Triangulate.lean) | 4,708 | Instance normalization and ear-clipping triangulation | `normalizeConn`, `normalizeConn_accepted_iff`, `normalizeConn_size_bound` |
 | [`ConnLean/UpperBound.lean`](ConnLean/UpperBound.lean) | 4,731 | Upper-bound structural lemmas | `lemma_2_4_rotations`, `theorem_2_5_canonical_assembly`, `lemma_2_7_vertex_iff`, `corollary_2_8_sign_tests`, `ContactTree.lemma_2_9_lengths`, `lemma_2_11_rows_to_plletr` |
 | [`ConnLean/UpperPoly.lean`](ConnLean/UpperPoly.lean) | 7,605 | Computable polynomial-size upper bound | Adjugate certificate $(X, \Delta)$ circuit, `connToPLLETRPoly`, `connToPLLETRPoly_iff`, `connToPLLETRPoly_size_bound` |
 | [`ConnLean/ExactZero.lean`](ConnLean/ExactZero.lean) | 723 | Exact zero test without factorization | `sqrt_powerset_linearIndependent` (Besicovitch), `exactZeroTest_iff` |
@@ -163,5 +165,6 @@ EOF
 | [`ConnLean/TM2SatToPLLETR.lean`](ConnLean/TM2SatToPLLETR.lean) | 282 | `cnfToPLLETR` in `PolyTM` | `cnfToPLLETR_polyTM_bits` |
 | [`ConnLean/TM2WeakRowNP.lean`](ConnLean/TM2WeakRowNP.lean) | 713 | Weak row systems in `NP^{PlanarSqrtSum}` by a Turing machine | `weakRowGen_polyTM`, `inNPOracleTM_of_weakRow` |
 | [`ConnLean/TM2SqrtSumToPosSLP.lean`](ConnLean/TM2SqrtSumToPosSLP.lean) | 904 | `PlanarSqrtSum ⪯ₘ PosSLP` by a Turing machine | `planarSqrtSum_le_posSLP_tm` |
-| [`ConnLean/Section6TM.lean`](ConnLean/Section6TM.lean) | 142 | Section 6 root-sign corollary over Turing machines | `planarSqrtSum_le_conn_tm`, `conn_in_np_planarSqrtSum_tm`, `conn_in_np_iff_tm`, `sat_le_conn_tm`, `conn_in_np_posSLP_tm` |
+| [`ConnLean/TM2TranslationsNP.lean`](ConnLean/TM2TranslationsNP.lean) | 1,288 | Translations-only `CONN ∈ NP` by a Turing machine | `normConn_translations_in_np_tm`, `translations_in_np_tm` |
+| [`ConnLean/Section6TM.lean`](ConnLean/Section6TM.lean) | 145 | Section 6 complexity consequences over Turing machines | `planarSqrtSum_le_conn_tm`, `conn_in_np_planarSqrtSum_tm`, `conn_in_np_iff_tm`, `sat_le_conn_tm`, `conn_in_np_posSLP_tm`, `translations_in_np_tm` |
 | [`ConnLean.lean`](ConnLean.lean) | 4 | Root module | `import ConnLean.Main`, `import ConnLean.TM2Main`, `import ConnLean.Section6`, `import ConnLean.Section6TM` |
