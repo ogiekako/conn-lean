@@ -50,20 +50,23 @@ In addition to the main equivalence above, [`ConnLean/Section6.lean`](ConnLean/S
 
 ### Section 6 over polynomial-time Turing machines (`ConnLean/Section6TM.lean`)
 
-The classes `PolyManyOne`, `InNP` and `InNPOracle` used in `ConnLean/Section6.lean` bound only the *sizes* of reduction outputs, witnesses and oracle queries; the reduction or verifier is a Lean function with no running-time constraint. [`ConnLean/Section6TM.lean`](ConnLean/Section6TM.lean) proves the root-sign corollary with every reduction and verifier computed by a Mathlib `Turing.TM2ComputableInPolyTime` machine, over the binary encodings `encodeConn`, `encodePlanarSqrtSum`, `encodeCNF`:
+The classes `PolyManyOne`, `InNP` and `InNPOracle` used in `ConnLean/Section6.lean` bound only the *sizes* of reduction outputs, witnesses and oracle queries; the reduction or verifier is a Lean function with no running-time constraint. [`ConnLean/Section6TM.lean`](ConnLean/Section6TM.lean) proves the root-sign corollary with every reduction and verifier computed by a Mathlib `Turing.TM2ComputableInPolyTime` machine, over the binary encodings `encodeConn`, `encodePlanarSqrtSum`, `encodeCNF`, `encodeSLP`:
 
 - `ConnLean.planarSqrtSum_le_conn_tm : PolyTimeTMReduction encodePlanarSqrtSum encodeConn PlanarSqrtSum.Accepted CONN.Accepted`
 - `ConnLean.conn_in_np_planarSqrtSum_tm : InNPOracleTM encodeConn encodePlanarSqrtSum CONN.Accepted PlanarSqrtSum.Accepted`
 - `ConnLean.conn_in_np_iff_tm : InNPTM encodeConn CONN.Accepted ↔ InNPTM encodePlanarSqrtSum PlanarSqrtSum.Accepted`
 - `ConnLean.sat_le_conn_tm : PolyTimeTMReduction encodeCNF encodeConn CNF.Satisfiable CONN.Accepted` (`NP`-hardness)
 - `ConnLean.in_np_planarSqrtSum_of_le_conn_tm`: any problem with a polynomial-time Turing-machine reduction to `CONN` belongs to `NP^{PlanarSqrtSum}`
+- `ConnLean.planarSqrtSum_le_posSLP_tm : PolyTimeTMReduction encodePlanarSqrtSum encodeSLP PlanarSqrtSum.Accepted PosSLP.Accepted`
+- `ConnLean.conn_in_np_posSLP_tm : InNPOracleTM encodeConn encodeSLP CONN.Accepted PosSLP.Accepted`
+- `ConnLean.in_np_posSLP_of_le_conn_tm`: any problem with a polynomial-time Turing-machine reduction to `CONN` belongs to `NP^{PosSLP}`
 
 The classes are defined in [`ConnLean/NPTM.lean`](ConnLean/NPTM.lean):
 
 - `InNPTM ea A`: there is a verifier `verify : α × List Bool → Bool`, computed by a polynomial-time Turing machine on the encoded pair (instance, witness), that is sound for every bit-string witness and complete with witnesses of length polynomial in `|ea x|`.
 - `InNPOracleTM ea eb A O` (positive-query `NP^O`): a polynomial-time Turing machine maps (instance, witness) to a rejection or to a list of oracle queries, and accepts iff all queries lie in `O`; soundness holds for every witness and completeness with polynomially short witnesses. Membership in this class implies membership in `NP^O` in the usual sense.
 
-**Scope.** The statements about `PosSLP` (`corollary_20_planarSqrtSum_le_posSLP`, `corollary_20_conn_in_np_posSLP`, `corollary_20_not_etr_hard_unless`) and the `NP` membership of the translations-only problem (`theorem_21_translations_in_np`) are formalized only in the size-bounded form of `ConnLean/Section6.lean`. The `3-Partition` equivalence and the convex-pieces theorem are geometric statements and do not involve a machine model.
+**Scope.** The `NP` membership of the translations-only problem (`theorem_21_translations_in_np`) is formalized only in the size-bounded form of `ConnLean/Section6.lean`. The `3-Partition` equivalence and the convex-pieces theorem are geometric statements and do not involve a machine model.
 
 **Numbering.** The identifiers `corollary_20_*`, `theorem_21_*`, `theorem_22_*` follow an earlier draft; in the current paper these are Corollary 19, Theorem 20 and Theorem 21.
 
@@ -94,6 +97,8 @@ import ConnLean
 #print axioms ConnLean.conn_in_np_planarSqrtSum_tm
 #print axioms ConnLean.conn_in_np_iff_tm
 #print axioms ConnLean.sat_le_conn_tm
+#print axioms ConnLean.planarSqrtSum_le_posSLP_tm
+#print axioms ConnLean.conn_in_np_posSLP_tm
 -- Section 6 (Corollary 20, Theorem 21, Theorem 22)
 #print axioms ConnLean.corollary_20_planarSqrtSum_le_conn
 #print axioms ConnLean.corollary_20_conn_in_np_planarSqrtSum
@@ -109,7 +114,7 @@ import ConnLean
 EOF
 ```
 
-## Module Overview (46 files, 115,580 lines)
+## Module Overview (47 files, 116,502 lines)
 
 | Module | Lines | Role | Key definitions / theorems |
 |---|---:|---|---|
@@ -157,5 +162,6 @@ EOF
 | [`ConnLean/TM2SqrtSumToPLLETR.lean`](ConnLean/TM2SqrtSumToPLLETR.lean) | 349 | `planarSqrtSumToPLLETR` in `PolyTM` | `planarSqrtSumToPLLETR_polyTM_bits` |
 | [`ConnLean/TM2SatToPLLETR.lean`](ConnLean/TM2SatToPLLETR.lean) | 282 | `cnfToPLLETR` in `PolyTM` | `cnfToPLLETR_polyTM_bits` |
 | [`ConnLean/TM2WeakRowNP.lean`](ConnLean/TM2WeakRowNP.lean) | 713 | Weak row systems in `NP^{PlanarSqrtSum}` by a Turing machine | `weakRowGen_polyTM`, `inNPOracleTM_of_weakRow` |
-| [`ConnLean/Section6TM.lean`](ConnLean/Section6TM.lean) | 124 | Section 6 root-sign corollary over Turing machines | `planarSqrtSum_le_conn_tm`, `conn_in_np_planarSqrtSum_tm`, `conn_in_np_iff_tm`, `sat_le_conn_tm` |
+| [`ConnLean/TM2SqrtSumToPosSLP.lean`](ConnLean/TM2SqrtSumToPosSLP.lean) | 904 | `PlanarSqrtSum ⪯ₘ PosSLP` by a Turing machine | `planarSqrtSum_le_posSLP_tm` |
+| [`ConnLean/Section6TM.lean`](ConnLean/Section6TM.lean) | 142 | Section 6 root-sign corollary over Turing machines | `planarSqrtSum_le_conn_tm`, `conn_in_np_planarSqrtSum_tm`, `conn_in_np_iff_tm`, `sat_le_conn_tm`, `conn_in_np_posSLP_tm` |
 | [`ConnLean.lean`](ConnLean.lean) | 4 | Root module | `import ConnLean.Main`, `import ConnLean.TM2Main`, `import ConnLean.Section6`, `import ConnLean.Section6TM` |

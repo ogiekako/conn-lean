@@ -6,6 +6,7 @@ import ConnLean.Section6Encoding
 import ConnLean.TM2SqrtSumToPLLETR
 import ConnLean.TM2SatToPLLETR
 import ConnLean.TM2WeakRowNP
+import ConnLean.TM2SqrtSumToPosSLP
 
 /-!
 # Section 6 over Mathlib's polynomial-time Turing machines
@@ -21,6 +22,7 @@ of `ConnLean/NPTM.lean`), over the binary encodings `encodeConn`, `encodePlanarS
 * `conn_in_np_planarSqrtSum_tm` — `CONN ∈ NP^{PlanarSqrtSum}`.
 * `conn_in_np_iff_tm` — `CONN ∈ NP ↔ PlanarSqrtSum ∈ NP`.
 * `sat_le_conn_tm` — `SAT ⪯ₘ CONN` (`NP`-hardness).
+* `conn_in_np_posSLP_tm` — `CONN ∈ NP^{PosSLP}`.
 -/
 
 open private toWeakRowSystem_numInputs_le from ConnLean.TM2LowerAlg
@@ -116,9 +118,25 @@ theorem in_np_planarSqrtSum_of_le_conn_tm {γ : Type} {ec : γ → List Bool} (E
     InNPOracleTM ec encodePlanarSqrtSum E PlanarSqrtSum.Accepted :=
   InNPOracleTM.of_reduction hred conn_in_np_planarSqrtSum_tm
 
+/-! ## `CONN ∈ NP^{PosSLP}` -/
+
+/-- **Root-sign corollary, Turing-machine form**: `CONN ∈ NP^{PosSLP}`. -/
+theorem conn_in_np_posSLP_tm :
+    InNPOracleTM encodeConn encodeSLP CONN.Accepted PosSLP.Accepted :=
+  InNPOracleTM.map_oracle splitEncodePlanarSqrtSum conn_in_np_planarSqrtSum_tm
+    planarSqrtSum_le_posSLP_tm
+
+/-- **Root-sign corollary (`∃ℝ` barrier), `PosSLP` form**: every problem that reduces to `CONN`
+lies in `NP^{PosSLP}`. -/
+theorem in_np_posSLP_of_le_conn_tm {γ : Type} {ec : γ → List Bool} (E : γ → Prop)
+    (hred : PolyTimeTMReduction ec encodeConn E CONN.Accepted) :
+    InNPOracleTM ec encodeSLP E PosSLP.Accepted :=
+  InNPOracleTM.of_reduction hred conn_in_np_posSLP_tm
+
 end ConnLean
 
 #print axioms ConnLean.planarSqrtSum_le_conn_tm
 #print axioms ConnLean.sat_le_conn_tm
 #print axioms ConnLean.conn_in_np_planarSqrtSum_tm
 #print axioms ConnLean.conn_in_np_iff_tm
+#print axioms ConnLean.conn_in_np_posSLP_tm
