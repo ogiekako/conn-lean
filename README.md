@@ -2,9 +2,11 @@
 
 Lean 4 (`v4.32.2`) + Mathlib (`v4.32.2`) + [`schoenflies-lean`](https://github.com/alonamaloh/schoenflies-lean) formalization of *The Complexity of Connecting Polygons*.
 
-- **Verification status**: `lake build` succeeds with zero `sorry`, `admit`, `axiom`, or `native_decide`; all main theorems depend only on the standard Lean axioms `[propext, Classical.choice, Quot.sound]`.
+- **Verification status**: `lake build` succeeds with zero `sorry`, `admit`, `axiom`, or `native_decide`; all main theorems and Section 6 theorems depend only on the standard Lean axioms `[propext, Classical.choice, Quot.sound]`.
 
-## Minimal Trusted Code Base (Audit Scope)
+## Main Theorem & Minimal Trusted Code Base (Audit Scope)
+
+The primary result of the repository is the unconditional polynomial-time many-one equivalence $\mathrm{CONN} \equiv_m \mathrm{PLL\text{-}ETR}$ (`ConnLean.theorem_1_5_tm`, together with its vertex-count and piece-count bounds `ConnLean.theorem_1_5_tm_moreover`).
 
 To audit the statements of the main theorems, a third party only needs to read four files (no custom computation model is in the TCB; polynomial-time computability directly uses Mathlib's `Turing.TM2ComputableInPolyTime`):
 
@@ -26,6 +28,26 @@ To audit the statements of the main theorems, a third party only needs to read f
    - `ConnLean.planarSqrtSum_le_conn : PolyManyOne PlanarSqrtSum.Accepted CONN.Accepted`
    - `ConnLean.sat_le_conn : PolyManyOne CNF.Satisfiable CONN.Accepted`
 
+## Section 6: Consequences and Restricted Regimes (`ConnLean/Section6.lean`)
+
+In addition to the main equivalence above, [`ConnLean/Section6.lean`](ConnLean/Section6.lean) formalizes all complexity consequences and restricted regimes from Section 6 of the paper (zero `sorry`, zero `noncomputable` on verifiers/reductions):
+
+- **Corollary 20 (Complexity consequences: `PlanarSqrtSum`, `NP`, `PosSLP`)**:
+  - `ConnLean.corollary_20_planarSqrtSum_le_conn : PolyManyOne PlanarSqrtSum.Accepted CONN.Accepted`
+  - `ConnLean.corollary_20_conn_in_np_planarSqrtSum : InNPOracle CONN.Accepted PlanarSqrtSum.Accepted`
+  - `ConnLean.corollary_20_conn_in_np_iff : InNP CONN.Accepted ↔ InNP PlanarSqrtSum.Accepted`
+  - `ConnLean.corollary_20_sat_le_conn : PolyManyOne CNF.Satisfiable CONN.Accepted` (`NP`-hardness)
+  - `ConnLean.corollary_20_planarSqrtSum_le_posSLP : PolyManyOne PlanarSqrtSum.Accepted PosSLP.Accepted`
+  - `ConnLean.corollary_20_conn_in_np_posSLP : InNPOracle CONN.Accepted PosSLP.Accepted`
+  - `ConnLean.corollary_20_not_etr_hard_unless`: any language `L` reducible to `CONN` belongs to `NP^{PosSLP}`
+- **Theorem 21 (Translations-only `CONN` is strongly `NP`-complete)**:
+  - `ConnLean.CONN.TranslationAccepted`: translations-only specification of `CONN`
+  - `ConnLean.theorem_21_translations_in_np : InNP CONN.TranslationAccepted` (membership in `NP` via computable rational LP verification over a spanning contact tree)
+  - `ConnLean.theorem_21_translations_three_partition`: exact equivalence between `3-Partition` and translations-only connected assembly of the 12-vertex frame `P₀` and rectangles `P₁, ..., P_{3k}`
+  - `ConnLean.threePartition_grid_bound`: explicit integer grid bounds polynomial in `k + B` (and `≤ 8B + 8k + 16` under `a_i ≤ 2B`)
+- **Theorem 22 (Convex pieces always connect)**:
+  - `ConnLean.theorem_22_convex_pieces`: every finite nonempty family of positive-area convex polygons admits translations and proper rotations with pairwise disjoint interiors whose union has connected interior, with each new piece meeting the preceding union in a single positive-length boundary segment
+
 ## Build and Axiom Audit
 
 ```sh
@@ -37,6 +59,7 @@ Axiom audit:
 ```sh
 lake env lean --stdin <<'EOF'
 import ConnLean
+-- Main theorem
 #print axioms ConnLean.theorem_1_5_tm
 #print axioms ConnLean.theorem_1_5_tm_moreover
 #print axioms ConnLean.theorem_3_moreover
@@ -47,10 +70,22 @@ import ConnLean
 #print axioms ConnLean.plletr_le_conn
 #print axioms ConnLean.planarSqrtSum_le_conn
 #print axioms ConnLean.sat_le_conn
+-- Section 6 (Corollary 20, Theorem 21, Theorem 22)
+#print axioms ConnLean.corollary_20_planarSqrtSum_le_conn
+#print axioms ConnLean.corollary_20_conn_in_np_planarSqrtSum
+#print axioms ConnLean.corollary_20_conn_in_np_iff
+#print axioms ConnLean.corollary_20_sat_le_conn
+#print axioms ConnLean.corollary_20_planarSqrtSum_le_posSLP
+#print axioms ConnLean.corollary_20_conn_in_np_posSLP
+#print axioms ConnLean.corollary_20_not_etr_hard_unless
+#print axioms ConnLean.theorem_21_translations_in_np
+#print axioms ConnLean.theorem_21_translations_three_partition
+#print axioms ConnLean.threePartition_grid_bound
+#print axioms ConnLean.theorem_22_convex_pieces
 EOF
 ```
 
-## Module Overview (38 files, 111,471 lines)
+## Module Overview (39 files, 113,514 lines)
 
 | Module | Lines | Role | Key definitions / theorems |
 |---|---:|---|---|
@@ -91,4 +126,5 @@ EOF
 | [`ConnLean/TM2LowerAlg.lean`](ConnLean/TM2LowerAlg.lean) | 3,676 | Lower-bound algebraic `PolyTM` integration | `encodePLLETRStd`, `toWeakRowSystem_polyTM_std`, `plletrToPairedWord_polyTM_std` |
 | [`ConnLean/TM2LowerGeom.lean`](ConnLean/TM2LowerGeom.lean) | 1,965 | Lower-bound geometric `PolyTM` (collar–spine) | `pairedWordToConn_polyTM` |
 | [`ConnLean/TM2Main.lean`](ConnLean/TM2Main.lean) | 337 | Main theorem integration (`TM2ComputableInPolyTime` + Theorem 3 bounds) | `conn_le_plletr_tm`, `plletr_le_conn_tm`, `theorem_1_5_tm`, `theorem_1_5_tm_moreover` |
-| [`ConnLean.lean`](ConnLean.lean) | 2 | Root module | `import ConnLean.Main`, `import ConnLean.TM2Main` |
+| [`ConnLean/Section6.lean`](ConnLean/Section6.lean) | 2,042 | Section 6 consequences and restricted regimes | `InNP`, `InNPOracle`, `corollary_20_*`, `CONN.TranslationAccepted`, `theorem_21_translations_in_np`, `theorem_21_translations_three_partition`, `threePartition_grid_bound`, `theorem_22_convex_pieces` |
+| [`ConnLean.lean`](ConnLean.lean) | 3 | Root module | `import ConnLean.Main`, `import ConnLean.TM2Main`, `import ConnLean.Section6` |
