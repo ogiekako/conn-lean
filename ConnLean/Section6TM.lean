@@ -7,24 +7,22 @@ import ConnLean.TM2SqrtSumToPLLETR
 import ConnLean.TM2SatToPLLETR
 import ConnLean.TM2WeakRowNP
 import ConnLean.TM2SqrtSumToPosSLP
-import ConnLean.TM2TranslationsNP
 
 /-!
 # Section 6 over Mathlib's polynomial-time Turing machines
 
 The statements of `ConnLean/Section6.lean` use `PolyManyOne`, `InNP` and `InNPOracle`, which bound
 only the *sizes* of outputs, witnesses and oracle queries.  This file restates the
-root-sign corollary and translations-only `NP` membership with every reduction and every verifier
-computed by a Mathlib `Turing.TM2ComputableInPolyTime` machine (`PolyTimeTMReduction`, `InNPTM`,
-`InNPOracleTM` of `ConnLean/NPTM.lean`), over the binary encodings `encodeConn`,
-`encodePlanarSqrtSum`, `encodeCNF`, `encodeSLP`.
+root-sign corollary with every reduction and every verifier computed by a Mathlib
+`Turing.TM2ComputableInPolyTime` machine (`PolyTimeTMReduction`, `InNPTM`, `InNPOracleTM`
+of `ConnLean/NPTM.lean`), over the binary encodings `encodeConn`, `encodePlanarSqrtSum`,
+`encodeCNF`.
 
 * `planarSqrtSum_le_conn_tm` — `PlanarSqrtSum ⪯ₘ CONN`.
 * `conn_in_np_planarSqrtSum_tm` — `CONN ∈ NP^{PlanarSqrtSum}`.
 * `conn_in_np_iff_tm` — `CONN ∈ NP ↔ PlanarSqrtSum ∈ NP`.
 * `sat_le_conn_tm` — `SAT ⪯ₘ CONN` (`NP`-hardness).
 * `conn_in_np_posSLP_tm` — `CONN ∈ NP^{PosSLP}`.
-* `translations_in_np_tm` — translations-only `CONN ∈ NP` (defined in `ConnLean.TM2TranslationsNP`).
 -/
 
 open private toWeakRowSystem_numInputs_le from ConnLean.TM2LowerAlg
@@ -142,4 +140,3 @@ end ConnLean
 #print axioms ConnLean.conn_in_np_planarSqrtSum_tm
 #print axioms ConnLean.conn_in_np_iff_tm
 #print axioms ConnLean.conn_in_np_posSLP_tm
-#print axioms ConnLean.translations_in_np_tm
