@@ -3,5 +3,10 @@ import ConnLean.TM2Main
 import ConnLean.Section6
 import ConnLean.Section6TM
 import ConnLean.TranslationNPTM
+import ConnLean.Section6Spec
+import ConnLean.Section6Translations
+import ConnLean.Section6Convex
+import ConnLean.Section6FewSquareClasses
 import ConnLean.Millennium.Bridge
 import ConnLean.Millennium.Reverse
+import ConnLean.Millennium.Section6Bridge
