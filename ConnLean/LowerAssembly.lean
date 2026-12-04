@@ -8096,7 +8096,7 @@ lemma cardPoly_botCollar_subset_interior {S : CardSpec} (hS : ValidCardSpec S) :
               unfold gCoordU VPort.qdot; push_cast; ring
             have huR_eq : uR = (S.g.im : ℝ) * 2000 + 300198 / 100 := by
               dsimp [uR]; unfold uR_ev; push_cast; rw [slabU_cast_eq]; ring
-            have hrx' : (3209 : ℝ) ≤ (S.rightProbeX : ℝ) := by exact_mod_cast hrx.1
+            have hrx' : (320899 / 100 : ℝ) ≤ (S.rightProbeX : ℝ) := by simpa using (Rat.cast_le (K := ℝ)).mpr hrx.1
             have hh' : (3000 : ℝ) ≤ (h : ℝ) ∧ (h : ℝ) ≤ 4000 := by
               rcases hh_val with heq | heq | heq <;> rw [heq] <;> norm_num
             have him' := abs_le.mp him_le
@@ -8208,8 +8208,8 @@ private lemma cardVert_b0_bounds {S : CardSpec} (hS : ValidCardSpec S) {r : ℕ}
     set h := S.rightProbes[(r - 2) / 5]'(by omega)
     have hh_val := hS.rightProbes_mem h (List.getElem_mem _)
     have hrx := hS.rightProbeX_bounds
-    have hrx' : (3209 : ℝ) ≤ (S.rightProbeX : ℝ) ∧ (S.rightProbeX : ℝ) ≤ 3211 :=
-      ⟨by exact_mod_cast hrx.1, le_trans (show (S.rightProbeX : ℝ) ≤ 3210 by exact_mod_cast hrx.2) (by norm_num)⟩
+    have hrx' : (320899 / 100 : ℝ) ≤ (S.rightProbeX : ℝ) ∧ (S.rightProbeX : ℝ) ≤ 3211 :=
+      ⟨by simpa using (Rat.cast_le (K := ℝ)).mpr hrx.1, le_trans (show (S.rightProbeX : ℝ) ≤ 3210 by exact_mod_cast hrx.2) (by norm_num)⟩
     have hh' : (3000 : ℝ) ≤ (h : ℝ) ∧ (h : ℝ) ≤ 4000 := by
       rcases hh_val with heq | heq | heq <;> rw [heq] <;> norm_num
     have hsub_u : (uR_ev S.g 0 : ℝ) + 200 ≤ (gCoordU S.g ⟨S.rightProbeX, h⟩ : ℝ) := by
@@ -8638,8 +8638,8 @@ lemma cardPoly_spine_subset_interior {S : CardSpec} (hS : ValidCardSpec S) :
           set h := S.rightProbes[(r - 2) / 5]'(by omega)
           have hh_val := hS.rightProbes_mem h (List.getElem_mem _)
           have hrx := hS.rightProbeX_bounds
-          have hrx' : (3209 : ℝ) ≤ (S.rightProbeX : ℝ) ∧ (S.rightProbeX : ℝ) ≤ 3211 :=
-            ⟨by exact_mod_cast hrx.1, le_trans (show (S.rightProbeX : ℝ) ≤ 3210 by exact_mod_cast hrx.2) (by norm_num)⟩
+          have hrx' : (320899 / 100 : ℝ) ≤ (S.rightProbeX : ℝ) ∧ (S.rightProbeX : ℝ) ≤ 3211 :=
+            ⟨by simpa using (Rat.cast_le (K := ℝ)).mpr hrx.1, le_trans (show (S.rightProbeX : ℝ) ≤ 3210 by exact_mod_cast hrx.2) (by norm_num)⟩
           have hh' : (3000 : ℝ) ≤ (h : ℝ) ∧ (h : ℝ) ≤ 4000 := by
             rcases hh_val with heq | heq | heq <;> rw [heq] <;> norm_num
           have hsub_u : (slabU S.g 0 : ℝ) + 3200 ≤ (gCoordU S.g ⟨S.rightProbeX, h⟩ : ℝ) := by
@@ -8789,8 +8789,8 @@ lemma cardPoly_rightProbe_subset_interior {S : CardSpec} (hS : ValidCardSpec S)
   have hvt0 := vTopLast_sub_vTopEv_ge hS (show 0 < S.M from hS.M_ge)
   have hh_val := hS.rightProbes_mem h (List.getElem_mem hj)
   have hrx := hS.rightProbeX_bounds
-  have hrx' : (3209 : ℝ) ≤ (S.rightProbeX : ℝ) ∧ (S.rightProbeX : ℝ) ≤ 3210 :=
-    ⟨by exact_mod_cast hrx.1, by exact_mod_cast hrx.2⟩
+  have hrx' : (320899 / 100 : ℝ) ≤ (S.rightProbeX : ℝ) ∧ (S.rightProbeX : ℝ) ≤ 3210 :=
+    ⟨by simpa using (Rat.cast_le (K := ℝ)).mpr hrx.1, by exact_mod_cast hrx.2⟩
   have hh' : (3000 : ℝ) ≤ (h : ℝ) ∧ (h : ℝ) ≤ 4000 := by
     rcases hh_val with heq | heq | heq <;> rw [heq] <;> norm_num
   have huTip_ge : uBase + 200 ≤ uTip := by
@@ -10189,7 +10189,7 @@ private lemma spine_gCoordU_in_collar {S : CardSpec} (hS : ValidCardSpec S) :
          ⟨by linarith only [hdiff_TR, hTR.1], by linarith only [hdiff_TR, hTR.2]⟩,
          ⟨by linarith only [hdiff_TL, hTL.1], by linarith only [hdiff_TL, hTL.2]⟩⟩
 
-private lemma spine_im_bounds {S : CardSpec} (hS : ValidCardSpec S) :
+lemma spine_im_bounds {S : CardSpec} (hS : ValidCardSpec S) :
     (4049 : ℝ) ≤ ((spineBR S.g).im : ℝ) ∧ ((spineBR S.g).im : ℝ) ≤ 4051 ∧
     (4049 : ℝ) ≤ ((spineBL S.g).im : ℝ) ∧ ((spineBL S.g).im : ℝ) ≤ 4051 ∧
     8000 * (S.M : ℝ) - 4051 ≤ ((spineTR S).im : ℝ) ∧ ((spineTR S).im : ℝ) ≤ 8000 * (S.M : ℝ) - 4049 ∧
@@ -10283,7 +10283,7 @@ private lemma cardPoly_edge_inward_b0 {S : CardSpec} (hS : ValidCardSpec S)
       unfold gCoordV VPort.qdot; push_cast; ring
     have hh_r : (3000 : ℝ) ≤ (h : ℝ) ∧ (h : ℝ) ≤ 4000 := by
       rcases hS.rightProbes_mem h hh_mem with heq | heq | heq <;> (rw [heq]; norm_num)
-    have hX_r : (3209 : ℝ) ≤ (S.rightProbeX : ℝ) ∧ (S.rightProbeX : ℝ) ≤ 3210 := ⟨by exact_mod_cast hX_b.1, by exact_mod_cast hX_b.2⟩
+    have hX_r : (320899 / 100 : ℝ) ≤ (S.rightProbeX : ℝ) ∧ (S.rightProbeX : ℝ) ≤ 3210 := ⟨by simpa using (Rat.cast_le (K := ℝ)).mpr hX_b.1, by exact_mod_cast hX_b.2⟩
     have h1 : (2999 : ℝ) ≤ (gCoordV S.g ⟨S.rightProbeX, h⟩ : ℝ) := by nlinarith only [hv_eq, hre_lo, him'.1, him'.2, hh_r.1, hX_r.1, hX_r.2]
     have h2 : (gCoordV S.g ⟨S.rightProbeX, h⟩ : ℝ) ≤ 4001 := by nlinarith only [hv_eq, hre_hi, him'.1, him'.2, hh_r.1, hh_r.2, hX_r.1, hX_r.2]
     exact ⟨by linarith only [h1, hvBot0.2], by linarith only [h2, hvTop0.1]⟩
@@ -10360,7 +10360,7 @@ private lemma cardPoly_edge_inward_b0 {S : CardSpec} (hS : ValidCardSpec S)
         have huR_eq : (uR_ev S.g 0 : ℝ) ≤ 3003 := by unfold uR_ev; push_cast; rw [slabU_cast_eq]; norm_num; linarith only [him'.2]
         have hh_r : (3000 : ℝ) ≤ (h : ℝ) ∧ (h : ℝ) ≤ 4000 := by
           rcases hS.rightProbes_mem h (List.getElem_mem hj) with heq | heq | heq <;> (rw [heq]; norm_num)
-        have hX_r : (3209 : ℝ) ≤ (S.rightProbeX : ℝ) ∧ (S.rightProbeX : ℝ) ≤ 3210 := ⟨by exact_mod_cast hX_b.1, by exact_mod_cast hX_b.2⟩
+        have hX_r : (320899 / 100 : ℝ) ≤ (S.rightProbeX : ℝ) ∧ (S.rightProbeX : ℝ) ≤ 3210 := ⟨by simpa using (Rat.cast_le (K := ℝ)).mpr hX_b.1, by exact_mod_cast hX_b.2⟩
         nlinarith only [hu_eq, huR_eq, hre_lo, him'.1, him'.2, hh_r.1, hh_r.2, hX_r.1]
       apply edgeHasInwardDisk_of_gRightProbe hg hgap hU_pr hx
       have hv1_eq : cardVertP S k = c2p (rightProbeVertQ S.g S.rightProbeX h ⟨r % 5, hrem⟩).toComplex := by
@@ -11258,7 +11258,7 @@ private lemma cardPoly_placed_inward_disk (W : PairedReturnWord) (hW : PairedDat
   rwa [M.right_inv] at hmap
 
 /-- Helper: Identity rigid motion fixes any simple polygon (generic, avoids unfolding concrete polygons). -/
-private lemma mapSimplePolygon_id_eq (P : SimplePolygon) :
+lemma mapSimplePolygon_id_eq (P : SimplePolygon) :
     PlaneRigidMotion.id.mapSimplePolygon P = P := by
   cases P with
   | mk m poly =>
@@ -11270,7 +11270,7 @@ private lemma mapSimplePolygon_id_eq (P : SimplePolygon) :
       simp only [PlaneRigidMotion.mapSimplePolygon, PlaneRigidMotion.mapClosedPolygon, hfun]
 
 /-- Helper: Explicit vertex formula for `framePoly W hW` (avoids unfolding `framePoly` in callers). -/
-private lemma framePoly_vertex_eq (W : PairedReturnWord) (hW : PairedDataSetting W)
+lemma framePoly_vertex_eq (W : PairedReturnWord) (hW : PairedDataSetting W)
     (j : ZMod (framePolyM W + 3)) :
     (framePoly W hW).toSimplePolygon.poly.vertex j = c2p (frameVertQ W j).toComplex := by
   simp only [RatSimplePolygon.toSimplePolygon, framePoly_poly]; rfl
@@ -11289,7 +11289,7 @@ private lemma frameVert_chamber_eq_fin (W : PairedReturnWord) (j : ZMod (framePo
 property that shares an edge segment with `framePoly W hW` must contact one of the 21 chamber edges
 `frameChamberVertsQ W k_ch → frameChamberVertsQ W (k_ch + 1)`.
 Abstracting `P : SimplePolygon` avoids unfolding `pieceSimplePoly` in the kernel. -/
-private lemma frame_contact_chamber_edge (W : PairedReturnWord) (hW : PairedDataSetting W)
+lemma frame_contact_chamber_edge (W : PairedReturnWord) (hW : PairedDataSetting W)
     {P : SimplePolygon}
     (hd_p : Disjoint P.polyInt (framePoly W hW).interior)
     (h_inward : ∀ (i : ZMod (P.m + 3)) (x : Plane),
@@ -11536,7 +11536,7 @@ lemma all_pieces_inside_chamber (W : PairedReturnWord) (hW : PairedDataSetting W
 
 /-- Helper: Any point `q` whose open unit ball lies in `frameClosedChamber W ∪ frameClosedSlit`
 must lie in `frameClosedChamber W` (since the slit has thickness `2 * 10⁻⁹ < 1`). -/
-private lemma ball_subset_chamber_of_chamber_union_slit (W : PairedReturnWord) {q : Plane}
+lemma ball_subset_chamber_of_chamber_union_slit (W : PairedReturnWord) {q : Plane}
     (hball : Metric.ball q 1 ⊆ frameClosedChamber W ∪ frameClosedSlit) :
     q ∈ frameClosedChamber W := by
   have hmem : ∀ d : Plane, ‖d‖ < 1 → q + d ∈ frameClosedChamber W ∪ frameClosedSlit := by
@@ -12075,7 +12075,7 @@ private lemma no_branching_of_core (W : PairedReturnWord) (hW : PairedDataSettin
 
 /-- The 6 base edge-direction angles modulo `π` appearing in `framePoly` and `cardPolySimple`:
 `{0, π/4, arctan 2, π/2, -arctan 2, -π/4}`. -/
-private noncomputable def baseDir : Fin 6 → ℝ
+noncomputable def baseDir : Fin 6 → ℝ
   | ⟨0, _⟩ => 0
   | ⟨1, _⟩ => Real.pi / 4
   | ⟨2, _⟩ => Real.arctan 2
@@ -12085,7 +12085,7 @@ private noncomputable def baseDir : Fin 6 → ℝ
 
 /-- Numerical separation of `baseDir`: any two distinct directions in `baseDir` differ by
 `> 0.32` modulo `π` (with representative difference in `[-π/2, π/2]`). -/
-private lemma baseDir_sep (a b : Fin 6) :
+lemma baseDir_sep (a b : Fin 6) :
     ∃ s : ℤ,
       |baseDir a - baseDir b + (s : ℝ) * Real.pi| ≤ Real.pi / 2 ∧
       (a = b ∨ (32 / 100 : ℝ) < |baseDir a - baseDir b + (s : ℝ) * Real.pi|) := by
@@ -12245,10 +12245,10 @@ private lemma baseDir_sep (a b : Fin 6) :
     exact ⟨s, hs1, Or.inr hs2⟩
 
 /-- Edge `[v₁, v₂]` is parallel to direction angle `φ` (modulo `π`). -/
-private def EdgeParallel (v₁ v₂ : Plane) (φ : ℝ) : Prop :=
+def EdgeParallel (v₁ v₂ : Plane) (φ : ℝ) : Prop :=
   (p2c (v₂ - v₁) * Complex.exp (-(↑φ * Complex.I))).im = 0
 
-private lemma edgeParallel_add_pi {v₁ v₂ : Plane} {φ : ℝ} (h : EdgeParallel v₁ v₂ φ) :
+lemma edgeParallel_add_pi {v₁ v₂ : Plane} {φ : ℝ} (h : EdgeParallel v₁ v₂ φ) :
     EdgeParallel v₁ v₂ (φ + Real.pi) := by
   unfold EdgeParallel at h ⊢
   have hexp : Complex.exp (-(↑(φ + Real.pi) * Complex.I)) = -Complex.exp (-(↑φ * Complex.I)) := by
@@ -12257,7 +12257,7 @@ private lemma edgeParallel_add_pi {v₁ v₂ : Plane} {φ : ℝ} (h : EdgeParall
     ring
   rw [hexp, mul_neg, Complex.neg_im, h, neg_zero]
 
-private lemma edgeParallel_map (M : Forcing.RigidMotion) {v₁ v₂ : Plane} {φ θ : ℝ}
+lemma edgeParallel_map (M : Forcing.RigidMotion) {v₁ v₂ : Plane} {φ θ : ℝ}
     (hr : M.r = Complex.exp (↑θ * Complex.I) ∨ M.r = -Complex.exp (↑θ * Complex.I))
     (h : EdgeParallel v₁ v₂ φ) :
     EdgeParallel (M.toPlaneRigid.apply v₁) (M.toPlaneRigid.apply v₂) (φ + θ) := by
@@ -12281,7 +12281,7 @@ private lemma edgeParallel_map (M : Forcing.RigidMotion) {v₁ v₂ : Plane} {φ
 
 /-- Two edges sharing a non-degenerate segment `[a, b]` (`a ≠ b`) must have equal direction angles
 modulo `π`. -/
-private lemma edgeParallel_of_shareSegment {v₁ v₂ w₁ w₂ a b : Plane} {φ₁ φ₂ : ℝ}
+lemma edgeParallel_of_shareSegment {v₁ v₂ w₁ w₂ a b : Plane} {φ₁ φ₂ : ℝ}
     (hab : a ≠ b)
     (hsub : segment ℝ a b ⊆ segment ℝ v₁ v₂ ∩ segment ℝ w₁ w₂)
     (h1 : EdgeParallel v₁ v₂ φ₁) (h2 : EdgeParallel w₁ w₂ φ₂) :
@@ -12616,7 +12616,7 @@ private lemma inPort_edge_classify {g : GaussianRat} {vBot : ℚ} {pt : CardPort
   · left; exact ⟨3, (edgeParallel_of_gCoord hg).2.2.2.1 (by dsimp [v₁, v₂, inPortVertQ]; simp only [gCoordULin_gPt hg])⟩
 
 /-- Complete edge classification for all 21 chamber edges of `framePoly W hW`. -/
-private lemma frameChamber_edge_classify (W : PairedReturnWord) (k_ch : Fin 21) :
+lemma frameChamber_edge_classify (W : PairedReturnWord) (k_ch : Fin 21) :
     let v₁ := c2p (frameChamberVertsQ W ⟨k_ch.1, by omega⟩).toComplex
     let v₂ := c2p (frameChamberVertsQ W ⟨k_ch.1 + 1, by omega⟩).toComplex
     (∃ d : Fin 6, EdgeParallel v₁ v₂ (baseDir d)) ∨
@@ -12684,7 +12684,7 @@ private lemma frameChamber_edge_classify (W : PairedReturnWord) (k_ch : Fin 21) 
 /-- Complete edge classification for every boundary edge `i` of `cardPolySimple S hS`:
 every edge is EITHER a `g`-aligned body edge (`arg S.g + baseDir d`), OR a designated V-port
 facet of one of `S.outPorts`, OR a designated V-port facet of one of `S.inPorts`. -/
-private lemma cardPoly_edge_classify {S : CardSpec} (hS : ValidCardSpec S)
+lemma cardPoly_edge_classify {S : CardSpec} (hS : ValidCardSpec S)
     (i : ZMod ((cardPolySimple S hS).m + 3)) :
     let v₁ := (cardPolySimple S hS).poly.vertex i
     let v₂ := (cardPolySimple S hS).poly.vertex (i + 1)
@@ -12961,7 +12961,7 @@ private lemma cardPoly_edge_classify {S : CardSpec} (hS : ValidCardSpec S)
 
 /-! ### Block 7.3c: V-Port Contact Classification (`classify_contact_vport`) -/
 
-private lemma portTagIdx_injective (W : PairedReturnWord) : Function.Injective (portTagIdx W) := by
+lemma portTagIdx_injective (W : PairedReturnWord) : Function.Injective (portTagIdx W) := by
   intro l1 l2 h
   cases l1 with
   | A i1 =>
@@ -12973,7 +12973,7 @@ private lemma portTagIdx_injective (W : PairedReturnWord) : Function.Injective (
     | A i2 => simp [portTagIdx] at h; omega
     | B i2 => simp [portTagIdx] at h; exact congrArg Forcing.PortLabel.B (Fin.ext h)
 
-private lemma pieceTagIdx_ne_portTagIdx (W : PairedReturnWord)
+lemma pieceTagIdx_ne_portTagIdx (W : PairedReturnWord)
     (p : Forcing.PieceId W) (lbl : Forcing.PortLabel W) :
     pieceTagIdx W p ≠ portTagIdx W lbl := by
   have hb := portTagIdx_bounds W lbl
@@ -13008,7 +13008,7 @@ def inPortApexQ (W : PairedReturnWord) : Forcing.PieceId W → Forcing.PortLabel
   | .turn, _ => ⟨-2000, 0⟩
   | .terminal, _ => ⟨-2000, 0⟩
 
-private lemma outPortRotQ_props (W : PairedReturnWord) (hW : PairedDataSetting W)
+lemma outPortRotQ_props (W : PairedReturnWord) (hW : PairedDataSetting W)
     (p : Forcing.PieceId W) (lbl : Forcing.PortLabel W) :
     outPortRotQ W p lbl ≠ 0 ∧
     |Complex.arg (outPortRotQ W p lbl).toComplex| ≤ 4 * W.eps ^ 4 := by
@@ -13098,7 +13098,7 @@ private lemma cardSpec_inPort_info (W : PairedReturnWord) {p : Forcing.PieceId W
         · simp [cardSpecOfPiece, hev, portTagIdx]
         · simp [cardSpecOfPiece, hev, inPortApexQ]
 
-private lemma arg_mul_nonzero_small {u v : ℂ} (hu : u ≠ 0) (hv : v ≠ 0)
+lemma arg_mul_nonzero_small {u v : ℂ} (hu : u ≠ 0) (hv : v ≠ 0)
     (hau : |Complex.arg u| ≤ 1 / 4) (hav : |Complex.arg v| ≤ 1 / 4) :
     Complex.arg (u * v) = Complex.arg u + Complex.arg v := by
   have hu' : u = (‖u‖ : ℂ) * Complex.exp (↑(Complex.arg u) * Complex.I) := (Complex.norm_mul_exp_arg_mul_I u).symm
@@ -13115,7 +13115,7 @@ private lemma arg_mul_nonzero_small {u v : ℂ} (hu : u ≠ 0) (hv : v ≠ 0)
   have hau' := abs_le.mp hau; have hav' := abs_le.mp hav
   exact Complex.arg_cos_add_sin_mul_I ⟨by linarith [Real.pi_gt_three], by linarith [Real.pi_gt_three]⟩
 
-private lemma unitFrame_mul (u v : GaussianRat) (hu : u ≠ 0) (hv : v ≠ 0) :
+lemma unitFrame_mul (u v : GaussianRat) (hu : u ≠ 0) (hv : v ≠ 0) :
     VPort.unitFrame (u * v) = VPort.unitFrame u * VPort.unitFrame v := by
   unfold VPort.unitFrame
   rw [GaussianRat.toComplex_mul, norm_mul, Complex.ofReal_mul]
@@ -13123,7 +13123,7 @@ private lemma unitFrame_mul (u v : GaussianRat) (hu : u ≠ 0) (hv : v ≠ 0) :
   have hv0 : (‖v.toComplex‖ : ℂ) ≠ 0 := Complex.ofReal_ne_zero.mpr (norm_ne_zero_iff.mpr (VPort.toComplex_ne_zero_of_ne_zero hv))
   field_simp [hu0, hv0]
 
-private lemma tunedVert_norm_le_22 (P : VPort.Prototype7) {a g : GaussianRat}
+lemma tunedVert_norm_le_22 (P : VPort.Prototype7) {a g : GaussianRat}
     (hp : VPort.AdmissibleParams a g) (k : Fin 7) :
     ‖(VPort.tunedVert P a g k).toComplex‖ ≤ 22 := by
   have hnorm_eq : ‖(VPort.tunedVert P a g k).toComplex‖ = ‖VPort.unitFrameVertUnscaled P a g k‖ / 10 := by
@@ -13146,7 +13146,7 @@ private lemma tunedVert_norm_le_22 (P : VPort.Prototype7) {a g : GaussianRat}
 /-- Helper: Two disjoint open regions CANNOT contain same-polarity, same-flank V-port caps
 with equal global port frame `M₁.r * unitFrame a₁ = M₂.r * unitFrame a₂` and a shared point
 on their designated facets. -/
-private lemma same_polarity_cap_disjoint_absurd (P : VPort.Prototype7)
+lemma same_polarity_cap_disjoint_absurd (P : VPort.Prototype7)
     {M₁ M₂ : Forcing.RigidMotion} {apex₁ apex₂ a₁ g₁ a₂ g₂ : GaussianRat}
     (hp₁ : VPort.AdmissibleParams a₁ g₁) (hp₂ : VPort.AdmissibleParams a₂ g₂)
     {U₁ U₂ : Set Plane} (hdisj : Disjoint U₁ U₂)
@@ -13271,7 +13271,7 @@ private lemma same_polarity_cap_disjoint_absurd (P : VPort.Prototype7)
 
 /-- Helper: Opposite-polarity V-port contact with equal global port frame satisfies the
 one-sided sliding cone `|δ.im| ≤ δ.re` and `‖δ‖ ≤ 44`. -/
-private lemma vport_sliding_cone_of_caps
+lemma vport_sliding_cone_of_caps
     {M_out M_in : Forcing.RigidMotion} {apex_out apex_in a_out g_out a_in g_in : GaussianRat}
     (hout : VPort.AdmissibleParams a_out g_out) (hin : VPort.AdmissibleParams a_in g_in)
     {U_out U_in : Set Plane} (hdisj : Disjoint U_out U_in)
@@ -14769,7 +14769,7 @@ private lemma isVPortJoint_height_step (W : PairedReturnWord) (hW : PairedDataSe
 
 /-- Helper: Right probe tip `(S.rightProbeX, S.rightProbes[j])` is a vertex (hence in `polyRegion`)
 of `cardPolySimple S hS`. -/
-private lemma cardPoly_rightProbe_tip_mem {S : CardSpec} (hS : ValidCardSpec S)
+lemma cardPoly_rightProbe_tip_mem {S : CardSpec} (hS : ValidCardSpec S)
     {j : ℕ} (hj : j < S.rightProbes.length) :
     c2p (⟨S.rightProbeX, S.rightProbes[j]'hj⟩ : GaussianRat).toComplex ∈ (cardPolySimple S hS).polyRegion := by
   let k : ℕ := 2 + 5 * j + 2
@@ -14793,7 +14793,7 @@ private lemma cardPoly_rightProbe_tip_mem {S : CardSpec} (hS : ValidCardSpec S)
 
 /-- Helper: Left probe tip `(-3211, S.leftProbes[j])` is a vertex (hence in `polyRegion`)
 of `cardPolySimple S hS`. -/
-private lemma cardPoly_leftProbe_tip_mem {S : CardSpec} (hS : ValidCardSpec S)
+lemma cardPoly_leftProbe_tip_mem {S : CardSpec} (hS : ValidCardSpec S)
     {j : ℕ} (hj : j < S.leftProbes.length) :
     c2p (⟨-3211, S.leftProbes[j]'hj⟩ : GaussianRat).toComplex ∈ (cardPolySimple S hS).polyRegion := by
   let b03 := cardB0 S + cardB1 S + cardB2 S + cardB3 S
@@ -14823,7 +14823,7 @@ private lemma cardPoly_leftProbe_tip_mem {S : CardSpec} (hS : ValidCardSpec S)
 
 /-- Helper: Any point in `frameClosedChamber W ∪ frameClosedSlit` with height `q 1 > 0` lies in
 `frameClosedChamber W` (since the slit lies below `-20`). -/
-private lemma mem_chamber_of_above_slit (W : PairedReturnWord) {q : Plane}
+lemma mem_chamber_of_above_slit (W : PairedReturnWord) {q : Plane}
     (hq : q ∈ frameClosedChamber W ∪ frameClosedSlit) (hy : 0 < q 1) :
     q ∈ frameClosedChamber W := by
   rcases hq with hch | hsl

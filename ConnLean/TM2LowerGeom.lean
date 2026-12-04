@@ -1962,4 +1962,213 @@ theorem pairedWordToConn_polyTM :
   rw [← encRawConn_eq_encodeConn W.1 W.2]
   exact m.outputsFun W.1
 
+/-! ## Section 7: Parameterized Terminal `rightProbeX` Hook for Variant Lower Bounds -/
+
+abbrev TM2RawMotion := RawMotion
+abbrev TM2RawFwdPair := RawFwdPair
+def tm2EncRawMotion : TM2RawMotion → List Bool := encRawMotion
+def tm2EncRawFwdPair : TM2RawFwdPair → List Bool := encRawFwdPair
+lemma tm2SplitEncRawMotion : HasPolySplitter tm2EncRawMotion := splitEncRawMotion
+lemma tm2SplitEncRawFwdPair : HasPolySplitter tm2EncRawFwdPair := splitEncRawFwdPair
+lemma tm2PolyTM_rawMotionV : PolyTM tm2EncRawMotion encGaussianRat Prod.fst := polyTM_rawMotionV
+lemma tm2PolyTM_rawFwdFst : PolyTM tm2EncRawFwdPair tm2EncRawMotion Prod.fst := polyTM_rawFwdFst
+lemma tm2PolyTM_rawFwdSnd : PolyTM tm2EncRawFwdPair tm2EncRawMotion Prod.snd := polyTM_rawFwdSnd
+def tm2WordFwdList (W : PairedReturnWord) : List TM2RawFwdPair :=
+  (List.finRange W.n).map (fun i =>
+    (((W.fwd i false).v, (W.fwd i false).d), ((W.fwd i true).v, (W.fwd i true).d)))
+lemma tm2PolyTM_wordFwdList : PolyTM encodePairedReturnWord (encList tm2EncRawFwdPair) tm2WordFwdList :=
+  polyTM_wordFwdList
+def tm2WordTauList (W : PairedReturnWord) : List GaussianRat :=
+  (List.finRange W.n).map W.tau
+lemma tm2PolyTM_wordTauList : PolyTM encodePairedReturnWord (encList encGaussianRat) tm2WordTauList :=
+  polyTM_wordTauList
+lemma tm2PolyTM_wordN : PolyTM encodePairedReturnWord encNat (fun W => W.n) := polyTM_wordN
+lemma tm2WordN_le_encLen (W : PairedReturnWord) : W.n ≤ (encodePairedReturnWord W).length :=
+  wordN_le_encLen W
+lemma tm2PolyTM_wordTau0 : PolyTM encodePairedReturnWord encGaussianRat (fun W => W.tau0) :=
+  polyTM_wordTau0
+lemma tm2PolyTM_gRatRe : PolyTM encGaussianRat encRat GaussianRat.re := polyTM_gRatRe
+lemma tm2PolyTM_gRatIm : PolyTM encGaussianRat encRat GaussianRat.im := polyTM_gRatIm
+
+/-- Terminal `CardSpec` with custom `rightProbeX := termRX W`. -/
+def cardSpecTerminalWithRX (termRX : PairedReturnWord → ℚ) (W : PairedReturnWord) : CardSpec :=
+  let g := tagRotQ W ((2 * W.n + 2) + 2 * W.n + 2)
+  let M := halfSlabCount W
+  let inP : CardPortSpec := ⟨⟨-2000, 0⟩, tagRotQ W (W.n + 2)⟩
+  ⟨g, M, true, [inP], [], [3000, 4000], termRX W, [4000, 3000]⟩
+
+def cardSpecOfPieceIdxWithRX (termRX : PairedReturnWord → ℚ) (W : PairedReturnWord) (k : ℕ) : CardSpec :=
+  if k < 2 * W.n then cardSpecLevel W k
+  else if k = 2 * W.n then cardSpecTurn W
+  else cardSpecTerminalWithRX termRX W
+
+lemma cardSpecOfPieceIdxWithRX_eq (termRX : PairedReturnWord → ℚ) (W : PairedReturnWord)
+    (k : ℕ) (hk : k < 2 * W.n + 2) :
+    cardSpecOfPieceIdxWithRX termRX W k =
+      let p := pieceOfFin W ⟨k + 1, by omega⟩
+      if p = .terminal then { cardSpecOfPiece W .terminal with rightProbeX := termRX W }
+      else cardSpecOfPiece W p := by
+  have hbase := cardSpecOfPieceIdx_eq W k hk
+  dsimp only
+  unfold cardSpecOfPieceIdxWithRX
+  unfold cardSpecOfPieceIdx at hbase
+  by_cases h0 : k < 2 * W.n
+  · rw [if_pos h0] at hbase ⊢
+    have hne : pieceOfFin W ⟨k + 1, by omega⟩ ≠ .terminal := by
+      unfold pieceOfFin; dsimp only; rw [dif_neg (by omega), dif_pos (by omega)]; simp
+    rw [if_neg hne]; exact hbase
+  · rw [if_neg h0] at hbase ⊢
+    by_cases h1 : k = 2 * W.n
+    · rw [if_pos h1] at hbase ⊢
+      have hne : pieceOfFin W ⟨k + 1, by omega⟩ ≠ .terminal := by
+        unfold pieceOfFin; dsimp only; rw [dif_neg (by omega), dif_neg (by omega), if_pos (by omega)]; simp
+      rw [if_neg hne]; exact hbase
+    · rw [if_neg h1]
+      have heq : pieceOfFin W ⟨k + 1, by omega⟩ = .terminal := by
+        unfold pieceOfFin; dsimp only; rw [dif_neg (by omega), dif_neg (by omega), if_neg (by omega)]
+      rw [if_pos heq]
+      rfl
+
+private lemma polyTM_cardSpecTerminalWithRX {termRX : PairedReturnWord → ℚ}
+    (hterm : PolyTM encodePairedReturnWord encRat termRX) :
+    PolyTM encodePairedReturnWord encCardSpec (cardSpecTerminalWithRX termRX) := by
+  have hW := polyTM_id_fun encodePairedReturnWord
+  have h2n := PolyTM.comp₂ (PolyTM.const _ encNat 2) polyTM_wordN PolyTM.natMul
+  have h2n2 := polyTM_twoNPlusTwo
+  have htagIdx := PolyTM.comp₂ (PolyTM.comp₂ h2n2 h2n PolyTM.natAdd) (PolyTM.const _ encNat 2) PolyTM.natAdd
+  have hg := PolyTM.comp₂ hW htagIdx polyTM_tagRotQ
+  have hM := polyTM_halfSlabCount
+  have hinP := PolyTM.comp₂ (PolyTM.const _ encGaussianRat ⟨-2000, 0⟩)
+    (PolyTM.comp₂ hW (PolyTM.comp₂ polyTM_wordN (PolyTM.const _ encNat 2) PolyTM.natAdd) polyTM_tagRotQ)
+    polyTM_cardPortMk
+  exact PolyTM.of_eq (fun W => by rw [cardSpecTerminalWithRX])
+    (polyTM_mkCardSpec hg hM (PolyTM.const _ encBool true)
+      (polyTM_listSing_of hinP) (PolyTM.listNil _ encCardPortSpec)
+      (PolyTM.const _ (encList encRat) [3000, 4000]) hterm
+      (PolyTM.const _ (encList encRat) [4000, 3000]))
+
+private lemma polyTM_cardSpecOfPieceIdxWithRX {termRX : PairedReturnWord → ℚ}
+    (hterm : PolyTM encodePairedReturnWord encRat termRX) :
+    PolyTM (encProd encodePairedReturnWord encNat) encCardSpec
+      (fun p => cardSpecOfPieceIdxWithRX termRX p.1 p.2) := by
+  have hW : PolyTM (encProd encodePairedReturnWord encNat) encodePairedReturnWord Prod.fst := PolyTM.fst
+  have hk : PolyTM (encProd encodePairedReturnWord encNat) encNat Prod.snd := PolyTM.snd
+  have h2n := PolyTM.comp₂ (PolyTM.const _ encNat 2) (polyTM_comp hW polyTM_wordN) PolyTM.natMul
+  have hc0 := PolyTM.comp₂ hk h2n PolyTM.natBlt
+  have hc1 := PolyTM.comp₂ hk h2n PolyTM.natBeq
+  refine PolyTM.of_eq (fun p => ?_)
+    (PolyTM.ite hc0 polyTM_cardSpecLevel
+      (PolyTM.ite hc1 (polyTM_comp hW polyTM_cardSpecTurn)
+        (polyTM_comp hW (polyTM_cardSpecTerminalWithRX hterm))))
+  rw [cardSpecOfPieceIdxWithRX]
+  by_cases h0 : p.2 < 2 * p.1.n
+  · simp [h0]
+  · by_cases h1 : p.2 = 2 * p.1.n
+    · simp [h1]
+    · simp [h0, h1]
+
+private lemma cardVertCount_ofPieceIdxWithRX_le (termRX : PairedReturnWord → ℚ) (W : PairedReturnWord) (k : ℕ) :
+    cardVertCount (cardSpecOfPieceIdxWithRX termRX W k) ≤ 104 := by
+  have heq : cardVertCount (cardSpecOfPieceIdxWithRX termRX W k) = cardVertCount (cardSpecOfPieceIdx W k) := by
+    unfold cardSpecOfPieceIdxWithRX cardSpecOfPieceIdx
+    split_ifs <;> rfl
+  rw [heq]
+  exact cardVertCount_ofPieceIdx_le W k
+
+private def rawCardOfPieceIdxWithRX (termRX : PairedReturnWord → ℚ) (W : PairedReturnWord) (k : ℕ) :
+    ℕ × List GaussianRat :=
+  let S := cardSpecOfPieceIdxWithRX termRX W k
+  (cardPolyM S, (List.range (cardVertCount S)).map (cardVertAt S))
+
+private lemma polyTM_rawCardOfPieceIdxWithRX {termRX : PairedReturnWord → ℚ}
+    (hterm : PolyTM encodePairedReturnWord encRat termRX) :
+    PolyTM (encProd encodePairedReturnWord encNat) encRawPoly
+      (fun p => rawCardOfPieceIdxWithRX termRX p.1 p.2) := by
+  have hS := polyTM_cardSpecOfPieceIdxWithRX hterm
+  have hcnt := polyTM_comp hS polyTM_cardVertCount
+  let P : Polynomial ℕ := Polynomial.C 104
+  have hP : ∀ p : PairedReturnWord × ℕ,
+      cardVertCount (cardSpecOfPieceIdxWithRX termRX p.1 p.2) ≤
+        P.eval (encProd encodePairedReturnWord encNat p).length := by
+    intro p
+    simpa [P] using cardVertCount_ofPieceIdxWithRX_le termRX p.1 p.2
+  have hrange := PolyTM.listRange hcnt P hP
+  have hverts := PolyTM.comp₂ hS hrange
+    (PolyTM.listMap (f := cardVertAt) splitEncNat polyTM_cardVertAt)
+  have hM := polyTM_comp hS polyTM_cardPolyM
+  have hc := PolyTM.concat hM hverts
+  obtain ⟨m⟩ := hc
+  exact ⟨⟨m.toTM2ComputableAux, m.time, fun p => m.outputsFun p⟩⟩
+
+private def rawConnWithTermRX (termRX : PairedReturnWord → ℚ) (W : PairedReturnWord) :
+    ℕ × List (ℕ × List GaussianRat) :=
+  (2 * W.n + 3, rawFrame W :: (List.range (2 * W.n + 2)).map (rawCardOfPieceIdxWithRX termRX W))
+
+private lemma polyTM_rawConnWithTermRX {termRX : PairedReturnWord → ℚ}
+    (hterm : PolyTM encodePairedReturnWord encRat termRX) :
+    PolyTM encodePairedReturnWord encRawConn (rawConnWithTermRX termRX) := by
+  have h2n3 := PolyTM.comp₂ polyTM_twoNPlusTwo (PolyTM.const _ encNat 1) PolyTM.natAdd
+  have hrange := PolyTM.listRange polyTM_twoNPlusTwo
+    (Polynomial.C 2 * Polynomial.X + Polynomial.C 2) (fun W => by
+      have := wordN_le_encLen W
+      simp only [Polynomial.eval_add, Polynomial.eval_mul, Polynomial.eval_C, Polynomial.eval_X]
+      omega)
+  have hcards := PolyTM.comp₂ (polyTM_id_fun encodePairedReturnWord) hrange
+    (PolyTM.listMap (f := rawCardOfPieceIdxWithRX termRX) splitEncNat (polyTM_rawCardOfPieceIdxWithRX hterm))
+  have hpieces := polyTM_listCons_of polyTM_rawFrame hcards
+  have hc := PolyTM.concat h2n3 hpieces
+  obtain ⟨m⟩ := hc
+  refine ⟨⟨m.toTM2ComputableAux, m.time, fun W => ?_⟩⟩
+  have heq : 2 * W.n + 2 + 1 = 2 * W.n + 3 := by omega
+  simpa [encRawConn, rawConnWithTermRX, heq] using m.outputsFun W
+
+/-- Generic `PolyTM` compiler for any variant of `pairedWordToConn` that replaces only the
+terminal piece's `rightProbeX` by a `PolyTM`-computable rational `termRX W`. -/
+theorem pairedWordToConnWithTermRX_polyTM
+    (termRX : PairedReturnWord → ℚ)
+    (hterm : PolyTM encodePairedReturnWord encRat termRX)
+    (pieces_f : (W : PairedReturnWord) → PairedDataSetting W → Fin (2 * W.n + 3) → RatSimplePolygon)
+    (hframe : ∀ W hW, pieces_f W hW ⟨0, by omega⟩ = framePoly W hW)
+    (hcard : ∀ W hW (k : ℕ) (hk : k < 2 * W.n + 2),
+      let S := cardSpecOfPieceIdxWithRX termRX W k
+      (pieces_f W hW ⟨k + 1, by omega⟩).m = cardPolyM S ∧
+      ∀ i : Fin ((pieces_f W hW ⟨k + 1, by omega⟩).m + 3),
+        (pieces_f W hW ⟨k + 1, by omega⟩).verts (i.1 : ZMod _) =
+          ((cardVertQ S (i.1 : ZMod (cardPolyM S + 3))).re,
+           (cardVertQ S (i.1 : ZMod (cardPolyM S + 3))).im)) :
+    PolyTM
+      (fun W : { W : PairedReturnWord // PairedDataSetting W } => encodePairedReturnWord W.1)
+      encodeConn
+      (fun W => ({ n := 2 * W.1.n + 3, hn := by omega, pieces := pieces_f W.1 W.2 } : ConnInstance)) := by
+  obtain ⟨m⟩ := polyTM_rawConnWithTermRX hterm
+  refine ⟨⟨m.toTM2ComputableAux, m.time, fun ⟨W, hW⟩ => ?_⟩⟩
+  suffices heq : encRawConn (rawConnWithTermRX termRX W) =
+      encodeConn ({ n := 2 * W.n + 3, hn := by omega, pieces := pieces_f W hW } : ConnInstance) by
+    rw [← heq]; exact m.outputsFun W
+  simp only [encRawConn, rawConnWithTermRX, encodeConn, encFinFun]
+  apply congrArg (encNat (2 * W.n + 3) ++ ·)
+  rw [list_ofFn_eq_map_finRange, encList_map]
+  have hfin : List.finRange (2 * W.n + 3) =
+      ⟨0, by omega⟩ :: (List.finRange (2 * W.n + 2)).map (fun j => ⟨j.1 + 1, by omega⟩) := by
+    apply List.ext_getElem
+    · simp
+    · intro idx h1 h2
+      cases idx with
+      | zero => simp
+      | succ r => simp
+  rw [hfin, encList, encList, hframe W hW, encRawPoly_frame_eq W hW]
+  apply congrArg (fun rest => true :: (encRatSimplePolygon (framePoly W hW) ++ rest))
+  rw [← list_finRange_map_val (2 * W.n + 2), List.map_map, encList_map, encList_map]
+  refine encList_congr (List.finRange (2 * W.n + 2)) (fun j _ => ?_)
+  simp only [Function.comp_apply]
+  obtain ⟨hm_eq, hverts_eq⟩ := hcard W hW j.1 j.2
+  set S := cardSpecOfPieceIdxWithRX termRX W j.1
+  rw [rawCardOfPieceIdxWithRX, ← cardPolyM_add_three S]
+  refine encRatSimplePolygon_eq_raw (pieces_f W hW ⟨j.1 + 1, by omega⟩)
+    (cardPolyM S) hm_eq (cardVertAt S) (fun i => ?_)
+  rw [hverts_eq i]
+  have hi : i.1 < cardVertCount S := by
+    rw [← cardPolyM_add_three, ← hm_eq]; exact i.2
+  rw [cardVertAt_eq S i.1 hi]
+
 end ConnLean

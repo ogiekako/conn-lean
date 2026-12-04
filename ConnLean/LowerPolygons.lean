@@ -307,7 +307,7 @@ structure ValidCardSpec (S : CardSpec) : Prop where
   g_arg : |Complex.arg S.g.toComplex| ≤ 1 / 10 ^ 6
   M_ge : 1 ≤ S.M
   M_ge2 : 2 ≤ S.M
-  rightProbeX_bounds : 3209 ≤ S.rightProbeX ∧ S.rightProbeX ≤ 3210
+  rightProbeX_bounds : 320899 / 100 ≤ S.rightProbeX ∧ S.rightProbeX ≤ 3210
   rightProbes_len : S.rightProbes.length ≤ 2
   rightProbes_mem : ∀ h ∈ S.rightProbes, h = 3000 ∨ h = 3500 ∨ h = 4000
   rightProbes_sorted : S.rightProbes.Pairwise (fun a b => a + 500 ≤ b)
@@ -2171,7 +2171,7 @@ private lemma rightProbe_gCoord_bounds {S : CardSpec} (hS : ValidCardSpec S) {h 
     (h : ℝ) - 0.01 ≤ (vTip : ℝ) ∧ (vTip : ℝ) ≤ (h : ℝ) + 0.01 := by
   have ⟨hre_lo, hre_hi, him_le⟩ := validCardSpec_g_bounds hS
   have ⟨hx_lo, hx_hi⟩ := hS.rightProbeX_bounds
-  have hx_lo' : (3209 : ℝ) ≤ (S.rightProbeX : ℝ) := by exact_mod_cast hx_lo
+  have hx_lo' : (320899 / 100 : ℝ) ≤ (S.rightProbeX : ℝ) := by simpa using (Rat.cast_le (K := ℝ)).mpr hx_lo
   have hx_hi' : (S.rightProbeX : ℝ) ≤ 3210 := by exact_mod_cast hx_hi
   have hh_lo : (3000 : ℝ) ≤ (h : ℝ) := by rcases hh with rfl | rfl | rfl <;> norm_num
   have hh_hi : (h : ℝ) ≤ 4000 := by rcases hh with rfl | rfl | rfl <;> norm_num
@@ -2626,7 +2626,7 @@ lemma cardVert_rightChain_bounds {S : CardSpec} (hS : ValidCardSpec S)
       have hh_lo : (3000 : ℝ) ≤ (h : ℝ) := by rcases hh with h' | h' | h' <;> (rw [h']; norm_num)
       have hh_hi : (h : ℝ) ≤ 4000 := by rcases hh with h' | h' | h' <;> (rw [h']; norm_num)
       obtain ⟨hu_lo, hu_hi, hv_lo, hv_hi⟩ := rightProbe_gCoord_bounds hS hh
-      have hx_tip : (3209 : ℝ) ≤ (S.rightProbeX : ℝ) := by exact_mod_cast hS.rightProbeX_bounds.1
+      have hx_tip : (320899 / 100 : ℝ) ≤ (S.rightProbeX : ℝ) := by simpa using (Rat.cast_le (K := ℝ)).mpr hS.rightProbeX_bounds.1
       have hsub : ∀ dv : ℚ, |(dv : ℝ)| ≤ 2 →
           3000.5 < (c2p (gPt S.g (uR_ev S.g 0) (gCoordV S.g ⟨S.rightProbeX, h⟩ + dv)).toComplex) 0 := by
         intro dv hdv
@@ -5561,7 +5561,7 @@ private lemma rightProbeVert_xy_bounds {S : CardSpec} (hS : ValidCardSpec S)
   have hh_hi : (h : ℝ) ≤ 4500 := by
     rcases hS.rightProbes_mem h hh with rfl | rfl | rfl <;> norm_num
   have htx_lo : (3208 : ℝ) ≤ (S.rightProbeX : ℝ) := by
-    have : (3209 : ℝ) ≤ (S.rightProbeX : ℝ) := by exact_mod_cast hS.rightProbeX_bounds.1
+    have : (320899 / 100 : ℝ) ≤ (S.rightProbeX : ℝ) := by simpa using (Rat.cast_le (K := ℝ)).mpr hS.rightProbeX_bounds.1
     linarith only [this]
   have htx_hi : (S.rightProbeX : ℝ) ≤ 3211 := by
     have : (S.rightProbeX : ℝ) ≤ 3210 := by exact_mod_cast hS.rightProbeX_bounds.2
@@ -5910,7 +5910,7 @@ lemma cardVert_xy_bounds {S : CardSpec} (hS : ValidCardSpec S) (i : ZMod (cardPo
   set xLo : ℝ := if S.leftProbes.isEmpty then -3003 else -3211
   set xHi : ℝ := if S.rightProbes.isEmpty then 3003 else (S.rightProbeX : ℝ)
   have hM1 : (1 : ℝ) ≤ (S.M : ℝ) := by exact_mod_cast hS.M_ge
-  have htx_ge : (3209 : ℝ) ≤ (S.rightProbeX : ℝ) := by exact_mod_cast hS.rightProbeX_bounds.1
+  have htx_ge : (320899 / 100 : ℝ) ≤ (S.rightProbeX : ℝ) := by simpa using (Rat.cast_le (K := ℝ)).mpr hS.rightProbeX_bounds.1
   have hxlim_lo : xLo ≤ -3003 := by dsimp [xLo]; split_ifs <;> norm_num
   have hxlim_hi : (3003 : ℝ) ≤ xHi := by dsimp [xHi]; split_ifs <;> linarith only [htx_ge]
   -- Helper for slab vertices `gPt S.g (slabU S.g j + dx) (slabV S.g j + dy)` with `j ≤ 2*S.M - 1`:

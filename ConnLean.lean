@@ -10,3 +10,4 @@ import ConnLean.Section6FewSquareClasses
 import ConnLean.Millennium.Bridge
 import ConnLean.Millennium.Reverse
 import ConnLean.Millennium.Section6Bridge
+import ConnLean.Variants.Main

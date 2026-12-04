@@ -28,11 +28,11 @@ To audit the statements of the main theorems, a third party only needs to read f
    - `ConnLean.planarSqrtSum_le_conn : PolyManyOne PlanarSqrtSum.Accepted CONN.Accepted`
    - `ConnLean.sat_le_conn : PolyManyOne CNF.Satisfiable CONN.Accepted`
 
-## Section 6 and Appendix E: Consequences and Restricted Settings
+## Section 6 and Appendix E: Consequences, Variants, and Restricted Settings
 
-Section 6 of the paper states Corollary 19 (planar square-root comparisons and `CH`), Theorem 20 (translations only) and Theorem 21 (convex pieces), and Appendix E adds Corollary 52 (few square classes). Every statement that involves a complexity class is proved with each reduction and verifier computed by a Mathlib `Turing.TM2ComputableInPolyTime` machine, over the prefix-free encodings `encodeConn`, `encodePlanarSqrtSum`, `encodeCNF`, `encodeSLP`, `encodeThreePartitionUnary`, and is also bridged both ways (`inNPTM_iff_inNP`, `polyTimeTMReducible_iff`) to the community definitions in `LeanMillenniumPrizeProblems` ([`ConnLean/Millennium/`](ConnLean/Millennium/)).
+Section 6 of the paper (arXiv v2) states Corollary 19 (planar square-root comparisons and `CH`), Theorem 20 (reflections and simple-polygon / hole-free unions), Theorem 21 (translations only) and Theorem 22 (convex pieces), and Appendix E adds Corollary 53 (few square classes) and Section E.3 (Lemmas 56–58 and the full proof of Theorem 20). Every statement that involves a complexity class is proved with each reduction and verifier computed by a Mathlib `Turing.TM2ComputableInPolyTime` machine, over the prefix-free encodings `encodeConn`, `encodePLLETRStd`, `encodePlanarSqrtSum`, `encodeCNF`, `encodeSLP`, `encodeThreePartitionUnary`, and is also bridged both ways (`inNPTM_iff_inNP`, `polyTimeTMReducible_iff`) to the community definitions in `LeanMillenniumPrizeProblems` ([`ConnLean/Millennium/`](ConnLean/Millennium/)).
 
-**Identifiers.** The numbers in the Lean names reflect an earlier draft numbering: `theorem_1_5*` is Theorem 3 (the main theorem), `corollary_20_*` is Corollary 19, `theorem_21_*` is Theorem 20, `theorem_22_*` is Theorem 21, and `corollary_52_*` is Appendix E Corollary 52.
+**Identifiers.** In the v2 manuscript numbering, `theorem_1_5*` is Theorem 3 (the main theorem), `corollary_20_*` is Corollary 19, `ConnLean/Variants/*` is Theorem 20 and Appendix E.3 (Lemmas 56–58), `theorem_21_*` is Theorem 21 (translations only), `theorem_22_*` is Theorem 22 (convex pieces), and `corollary_52_*` is Appendix E Corollary 53 (few square classes).
 
 ### Corollary 19 ([`ConnLean/Section6TM.lean`](ConnLean/Section6TM.lean))
 
@@ -45,14 +45,32 @@ Section 6 of the paper states Corollary 19 (planar square-root comparisons and `
 - `ConnLean.conn_in_np_posSLP_tm : InNPOracleTM encodeConn encodeSLP CONN.Accepted PosSLP.Accepted`
 - `ConnLean.in_np_posSLP_of_le_conn_tm`: any problem with a polynomial-time Turing-machine reduction to `CONN` belongs to `NP^{PosSLP}`
 
-### Appendix E Corollary 52: few square classes ([`ConnLean/Section6Spec.lean`](ConnLean/Section6Spec.lean), [`ConnLean/Section6FewSquareClasses.lean`](ConnLean/Section6FewSquareClasses.lean))
+### Theorem 20 and Appendix E.3: reflections and simple-polygon / hole-free unions ([`ConnLean/Variants/Spec.lean`](ConnLean/Variants/Spec.lean), [`ConnLean/Variants/Main.lean`](ConnLean/Variants/Main.lean))
+
+- Problem specifications ([`ConnLean/Variants/Spec.lean`](ConnLean/Variants/Spec.lean)):
+  - `ConnLean.PlaneIsometry`: planar rigid motions and reflections ($\mathrm{O}(2)$, orthogonal linear isometry + translation)
+  - `ConnLean.CONNRefl.Accepted`: reflections allowed, connected union interior
+  - `ConnLean.CONNSimple.Accepted` & `ConnLean.CONNSimpleRefl.Accepted`: union equal to `U.polyRegion` for some `U : Schoenflies.SimplePolygon` (without / with reflections)
+  - `ConnLean.CONNHoleFree.Accepted` & `ConnLean.CONNHoleFreeRefl.Accepted`: connected union interior and connected complement `(⋃ i, M i '' P i)ᶜ` (without / with reflections)
+- Topological characterization of Lemma 56 ([`ConnLean/Variants/ElemSegments.lean`](ConnLean/Variants/ElemSegments.lean)):
+  - `ConnLean.connHoleFree_iff_connSimple : CONNHoleFree.Accepted inst ↔ CONNSimple.Accepted inst`
+  - `ConnLean.connHoleFreeRefl_iff_connSimpleRefl : CONNHoleFreeRefl.Accepted inst ↔ CONNSimpleRefl.Accepted inst`
+- Polynomial-time Turing-machine equivalences `PolyTimeTMEquiv` with `PLL-ETR` and `CONN` ([`ConnLean/Variants/Main.lean`](ConnLean/Variants/Main.lean)):
+  - `ConnLean.connRefl_equiv_plletr_tm`, `ConnLean.connRefl_equiv_plletr_unmodified_tm` (using unmodified `plletrToConn`), `ConnLean.connSimple_equiv_plletr_tm`, `ConnLean.connSimpleRefl_equiv_plletr_tm`, `ConnLean.connHoleFree_equiv_plletr_tm`, `ConnLean.connHoleFreeRefl_equiv_plletr_tm`
+  - `ConnLean.connRefl_equiv_conn_tm`, `ConnLean.connSimple_equiv_conn_tm`, `ConnLean.connSimpleRefl_equiv_conn_tm`, `ConnLean.connHoleFree_equiv_conn_tm`, `ConnLean.connHoleFreeRefl_equiv_conn_tm`
+  - Computable polynomial-size equivalents `ConnLean.conn*_equiv_plletr` and `ConnLean.conn*_equiv_conn` (`PolyManyOneEquiv`), `NP^{PlanarSqrtSum}` / `NP^{PosSLP}` corollaries, and two-way `LeanMillenniumPrizeProblems` bridges `ConnLean.MillenniumBridge.*_millennium`
+- Single v2 lower-bound reduction `plletrToConnV2` and sequential single-segment disk gluing ([`ConnLean/Variants/LowerMain.lean`](ConnLean/Variants/LowerMain.lean)):
+  - `ConnLean.plletrToConnV2_diskGluing`: on every accepted `PLL-ETR` instance, the placed pieces can be ordered so that every prefix union is a `SimplePolygon` and each added piece meets the preceding union in a single positive-length boundary segment `segment ℝ a b` (`a ≠ b`)
+  - `ConnLean.theorem_variants_tm_moreover` & `ConnLean.theorem_variants_moreover`: frame vertex count $O(P^2)$, non-frame vertex count $\le 560$, and polynomial piece count $P$
+
+### Appendix E Corollary 53: few square classes ([`ConnLean/Section6Spec.lean`](ConnLean/Section6Spec.lean), [`ConnLean/Section6FewSquareClasses.lean`](ConnLean/Section6FewSquareClasses.lean))
 
 - `ConnLean.edgeSquareClassSubgroup` & `ConnLean.edgeSquareClassRank`: the subgroup of `ℚˣ / (ℚˣ)²` generated by all squared boundary-edge lengths of `inst : ConnInstance` and its `𝔽₂`-rank (`hasFewSquareClasses_iff_subgroup_card`, `hasFewSquareClasses_iff_subgroup_rank`)
 - `ConnLean.corollary_52_few_square_classes_in_np_tm (c : ℕ) : InNPTM encodeConn (fun inst => HasFewSquareClasses c inst ∧ CONN.Accepted inst)`
 - `ConnLean.corollary_52_few_square_classes_rank_in_np_tm (c : ℕ)`: exact `edgeSquareClassRank inst ≤ c * log₂ |(encodeConn inst)|` form in `InNPTM`
 - `ConnLean.corollary_52_rational_edges_in_np_tm : InNPTM encodeConn (fun inst => HasRationalEdgeLengths inst ∧ CONN.Accepted inst)` (rational edge lengths, `c = 0`)
 
-### Theorem 20: translations only ([`ConnLean/TranslationNPTM.lean`](ConnLean/TranslationNPTM.lean), [`ConnLean/Section6Translations.lean`](ConnLean/Section6Translations.lean))
+### Theorem 21: translations only ([`ConnLean/TranslationNPTM.lean`](ConnLean/TranslationNPTM.lean), [`ConnLean/Section6Translations.lean`](ConnLean/Section6Translations.lean))
 
 - `ConnLean.CONN.TranslationAccepted`: translations-only specification of `CONN` ([`ConnLean/Section6.lean`](ConnLean/Section6.lean))
 - `ConnLean.translations_in_np_tm : InNPTM encodeConn CONN.TranslationAccepted`: membership in `NP` over polynomial-time Turing machines via a contact-tree and integer translation-polytope certificate bounded by Cramer's rule
@@ -61,7 +79,7 @@ Section 6 of the paper states Corollary 19 (planar square-root comparisons and `
 - `ConnLean.threePartitionToConn_grid_bound`: every vertex of every piece of `threePartitionToConn inst` has denominator `1` (integer grid) and numerator bounded by `8B + 8k + 16` for the frame and `4kB` (or `≤ 8B + 8k + 16` under `a_i ≤ 2B`) for rectangles
 - `ConnLean.threePartition_le_conn_translations_tm : PolyTimeTMReduction encodeThreePartitionUnary encodeConn ThreePartition.Accepted CONN.TranslationAccepted`: polynomial-time Turing-machine reduction from unary `3-Partition` to translations-only `CONN`
 
-### Theorem 21: convex pieces ([`ConnLean/Section6Convex.lean`](ConnLean/Section6Convex.lean), [`ConnLean/Section6.lean`](ConnLean/Section6.lean))
+### Theorem 22: convex pieces ([`ConnLean/Section6Convex.lean`](ConnLean/Section6Convex.lean), [`ConnLean/Section6.lean`](ConnLean/Section6.lean))
 
 - `ConnLean.theorem_22_convex_simple_polygons`: every finite nonempty family of convex `SimplePolygon`s (`Schoenflies.ClosedPolygon`) admits a permutation `σ`, proper rigid motions `M : Fin n → PlaneRigidMotion`, and a `SimplePolygon` `U` such that `U.polyRegion = ⋃ i, (M i).apply '' (P (σ i)).polyRegion`, placed interiors are pairwise disjoint, and each new piece meets the preceding union in a single positive-length boundary segment `segment ℝ a b` (`a ≠ b`)
 - `ConnLean.theorem_22_convex_pieces`: general formulation for arbitrary positive-area `ConvexPolygon`s in `ℂ`
@@ -74,7 +92,7 @@ Section 6 of the paper states Corollary 19 (planar square-root comparisons and `
 ### External results cited from the literature
 
 - The inclusion `PosSLP ∈ CH` (hence `NP^{PosSLP} ⊆ CH`) in Corollary 19 is the cited theorem of Allender, Bürgisser, Kjeldgaard-Pedersen and Miltersen.
-- The strong `NP`-hardness of `3-Partition` itself in Theorem 20 is the cited theorem of Garey and Johnson (the polynomial-time Turing-machine reduction from unary `3-Partition` to `CONN.TranslationAccepted` and its polynomial integer-grid bounds are proved in `ConnLean/Section6Translations.lean`).
+- The strong `NP`-hardness of `3-Partition` itself in Theorem 21 is the cited theorem of Garey and Johnson (the polynomial-time Turing-machine reduction from unary `3-Partition` to `CONN.TranslationAccepted` and its polynomial integer-grid bounds are proved in `ConnLean/Section6Translations.lean`).
 
 ### Size-bounded forms ([`ConnLean/Section6.lean`](ConnLean/Section6.lean))
 
@@ -128,6 +146,28 @@ import ConnLean
 #print axioms ConnLean.corollary_52_few_square_classes_in_np_tm
 #print axioms ConnLean.corollary_52_few_square_classes_rank_in_np_tm
 #print axioms ConnLean.corollary_52_rational_edges_in_np_tm
+-- Theorem 20 & Appendix E.3: reflections and simple-polygon / hole-free unions
+#print axioms ConnLean.connHoleFree_iff_connSimple
+#print axioms ConnLean.connHoleFreeRefl_iff_connSimpleRefl
+#print axioms ConnLean.connRefl_equiv_plletr_tm
+#print axioms ConnLean.connRefl_equiv_plletr_unmodified_tm
+#print axioms ConnLean.connSimple_equiv_plletr_tm
+#print axioms ConnLean.connSimpleRefl_equiv_plletr_tm
+#print axioms ConnLean.connHoleFree_equiv_plletr_tm
+#print axioms ConnLean.connHoleFreeRefl_equiv_plletr_tm
+#print axioms ConnLean.connRefl_equiv_conn_tm
+#print axioms ConnLean.connSimple_equiv_conn_tm
+#print axioms ConnLean.connSimpleRefl_equiv_conn_tm
+#print axioms ConnLean.connHoleFree_equiv_conn_tm
+#print axioms ConnLean.connHoleFreeRefl_equiv_conn_tm
+#print axioms ConnLean.plletrToConnV2_diskGluing
+#print axioms ConnLean.theorem_variants_tm_moreover
+#print axioms ConnLean.theorem_variants_moreover
+#print axioms ConnLean.connRefl_equiv_plletr
+#print axioms ConnLean.connSimple_equiv_plletr
+#print axioms ConnLean.connSimpleRefl_equiv_plletr
+#print axioms ConnLean.connHoleFree_equiv_plletr
+#print axioms ConnLean.connHoleFreeRefl_equiv_plletr
 -- Equivalence & statements in LeanMillenniumPrizeProblems definitions
 #print axioms ConnLean.MillenniumBridge.inNPTM_iff_inNP
 #print axioms ConnLean.MillenniumBridge.polyTimeTMReducible_iff
@@ -141,6 +181,16 @@ import ConnLean
 #print axioms ConnLean.MillenniumBridge.few_square_classes_in_np_millennium
 #print axioms ConnLean.MillenniumBridge.few_square_classes_rank_in_np_millennium
 #print axioms ConnLean.MillenniumBridge.rational_edges_in_np_millennium
+#print axioms ConnLean.MillenniumBridge.connRefl_le_plletr_millennium
+#print axioms ConnLean.MillenniumBridge.plletr_le_connRefl_millennium
+#print axioms ConnLean.MillenniumBridge.connSimple_le_plletr_millennium
+#print axioms ConnLean.MillenniumBridge.plletr_le_connSimple_millennium
+#print axioms ConnLean.MillenniumBridge.connSimpleRefl_le_plletr_millennium
+#print axioms ConnLean.MillenniumBridge.plletr_le_connSimpleRefl_millennium
+#print axioms ConnLean.MillenniumBridge.connHoleFree_le_plletr_millennium
+#print axioms ConnLean.MillenniumBridge.plletr_le_connHoleFree_millennium
+#print axioms ConnLean.MillenniumBridge.connHoleFreeRefl_le_plletr_millennium
+#print axioms ConnLean.MillenniumBridge.plletr_le_connHoleFreeRefl_millennium
 -- Section 6, size-bounded forms and geometric statements
 #print axioms ConnLean.corollary_20_planarSqrtSum_le_conn
 #print axioms ConnLean.corollary_20_conn_in_np_planarSqrtSum
@@ -156,7 +206,7 @@ import ConnLean
 EOF
 ```
 
-## Module Overview (64 files, 129,688 lines)
+## Module Overview (82 files, 169,956 lines)
 
 | Module | Lines | Role | Key definitions / theorems |
 |---|---:|---|---|
@@ -195,7 +245,7 @@ EOF
 | [`ConnLean/TM2Upper.lean`](ConnLean/TM2Upper.lean) | 531 | Upper-bound `PolyTM` integration | `connToRowSystemPoly_polyTM`, `connToPLLETRPoly_normalize_polyTM` |
 | [`ConnLean/TM2NormalForm.lean`](ConnLean/TM2NormalForm.lean) | 11,162 | Lower-bound algebraic `PolyTM` | `compileWeakRowSystem_polyTM_of_bound`, RPN/polynomial/exact-zero circuits |
 | [`ConnLean/TM2LowerAlg.lean`](ConnLean/TM2LowerAlg.lean) | 3,676 | Lower-bound algebraic `PolyTM` integration | `encodePLLETRStd`, `toWeakRowSystem_polyTM_std`, `plletrToPairedWord_polyTM_std` |
-| [`ConnLean/TM2LowerGeom.lean`](ConnLean/TM2LowerGeom.lean) | 1,965 | Lower-bound geometric `PolyTM` (collar–spine) | `pairedWordToConn_polyTM` |
+| [`ConnLean/TM2LowerGeom.lean`](ConnLean/TM2LowerGeom.lean) | 2,174 | Lower-bound geometric `PolyTM` (collar–spine) | `pairedWordToConn_polyTM`, `pairedWordToConnWithTermRX_polyTM` |
 | [`ConnLean/TM2Main.lean`](ConnLean/TM2Main.lean) | 337 | Main theorem integration (`TM2ComputableInPolyTime` + Theorem 3 bounds) | `conn_le_plletr_tm`, `plletr_le_conn_tm`, `theorem_1_5_tm`, `theorem_1_5_tm_moreover` |
 | [`ConnLean/Section6.lean`](ConnLean/Section6.lean) | 2,042 | Section 6 consequences and restricted regimes | `InNP`, `InNPOracle`, `corollary_20_*`, `CONN.TranslationAccepted`, `theorem_21_translations_in_np`, `theorem_21_translations_three_partition`, `threePartition_grid_bound`, `theorem_22_convex_pieces` |
 | [`ConnLean/NPTM.lean`](ConnLean/NPTM.lean) | 157 | `NP` and positive-query `NP^O` over `TM2ComputableInPolyTime` | `InNPTM`, `InNPOracleTM`, `InNPTM.of_reduction`, `InNPOracleTM.of_reduction`, `InNPOracleTM.map_oracle` |
@@ -222,5 +272,23 @@ EOF
 | [`ConnLean/Millennium/Bridge.lean`](ConnLean/Millennium/Bridge.lean) | 184 | Forward bridge (`InNPTM` / `PolyTimeTMReduction` ⟹ `Millennium`) | `inNP_of_inNPTM`, `polynomialTimeReducible_of_tm`, `conn_le_plletr_millennium`, `plletr_le_conn_millennium` |
 | [`ConnLean/Millennium/Transduce.lean`](ConnLean/Millennium/Transduce.lean) | 352 | Finite-state transducer simulation for `FinTM2` | `polyTM_precomp_transduce` |
 | [`ConnLean/Millennium/Reverse.lean`](ConnLean/Millennium/Reverse.lean) | 242 | Reverse bridge & two-way equivalence (`Millennium` ⟺ `InNPTM`) | `inNPTM_iff_inNP`, `polyTimeTMReducible_iff` |
-| [`ConnLean/Millennium/Section6Bridge.lean`](ConnLean/Millennium/Section6Bridge.lean) | 159 | `Millennium` statements for Theorem 20 & Corollary 52 | `threePartition_le_conn_translations_millennium`, `planarSqrtSum_le_posSLP_millennium`, `few_square_classes_in_np_millennium` |
-| [`ConnLean.lean`](ConnLean.lean) | 12 | Root module | Imports `Main`, `TM2Main`, `Section6*`, `TranslationNPTM`, and `Millennium/*` |
+| [`ConnLean/Millennium/Section6Bridge.lean`](ConnLean/Millennium/Section6Bridge.lean) | 159 | `Millennium` statements for Theorem 21 & Corollary 53 | `threePartition_le_conn_translations_millennium`, `planarSqrtSum_le_posSLP_millennium`, `few_square_classes_in_np_millennium` |
+| [`ConnLean/Variants/Spec.lean`](ConnLean/Variants/Spec.lean) | 931 | TCB specifications of reflection & hole-free/simple variants | `PlaneIsometry`, `CONNRefl`, `CONNSimple`, `CONNSimpleRefl`, `CONNHoleFree`, `CONNHoleFreeRefl` |
+| [`ConnLean/Variants/ElemSegments.lean`](ConnLean/Variants/ElemSegments.lean) | 2,476 | Elementary boundary segments & Jordan-curve hole-free characterization (Lemma 56) | `connHoleFree_iff_connSimple`, `connHoleFreeRefl_iff_connSimpleRefl` |
+| [`ConnLean/Variants/VariantUpperCert.lean`](ConnLean/Variants/VariantUpperCert.lean) | 4,304 | Refined cell polytope $Q_{\mathrm{cell}}$, Cramer vertex & exposed-cycle certificate | `VariantCellCert`, `variantNormAccepted_iff_cert` |
+| [`ConnLean/Variants/VariantUpperFormula.lean`](ConnLean/Variants/VariantUpperFormula.lean) | 11,648 | Direct `PLLETRInstance` upper-bound compiler (Lemma 57) | `variantNormToPLLETR`, `variantToPLLETR`, `variantToPLLETR_accepted_iff`, `variantToPLLETR_size_bound` |
+| [`ConnLean/Variants/VariantUpperTM2Base.lean`](ConnLean/Variants/VariantUpperTM2Base.lean) | 2,606 | Raw parameters & polynomial-time `TM2` primitives for `variantNormToPLLETR` | `RawVFParams`, `buildRawVFParams_polyTM` |
+| [`ConnLean/Variants/VariantUpperTM2FormA.lean`](ConnLean/Variants/VariantUpperTM2FormA.lean) | 1,074 | `PolyTM` builders for Boolean, reflection, tree, orientation & matrix rows | `rawReflFs_polyTM`, `rawTreeFs_polyTM`, `rawMatrixRowsFs_polyTM` |
+| [`ConnLean/Variants/VariantUpperTM2FormB.lean`](ConnLean/Variants/VariantUpperTM2FormB.lean) | 1,613 | `PolyTM` builders for Cramer linear forms, inequalities & simple-cycle check | `rawCertLinearFs_polyTM`, `rawIneqFs_polyTM`, `rawCycleFs_polyTM` |
+| [`ConnLean/Variants/VariantUpperTM2Align.lean`](ConnLean/Variants/VariantUpperTM2Align.lean) | 1,269 | Encoding alignment for raw parameters, slots, and polytope rows | `rawParamsOf`, `encodeNormalizedConn_eq_vfRaw` |
+| [`ConnLean/Variants/VariantUpperTM2AlignA.lean`](ConnLean/Variants/VariantUpperTM2AlignA.lean) | 835 | Encoding alignment for formula families A and listed edge vectors | `enc_variantNormPairs_eq_raw`, `enc_matrixRowsFs_eq_raw` |
+| [`ConnLean/Variants/VariantUpperTM2AlignB.lean`](ConnLean/Variants/VariantUpperTM2AlignB.lean) | 715 | Encoding alignment for formula families B and exposed-cycle check | `enc_certLinearFs_eq_raw`, `enc_ineqFs_eq_raw`, `enc_cycleFs_eq_raw` |
+| [`ConnLean/Variants/VariantUpperTM2.lean`](ConnLean/Variants/VariantUpperTM2.lean) | 147 | End-to-end `PolyTM` upper bound for all variants | `variantNormToPLLETR_polyTM_std`, `variantToPLLETR_polyTM_std` |
+| [`ConnLean/Variants/StrictPLLETR.lean`](ConnLean/Variants/StrictPLLETR.lean) | 2,704 | Exact-zero indicator row strictification $G_E(w)=(2t_E-1)E(w)+Z_E(w)$ | `strictifyPLLETR`, `strictifyPLLETR_polyTM_std`, `compileStrictPLLETR_strict_marks` |
+| [`ConnLean/Variants/TerminalEta.lean`](ConnLean/Variants/TerminalEta.lean) | 443 | Denominator-cleared Gaussian bound $U$ and $\eta=1/(10^7 U)$ upright forcing | `wordGaussianBound`, `termEta`, `terminal_upright_of_eta` |
+| [`ConnLean/Variants/LowerInstance.lean`](ConnLean/Variants/LowerInstance.lean) | 388 | $\eta$-inset geometric compiler `pairedWordToConnEta` and `PolyTM` machine | `pairedWordToConnEta`, `pairedWordToConnEta_polyTM` |
+| [`ConnLean/Variants/ReflLower.lean`](ConnLean/Variants/ReflLower.lean) | 3,777 | Positive-tag & wide-spine reflection exclusion (Lemma 58) | `pairedWordToConn_refl_sound`, `pairedWordToConnEta_refl_sound` |
+| [`ConnLean/Variants/HoleFreeLower.lean`](ConnLean/Variants/HoleFreeLower.lean) | 4,319 | Lower-facet joint slide & sequential single-segment disk gluing | `pairedWordToConnEta_diskGluing_complete`, `pairedWordToConnEta_simple_complete` |
+| [`ConnLean/Variants/LowerMain.lean`](ConnLean/Variants/LowerMain.lean) | 293 | Lower-bound integration for all variants (`plletrToConn` & `plletrToConnV2`) | `plletr_le_conn*_tm`, `plletrToConnV2_diskGluing`, `theorem_variants_tm_moreover` |
+| [`ConnLean/Variants/Main.lean`](ConnLean/Variants/Main.lean) | 516 | Theorem 20 integration (`PolyManyOneEquiv`, `PolyTimeTMEquiv`, `MillenniumBridge`) | `conn*_equiv_plletr_tm`, `conn*_equiv_conn_tm`, `conn*_in_np_posSLP_tm` |
+| [`ConnLean.lean`](ConnLean.lean) | 13 | Root module | Imports `Main`, `TM2Main`, `Section6*`, `TranslationNPTM`, `Millennium/*`, and `Variants/Main` |
